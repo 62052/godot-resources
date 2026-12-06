@@ -646,7 +646,7 @@ function cardHtml(r) {
       <div class="foot">
         <span class="week">${r.week || ''}</span>
         ${r.starsReal ? `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`
-                       : `<span class="rec" title="推荐指数（1~5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>`}
+                       : (r.stars > 0 ? `<span class="rec" title="推荐指数（1~5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>` : '')}
         <span class="arrow">打开 →</span>
       </div>
     </a>

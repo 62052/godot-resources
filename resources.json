@@ -25,7 +25,7 @@
         "Blender"
       ],
       "url": "https://github.com/bramreth/Godot-4-3D-Stylized-Grass",
-      "description": "60+ 星的风格化 3D 草地项目，配套 YouTube 教程，从 Blender 建模到 Godot 4 顶点/片段着色器一步一步教，代码带注释。需要配合 Blender 建模。",
+      "description": "风格化 3D 草地项目，配套 YouTube 教程，从 Blender 建模到 Godot 4 顶点/片段着色器一步一步教，代码带注释。需要配合 Blender 建模。",
       "week": "2026-W49",
       "stars": 61,
       "starsReal": true,
@@ -72,7 +72,7 @@
         "散布"
       ],
       "url": "https://github.com/HungryProton/scatter",
-      "description": "2700+ 星的资产散布插件，在地形上自动摆放草、树、石头等——正好是「草地笔刷」的工程化实现。Godot 4.x 专用。",
+      "description": "资产散布插件，在地形上自动摆放草、树、石头等——正好是「草地笔刷」的工程化实现。Godot 4.x 专用。",
       "week": "2026-W49",
       "stars": 3050,
       "starsReal": true,
@@ -134,7 +134,7 @@
         "第三人称"
       ],
       "url": "https://github.com/gdquest-demos/godot-4-3d-third-person-controller",
-      "description": "1000+ 星的即插即用第三人称射击（TPS）角色控制器，灵感来自《瑞奇与叮当》，代码注释齐全。",
+      "description": "即插即用第三人称射击（TPS）角色控制器，灵感来自《瑞奇与叮当》，代码注释齐全。",
       "week": "2026-W49",
       "stars": 1053,
       "starsReal": true,
@@ -181,7 +181,7 @@
         "镜头控制"
       ],
       "url": "https://github.com/ramokz/phantom-camera",
-      "description": "3000+ 星的摄像机插件，封装了 3D 镜头跟随、运镜等常用行为，做 3D 场景演示很方便。Godot 4.x 专用。",
+      "description": "摄像机插件，封装了 3D 镜头跟随、运镜等常用行为，做 3D 场景演示很方便。Godot 4.x 专用。",
       "week": "2026-W49",
       "stars": 3695,
       "starsReal": true,
@@ -400,7 +400,7 @@
         "算法合集"
       ],
       "url": "https://github.com/gdquest-demos/godot-4-procedural-generation",
-      "description": "GDQuest 官方的 Godot 4 程序化生成算法与演示合集，近 2000 星，是学地形/地图随机生成的权威起点。",
+      "description": "GDQuest 官方的 Godot 4 程序化生成算法与演示合集，是学地形/地图随机生成的权威起点。",
       "week": "2026-W49",
       "stars": 1965,
       "starsReal": true,
@@ -415,7 +415,7 @@
         "procgen"
       ],
       "url": "https://github.com/gaea-godot/gaea",
-      "description": "1600+ 星的 Godot 4 程序化生成附加组件，做随机地图、地形、生物群落的利器。",
+      "description": "Godot 4 程序化生成附加组件，做随机地图、地形、生物群落的利器。",
       "week": "2026-W49",
       "stars": 1671,
       "starsReal": true,
@@ -430,7 +430,7 @@
         "高性能"
       ],
       "url": "https://github.com/TokisanGames/Terrain3D",
-      "description": "3400+ 星的高性能可编辑 3D 地形系统，游戏里刷地形、做大地图的标配插件。Godot 4.x 专用。",
+      "description": "高性能可编辑 3D 地形系统，游戏里刷地形、做大地图的标配插件。Godot 4.x 专用。",
       "week": "2026-W49",
       "stars": 5040,
       "starsReal": true,
@@ -659,7 +659,7 @@
       "description": "Godot 4.8 第二个发布候选（RC2）上线，说明引擎已基本稳定、临近正式发布。RC 阶段主要修最后一轮 bug，不新增功能，想尝鲜可用，正式项目建议等正式版。",
       "week": "2026-W49",
       "source": "官方",
-      "stars": 50,
+      "stars": 0,
       "starsReal": false
     },
     {
@@ -676,7 +676,7 @@
       "description": "W4 Games 把商业主机移植技术捐给了 Godot 基金会，意味着未来开发者上主机（Switch/Xbox/PS）的门槛可能降低。对想做主机发布的人是重要利好。",
       "week": "2026-W49",
       "source": "官方",
-      "stars": 80,
+      "stars": 0,
       "starsReal": false
     },
     {
@@ -692,7 +692,7 @@
       "description": "从 Godot 4.8 起，用 Godot XR 平台做的项目可直接原生运行在 Apple Vision Pro（M2 和 M5 芯片）。做 VR/XR 内容的开发者可以关注。",
       "week": "2026-W49",
       "source": "官方",
-      "stars": 70,
+      "stars": 0,
       "starsReal": false
     },
     {
@@ -709,7 +709,7 @@
       "description": "Godot 2026 年度作品集发布，从 422 份投稿里精选出社区最佳作品。适合找灵感、了解引擎能做多好。",
       "week": "2026-W49",
       "source": "官方",
-      "stars": 60,
+      "stars": 0,
       "starsReal": false
     },
     {
@@ -726,7 +726,7 @@
       "description": "Manus 成为 Godot 基金会白金赞助商，为引擎的持续免费、开源开发提供资金支持。是生态健康的一个信号。",
       "week": "2026-W49",
       "source": "官方",
-      "stars": 40,
+      "stars": 0,
       "starsReal": false
     }
   ]
