@@ -43,9 +43,12 @@ JSON_PATH = "resources.json"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) resource-collector"
 
 # ---------------- AI 配置 ----------------
-# 模型可以换：DeepSeek-R1、gpt-4o-mini、Meta-Llama-3.1-8B-Instruct 等都行。
-MODEL = "gpt-4o-mini"
-GH_MODELS_ENDPOINT = "https://models.inference.ai.azure.com/chat/completions"
+# 模型可以换：openai/gpt-4o-mini、openai/gpt-4.1-mini、meta-llama/... 等都行。
+# 注意：模型名必须带厂商前缀，否则新端点会报 Unknown model。
+MODEL = "openai/gpt-4o-mini"
+# 旧端点 models.inference.ai.azure.com 已于 2025-10-17 下线，必须用新的。
+GH_MODELS_ENDPOINT = "https://models.github.ai/inference/chat/completions"
+GH_MODELS_API_VERSION = "2022-11-28"
 
 # ---------------- 来源 1：官方 RSS ----------------
 RSS_URL = "https://godotengine.org/rss.xml"
@@ -474,7 +477,10 @@ def ai_curate(cand, topics, categories):
     }
 
     try:
-        resp = http_post_json(GH_MODELS_ENDPOINT, payload, headers={"Authorization": f"Bearer {t}"})
+        resp = http_post_json(GH_MODELS_ENDPOINT, payload, headers={
+            "Authorization": f"Bearer {t}",
+            "X-GitHub-Api-Version": GH_MODELS_API_VERSION,
+        })
         content = resp["choices"][0]["message"]["content"].strip()
     except Exception as e:
         print(f"  AI 调用失败：{type(e).__name__}: {e}", flush=True)
@@ -597,6 +603,7 @@ def main():
     added = 0
     ai_calls = 0
     ai_errors = 0
+    ai_broken = False
     bucket_used = {}
 
     for cand in candidates:
@@ -608,6 +615,7 @@ def main():
             break
         if ai_errors >= 2:
             print("AI 连续失败，疑似撞额度，本次停止送审", flush=True)
+            ai_broken = True
             break
 
         key = cand["url"].rstrip("/").lower()
@@ -706,6 +714,12 @@ def main():
 
     print(f"完成：新增 {added} 条，AI 调用 {ai_calls} 次，现有 {len(resources)} 条，"
           f"lastUpdated={data['lastUpdated']}", flush=True)
+
+    # AI 全程调不通（端点失效、额度耗尽等）时让任务显式失败，
+    # 否则 Actions 会显示绿色成功，但你以为收录到了内容，其实一条都没收到。
+    if ai_broken and added == 0:
+        print("错误：AI 接口不可用，本次没有收录任何内容", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
