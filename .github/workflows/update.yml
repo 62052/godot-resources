@@ -21,6 +21,29 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: 诊断 AI 接口（临时）
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== DNS ==="
+          getent hosts models.github.ai || true
+          echo "=== 根路径 ==="
+          curl -s -m 30 -D - -o /tmp/root.txt https://models.github.ai/ | head -12
+          echo "--- body ---"; head -c 300 /tmp/root.txt; echo
+          echo "=== chat/completions 原始响应 ==="
+          curl -s -m 60 -D /tmp/h.txt -o /tmp/b.txt -X POST \
+            https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":20}'
+          echo "--- 响应头 ---"; head -15 /tmp/h.txt
+          echo "--- 响应体（前 800 字节）---"; head -c 800 /tmp/b.txt; echo
+          echo "=== 列出可用模型 ==="
+          curl -s -m 30 -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://models.github.ai/catalog/models | head -c 600; echo
+
       - name: 运行 AI 精选脚本
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
