@@ -21,6 +21,25 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: 探测候选 AI 服务（临时）
+        run: |
+          probe() {
+            echo "=== $1 ==="
+            echo "--- DNS ---"
+            getent hosts "$2" || echo "(DNS 失败)"
+            echo "--- 接口返回 ---"
+            curl -s -m 25 -w "\n[HTTP %{http_code} ct=%{content_type}]\n" "$3" | head -c 400
+            echo
+          }
+          probe "Groq"            "api.groq.com"                      "https://api.groq.com/openai/v1/models"
+          probe "Zhipu GLM"       "open.bigmodel.cn"                  "https://open.bigmodel.cn/api/paas/v4/models"
+          probe "OpenRouter"      "openrouter.ai"                     "https://openrouter.ai/api/v1/models"
+          probe "Google AI Studio" "generativelanguage.googleapis.com" "https://generativelanguage.googleapis.com/v1beta/models"
+          probe "Cerebras"        "api.cerebras.ai"                   "https://api.cerebras.ai/v1/models"
+          echo "=== 出口 IP 地区 ==="
+          curl -s -m 20 https://ipinfo.io/json | head -c 300
+          echo
+
       - name: 运行 AI 精选脚本
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
