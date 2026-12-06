@@ -3658,26 +3658,6 @@
       "starsReal": false,
       "source": "官方文档",
       "topic": "入门/综合"
-    },
-    {
-      "id": "doc-tutorials-xr",
-      "title": "XR（VR / AR）开发",
-      "category": "官方入口与文档",
-      "tags": [
-        "XR",
-        "VR",
-        "AR"
-      ],
-      "url": "https://docs.godotengine.org/en/stable/tutorials/xr/index.html",
-      "description": "手册里 XR 相关内容的总入口，覆盖虚拟现实与增强现实开发。",
-      "week": "2026-W49",
-      "added": "2026-12-06",
-      "published": "",
-      "origin": "人工整理",
-      "stars": 0,
-      "starsReal": false,
-      "source": "官方文档",
-      "topic": "XR/虚拟现实"
     }
   ]
 }

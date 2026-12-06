@@ -135,6 +135,9 @@
     transition: background .12s; user-select: none;
   }
   .side-title.foldable:hover { background: var(--tag-bg); color: var(--text); }
+  /* 这一组选了具体值（不是「全部」）时标题变色，一眼能看出开着哪些筛选 */
+  .side-title.foldable.has-filter { color: var(--accent); }
+  .side-title.foldable.has-filter .caret { color: var(--accent); }
   .side-title.foldable .caret {
     margin-left: auto; font-size: 10px; transition: transform .15s; color: var(--muted);
   }
@@ -225,6 +228,14 @@
   .pg-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(79,140,255,.08); font-weight: 600; }
   .pg-gap { padding: 0 4px; color: var(--muted); }
   .pg-info { margin-left: 6px; font-size: 12px; color: var(--muted); }
+  .pg-jump { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 12px; color: var(--muted); }
+  .pg-jump input {
+    width: 58px; padding: 6px 8px; border-radius: 8px; text-align: center;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13px; outline: none;
+  }
+  .pg-jump input:focus { border-color: var(--accent); }
+  .pg-jump .pg-btn { padding: 6px 10px; }
 
   /* ---- 设置弹窗 ---- */
   .set-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -594,7 +605,7 @@
     </div>
     <div class="help-item">
       <div class="ico">◧</div>
-      <div class="txt"><h4>左边：筛选</h4><p>左栏从上到下是搜索、排序、形态、主题、项目新旧、来源。四个筛选可以叠加，比如「主题=水体」+「来源=GitHub」就只看 GitHub 上的水体项目。每个选项后面的数字，是「其它筛选已生效的前提下，选了它还剩多少条」。各分组标题可以点击折叠或展开，折叠状态会记住。</p></div>
+      <div class="txt"><h4>左边：筛选</h4><p>左栏从上到下是搜索、排序、形态、主题、项目新旧、来源。四个筛选可以叠加，比如「主题=水体」+「来源=GitHub」就只看 GitHub 上的水体项目。每个选项后面的数字，是「其它筛选已生效的前提下，选了它还剩多少条」。各分组标题可以点击折叠或展开，折叠状态会记住。某一组选了具体值（不是「全部」），它的标题会变成蓝色，一眼能看出现在开着哪些筛选。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">⏳</div>
@@ -622,7 +633,7 @@
     </div>
     <div class="help-item">
       <div class="ico">⚙</div>
-      <div class="txt"><h4>设置：滚动还是换页</h4><p>右栏最下面的「⚙ 设置」里有两项。一是浏览方式：选「滚动」，往下滑到底会自动加载下一批，不用点按钮；选「切换」，列表底下会出现页码和「上一页 / 下一页」，一次只看一页。二是「项目单次显示上限」：滚动方式下每滑到底加这么多条，切换方式下每页显示这么多条。默认 10 条，最低 4 条。设置会记住，下次打开还是这样。</p></div>
+      <div class="txt"><h4>设置：滚动还是换页</h4><p>右栏最下面的「⚙ 设置」里有两项。一是浏览方式：选「滚动」，往下滑到底会自动加载下一批，不用点按钮；选「切换」，列表底下会出现换页条，一次只看一页。换页条最左边「«」跳到第一页、最右边「»」跳到最后一页，中间是页码和「上一页 / 下一页」，右侧有个输入框，直接打数字按回车（或点「跳转」）就跳到那一页。二是「项目单次显示上限」：滚动方式下每滑到底加这么多条，切换方式下每页显示这么多条。默认 10 条，最低 4 条。设置会记住，下次打开还是这样。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">📅</div>
@@ -927,6 +938,16 @@ function buildFilters() {
   buildFilter('topic', 'topic', 'topic-list');
   buildFilter('source', 'source', 'source-list');
   buildAgeFilter();
+  syncGroupTitles();
+}
+
+// 某一组选了具体值（不是「全部」）时给它标题加 has-filter，标题变色
+function syncGroupTitles() {
+  document.querySelectorAll('.side-title.foldable[data-fold]').forEach(title => {
+    const axis = title.dataset.fold;
+    const v = state[axis];
+    title.classList.toggle('has-filter', !!v && v !== ALL);
+  });
 }
 
 // 排序按钮
@@ -1115,34 +1136,59 @@ function renderFooter(total, shownCount, totalPages) {
     pager.style.display = 'flex';
     const btn = (label, page, opts) => {
       const o = opts || {};
-      return `<button class="pg-btn${o.active ? ' active' : ''}" data-page="${page}"${o.disabled ? ' disabled' : ''}>${label}</button>`;
+      return `<button class="pg-btn${o.active ? ' active' : ''}" data-page="${page}"${o.disabled ? ' disabled' : ''}${o.title ? ` title="${esc(o.title)}"` : ''}>${label}</button>`;
     };
     // 页码太多时只留当前页附近的，中间用 … 代替
     const pages = [];
     for (let p = 1; p <= totalPages; p++) {
       if (p === 1 || p === totalPages || Math.abs(p - state.page) <= 1) pages.push(p);
     }
-    let html = btn('上一页', state.page - 1, { disabled: state.page <= 1 });
+    const atFirst = state.page <= 1;
+    const atLast = state.page >= totalPages;
+    let html = btn('«', 1, { disabled: atFirst, title: '第一页' });
+    html += btn('‹ 上一页', state.page - 1, { disabled: atFirst });
     let prev = 0;
     pages.forEach(p => {
       if (prev && p - prev > 1) html += `<span class="pg-gap">…</span>`;
       html += btn(String(p), p, { active: p === state.page });
       prev = p;
     });
-    html += btn('下一页', state.page + 1, { disabled: state.page >= totalPages });
+    html += btn('下一页 ›', state.page + 1, { disabled: atLast });
+    html += btn('»', totalPages, { disabled: atLast, title: '最后一页' });
     html += `<span class="pg-info">第 ${state.page} / ${totalPages} 页 · 共 ${total} 条</span>`;
+    // 跳页：直接输入页码回车或点「跳转」
+    html += `<span class="pg-jump">跳到<input type="number" id="pg-jump" min="1" max="${totalPages}" value="${state.page}" inputmode="numeric" aria-label="跳到第几页" />页<button class="pg-btn" id="pg-go">跳转</button></span>`;
     pager.innerHTML = html;
-    pager.querySelectorAll('.pg-btn').forEach(el => {
-      el.onclick = () => {
-        const p = Number(el.dataset.page);
-        if (!p || p === state.page || p < 1 || p > totalPages) return;
-        state.page = p;
-        render();
-        // 换页后回到列表顶部，不然还停在上一页的位置看着像没变
-        const mid = document.querySelector('.mid');
-        if (mid && mid.scrollIntoView) mid.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      };
+
+    const go = (p) => {
+      p = Math.floor(Number(p));
+      if (!isFinite(p) || p < 1) p = 1;
+      if (p > totalPages) p = totalPages;
+      if (p === state.page) return;
+      state.page = p;
+      render();
+      // 换页后回到列表顶部，不然还停在上一页的位置看着像没变
+      const mid = document.querySelector('.mid');
+      if (mid && mid.scrollIntoView) mid.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+
+    pager.querySelectorAll('.pg-btn[data-page]').forEach(el => {
+      el.onclick = () => go(el.dataset.page);
     });
+
+    const jump = pager.querySelector('#pg-jump');
+    const goBtn = pager.querySelector('#pg-go');
+    if (jump && goBtn) {
+      goBtn.onclick = () => go(jump.value);
+      jump.onkeydown = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); go(jump.value); }
+      };
+      // 输入时只留数字，输完按回车或点「跳转」才真的跳
+      jump.oninput = () => {
+        const v = jump.value.replace(/[^\d]/g, '');
+        if (v !== jump.value) jump.value = v;
+      };
+    }
   } else {
     pager.style.display = 'none';
     pager.innerHTML = '';
