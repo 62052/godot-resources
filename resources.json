@@ -476,7 +476,7 @@
       "url": "https://github.com/TokisanGames/Terrain3D",
       "description": "高性能可编辑 3D 地形系统，游戏里刷地形、做大地图的标配插件。Godot 4.x 专用。",
       "week": "2026-W49",
-      "stars": 5044,
+      "stars": 5045,
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
@@ -945,7 +945,7 @@
       "description": "全托管的联机后端：全球大厅与匹配、属性/变换同步（带插值）、Steam 好友加入、云存档、排行榜、语音聊天，不用自己搭服务器和搞端口转发。适用于 Godot 4.5+，有免费额度。",
       "week": "2026-W49",
       "source": "GitHub",
-      "stars": 169,
+      "stars": 170,
       "starsReal": true,
       "added": "2026-12-06",
       "published": "2023-11-08"
@@ -997,7 +997,7 @@
       "url": "https://github.com/WhoStoleMyCoffee/raytraced-audio",
       "description": "给 Godot 加程序化音频效果：回声、室外环境声、闷音。不需要手工划分区域做关卡，只要在场景里放一个 RaytracedAudioListener 节点即可；把 AudioPlayer3D 换成 RaytracedAudioPlayer3D，声音在墙后会自动变闷。插件会自动创建 Reverb 与 Ambient 两条音频总线，名称可在 Project Settings > Raytraced Audio 里改。",
       "week": "2026-W49",
-      "stars": 530,
+      "stars": 531,
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
@@ -2599,7 +2599,7 @@
       "url": "https://github.com/foxssake/netfox",
       "description": "为 Godot 打造响应式在线游戏的一组插件。特性：多台机器之间的时间保持一致、支持客户端-服务器架构等。环境：支持 Godot 4.x；每个插件的依赖都已打包在发布包里（v1.1.1 之前的发布需要另外下载 with-deps 版本）。注意：Forest Brawl 等示例是按 Godot 4.1 写的，在其他版本上不一定能跑。",
       "week": "2026-W49",
-      "stars": 1144,
+      "stars": 1145,
       "starsReal": true,
       "source": "GitHub",
       "topic": "网络/联机",
@@ -2761,7 +2761,7 @@
       "url": "https://github.com/bitbrain/beehave",
       "description": "用行为树构建 AI 系统的 Godot 插件。在场景树里用节点搭建行为树并挂到任意节点上；编辑器内有专门的调试视图，可以在运行时分析行为树正在做什么。官网上有 Godot 4.x 与 Godot 3.5 两版教程。",
       "week": "2026-W49",
-      "stars": 3339,
+      "stars": 3340,
       "starsReal": true,
       "source": "GitHub",
       "topic": "AI/行为树",
@@ -3658,6 +3658,106 @@
       "starsReal": false,
       "source": "官方文档",
       "topic": "入门/综合"
+    },
+    {
+      "id": "al-4244",
+      "title": "关卡资产快速放置工具（Godot Asset Placer）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "关卡设计",
+        "3D工具",
+        "效率提升"
+      ],
+      "url": "https://github.com/levinzonr/godot-asset-placer",
+      "description": "专为 Godot 4.4 设计的 3D 关卡设计插件，支持一键随机放置、快捷键自定义以及地形/平面散布模式，能显著提升原型制作和场景搭建效率。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2025-07-20",
+      "origin": "AssetLib",
+      "stars": 270,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "gh-donchitos-claude-code-game-studios",
+      "title": "Claude Code 游戏工作室（Claude-Code-Game-Studios）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI开发",
+        "自动化",
+        "游戏原型"
+      ],
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "description": "这是一个将 Claude Code 转化为 49 个 AI 代理的完整游戏开发套件，包含 75 种工作流技能。它通过自然语言指令生成可玩的浏览器原型，并支持迭代修改、分享和转化为正式项目。",
+      "week": "2026-W46",
+      "added": "2026-12-07",
+      "published": "2026-02-12",
+      "origin": "GitHub检索",
+      "stars": 42296,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "al-5612",
+      "title": "资源管理器增强插件（Assets2Godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "资源管理",
+        "导入工具",
+        "材质编辑"
+      ],
+      "url": "https://github.com/ikonnow/Assets2Godot",
+      "description": "在编辑器内直接浏览下载 Poly Haven 等素材库，支持 .blend 转 .tres、拖拽导入模型和 HDRI，并具备智能材质分配功能。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2026-11-13",
+      "origin": "AssetLib",
+      "stars": 3,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "gh-heroiclabs-nakama",
+      "title": "Nakama 游戏后端服务器",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "后端",
+        "联机",
+        "服务器"
+      ],
+      "url": "https://github.com/heroiclabs/nakama",
+      "description": "一款功能全面的开源游戏后端服务，支持多人联机、排行榜、聊天和社交功能。它使用 Go 语言编写，需要 CockroachDB 或兼容 Postgres 的数据库，支持 Docker 快速部署，适合需要复杂后端逻辑的独立游戏开发。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2017-01-14",
+      "origin": "GitHub检索",
+      "stars": 13821,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机"
+    },
+    {
+      "id": "al-5320",
+      "title": "CGHEVEN 资源库（CGHEVEN Asset Library）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "资源管理",
+        "素材浏览",
+        "一键导入"
+      ],
+      "url": "https://github.com/cgheven/Godot-Asset-library-Addon",
+      "description": "这是一个基于 cgheven.com 的编辑器内资源浏览器，支持 3D 模型、HDRI 和动画翻页书。提供分类筛选、搜索、预览和一键导入功能，支持跨插件同步下载。",
+      "week": "2026-W48",
+      "added": "2026-12-07",
+      "published": "2026-07-03",
+      "origin": "AssetLib",
+      "stars": 0,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具"
     }
   ]
 }
