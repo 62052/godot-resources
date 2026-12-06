@@ -53,10 +53,11 @@ AI_MODEL = os.environ.get("AI_MODEL", "glm-4.7-flash")
 AI_ENDPOINT = AI_BASE.rstrip("/") + "/chat/completions"
 AI_KEY_ENV = "AI_API_KEY"          # 仓库 Settings → Secrets 里加这个名字
 # 智谱免费档并发只有 1，且单次约 15~25 秒，必须串行、不能并发。
-AI_MIN_INTERVAL = 2.0              # 两次调用之间至少隔这么多秒
+AI_MIN_INTERVAL = 20.0             # 两次调用之间的间隔下限（秒）
+AI_MAX_INTERVAL = 120.0            # 撞限流后间隔上限（秒）
 AI_TIMEOUT = 90                    # 单次调用超时（秒），免费档慢
 AI_MAX_RETRY = 2                   # 失败后重试次数（撞 429 限流时有用）
-AI_RETRY_BACKOFF = 30              # 重试前等待（秒）
+AI_RETRY_BACKOFF = 30              # 重试前额外等待（秒）
 
 # ---------------- 来源 1：官方 RSS ----------------
 RSS_URL = "https://godotengine.org/rss.xml"
@@ -96,7 +97,7 @@ BUCKET_CAPS = {"ai": 2, "game": 2}
 
 # ---------------- 每日限额（防止撞 AI 额度、也防止站里刷屏） ----------------
 MAX_NEW_PER_RUN = 10   # 一次运行最多新增几条
-MAX_AI_CALLS = 40      # 一次运行最多送审几条给 AI
+MAX_AI_CALLS = 15      # 一次运行最多送审几条给 AI（免费档限流严，送太多会跑一小时）
 
 README_NAMES = ["README.md", "readme.md", "README.MD", "Readme.md", "README"]
 
@@ -115,8 +116,9 @@ def ai_key():
     return os.environ.get(AI_KEY_ENV, "").strip()
 
 
-# 记录上次 AI 调用时间，用于控制调用间隔（免费档并发只有 1）
+# 记录上次 AI 调用时间与当前间隔，用于控制调用节奏（免费档并发只有 1）
 _ai_last_call = 0.0
+_ai_interval = AI_MIN_INTERVAL
 
 
 def http_get(url, timeout=30, headers=None):
@@ -494,9 +496,10 @@ def ai_curate(cand, topics, categories):
         "max_tokens": 600,
     }
 
-    # 免费档并发只有 1，必须串行；撞限流（429）时退避重试。
-    global _ai_last_call
-    gap = AI_MIN_INTERVAL - (time.time() - _ai_last_call)
+    # 免费档限流按分钟算（实测两次成功之间要隔 50~150 秒），
+    # 所以用自适应间隔：撞限流就拉长，连续成功再慢慢缩回来。
+    global _ai_last_call, _ai_interval
+    gap = _ai_interval - (time.time() - _ai_last_call)
     if gap > 0:
         time.sleep(gap)
 
@@ -509,20 +512,40 @@ def ai_curate(cand, topics, categories):
             })
             content = resp["choices"][0]["message"]["content"].strip()
             last_err = None
+            # 成功一次就把间隔往回缩，但不低于下限
+            _ai_interval = max(AI_MIN_INTERVAL, _ai_interval * 0.8)
+            break
+        except urllib.error.HTTPError as e:
+            last_err = e
+            # 把服务端返回的正文打出来，才能看清是限流还是别的问题
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8", "ignore")[:200]
+            except Exception:
+                pass
+            if attempt < AI_MAX_RETRY and e.code in (429, 503):
+                wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
+                # 撞限流说明当前间隔太短，直接加倍
+                _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
+                print(f"  AI 限流(HTTP {e.code})，{wait:.0f} 秒后重试"
+                      f"（{attempt + 1}/{AI_MAX_RETRY}，下次间隔调为 {_ai_interval:.0f}s）"
+                      + (f"：{detail}" if detail else ""), flush=True)
+                time.sleep(wait)
+                continue
+            print(f"  AI 调用失败：HTTP {e.code} {detail}", flush=True)
             break
         except Exception as e:
             last_err = e
-            msg = str(e)
-            # 限流或网关超时：等一会儿再试
-            if attempt < AI_MAX_RETRY and ("429" in msg or "timed out" in msg.lower() or "timeout" in msg.lower()):
+            if attempt < AI_MAX_RETRY and ("timed out" in str(e).lower() or "timeout" in str(e).lower()):
                 wait = AI_RETRY_BACKOFF * (attempt + 1)
-                print(f"  AI 限流/超时，{wait} 秒后重试（{attempt + 1}/{AI_MAX_RETRY}）", flush=True)
+                print(f"  AI 超时，{wait} 秒后重试（{attempt + 1}/{AI_MAX_RETRY}）", flush=True)
                 time.sleep(wait)
                 continue
             break
 
     if last_err is not None:
-        print(f"  AI 调用失败：{type(last_err).__name__}: {last_err}", flush=True)
+        if not isinstance(last_err, urllib.error.HTTPError):
+            print(f"  AI 调用失败：{type(last_err).__name__}: {last_err}", flush=True)
         return "ERROR"
 
     m = re.search(r"\{.*\}", content, re.S)
@@ -658,7 +681,7 @@ def main():
 
     if ai_enabled and candidates:
         print(f"共 {len(candidates)} 条候选，最多送审 {MAX_AI_CALLS} 条、新增 {MAX_NEW_PER_RUN} 条", flush=True)
-        print(f"模型 {AI_MODEL}，免费档并发 1，预计耗时 {MAX_AI_CALLS * 20 // 60} 分钟以内", flush=True)
+        print(f"模型 {AI_MODEL}，免费档限流较严，串行调用，预计耗时 {MAX_AI_CALLS * 60 // 60} 分钟以上", flush=True)
 
     for cand in candidates:
         if added >= MAX_NEW_PER_RUN:
@@ -667,8 +690,10 @@ def main():
         if ai_calls >= MAX_AI_CALLS:
             print(f"已达本次 AI 调用上限 {MAX_AI_CALLS} 次，停止", flush=True)
             break
-        if ai_errors >= 2:
-            print("AI 连续失败，疑似撞额度，本次停止送审", flush=True)
+        # 单条失败已经重试过 2 次了，连续 3 条都失败才认定接口不可用。
+        # （限流是常态，不能撞一次就整轮放弃。）
+        if ai_errors >= 3:
+            print("AI 连续 3 条都失败，接口不可用，本次停止送审", flush=True)
             ai_broken = True
             break
 
