@@ -633,7 +633,7 @@
     </div>
     <div class="help-item">
       <div class="ico">⚙</div>
-      <div class="txt"><h4>设置：滚动还是换页</h4><p>右栏最下面的「⚙ 设置」里有两项。一是浏览方式：选「滚动」，往下滑到底会自动加载下一批，不用点按钮；选「切换」，列表底下会出现换页条，一次只看一页。换页条最左边「«」跳到第一页、最右边「»」跳到最后一页，中间是页码和「上一页 / 下一页」，右侧有个输入框，直接打数字按回车（或点「跳转」）就跳到那一页。二是「项目单次显示上限」：滚动方式下每滑到底加这么多条，切换方式下每页显示这么多条。默认 10 条，最低 4 条。设置会记住，下次打开还是这样。</p></div>
+      <div class="txt"><h4>设置：滚动还是换页</h4><p>右栏最下面的「⚙ 设置」里有两项。一是浏览方式：选「滚动」，往下滑到底会自动加载下一批，不用点按钮；选「切换」，列表底下会出现换页条，一次只看一页。换页条上有页码和「上一页 / 下一页」，页码太多时只显示当前页附近的，中间用 … 代替；第一页和最后一页的页码始终在，所以想回开头或跳到末尾直接点它们。右侧还有个输入框，打数字按回车（或点「跳转」）就直接跳到那一页。二是「项目单次显示上限」：滚动方式下每滑到底加这么多条，切换方式下每页显示这么多条。默认 10 条，最低 4 条。设置会记住，下次打开还是这样。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">📅</div>
@@ -1145,8 +1145,8 @@ function renderFooter(total, shownCount, totalPages) {
     }
     const atFirst = state.page <= 1;
     const atLast = state.page >= totalPages;
-    let html = btn('«', 1, { disabled: atFirst, title: '第一页' });
-    html += btn('‹ 上一页', state.page - 1, { disabled: atFirst });
+    // 首末页靠页码里的 1 和最后一页就能点到，不再单独放 « » 两个按钮
+    let html = btn('‹ 上一页', state.page - 1, { disabled: atFirst });
     let prev = 0;
     pages.forEach(p => {
       if (prev && p - prev > 1) html += `<span class="pg-gap">…</span>`;
@@ -1154,7 +1154,6 @@ function renderFooter(total, shownCount, totalPages) {
       prev = p;
     });
     html += btn('下一页 ›', state.page + 1, { disabled: atLast });
-    html += btn('»', totalPages, { disabled: atLast, title: '最后一页' });
     html += `<span class="pg-info">第 ${state.page} / ${totalPages} 页 · 共 ${total} 条</span>`;
     // 跳页：直接输入页码回车或点「跳转」
     html += `<span class="pg-jump">跳到<input type="number" id="pg-jump" min="1" max="${totalPages}" value="${state.page}" inputmode="numeric" aria-label="跳到第几页" />页<button class="pg-btn" id="pg-go">跳转</button></span>`;

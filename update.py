@@ -59,6 +59,8 @@ AI_MAX_INTERVAL = 120.0            # 撞限流后间隔上限（秒）
 AI_TIMEOUT = 90                    # 单次调用超时（秒），免费档慢
 AI_MAX_RETRY = 2                   # 失败后重试次数（撞 429 限流时有用）
 AI_RETRY_BACKOFF = 30              # 重试前额外等待（秒）
+# 输出 token 上限。思考模式已关（见 ai_curate），这个值只用来容纳 JSON 正文。
+AI_MAX_TOKENS = 900
 
 # ---------------- 来源 1：官方 RSS ----------------
 RSS_URL = "https://godotengine.org/rss.xml"
@@ -576,7 +578,11 @@ def ai_curate(cand, topics, categories):
             {"role": "user", "content": user},
         ],
         "temperature": 0.3,
-        "max_tokens": 600,
+        "max_tokens": AI_MAX_TOKENS,
+        # glm-4.7-flash 默认会先输出一大段思考过程（reasoning_content），
+        # 实测 600 token 配额被思考吃光（597/600），正式回答 content 是空字符串，
+        # 于是每条都被判「没按 JSON 格式回答」。这里显式关掉思考。
+        "thinking": {"type": "disabled"},
     }
 
     # 免费档限流按分钟算（实测两次成功之间要隔 50~150 秒），
@@ -593,7 +599,13 @@ def ai_curate(cand, topics, categories):
             resp = http_post_json(AI_ENDPOINT, payload, timeout=AI_TIMEOUT, headers={
                 "Authorization": f"Bearer {key}",
             })
-            content = resp["choices"][0]["message"]["content"].strip()
+            msg = resp["choices"][0]["message"]
+            content = (msg.get("content") or "").strip()
+            if not content:
+                # 万一思考没关掉、正式回答还是空的，就从思考内容里兜底捞 JSON
+                content = (msg.get("reasoning_content") or "").strip()
+                if content:
+                    print("  （正式回答为空，改从思考内容里找 JSON）", flush=True)
             last_err = None
             # 成功一次就把间隔往回缩，但不低于下限
             _ai_interval = max(AI_MIN_INTERVAL, _ai_interval * 0.8)
@@ -614,6 +626,12 @@ def ai_curate(cand, topics, categories):
                       f"（{attempt + 1}/{AI_MAX_RETRY}，下次间隔调为 {_ai_interval:.0f}s）"
                       + (f"：{detail}" if detail else ""), flush=True)
                 time.sleep(wait)
+                continue
+            # 400 多半是 thinking 这个参数服务端不认（比如换了别的模型）。
+            # 去掉它再试一次，而不是整条候选作废。
+            if e.code == 400 and payload.get("thinking"):
+                print("  服务端不接受 thinking 参数，去掉后重试", flush=True)
+                payload.pop("thinking", None)
                 continue
             print(f"  AI 调用失败：HTTP {e.code} {detail}", flush=True)
             break
