@@ -189,6 +189,42 @@
   .reset-btn:hover, .filter-toggle:hover { border-color: var(--accent); color: var(--accent); }
   .filter-toggle { display: none; }
 
+  /* ---- 收藏 ---- */
+  .fav-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    font-size: 12px; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; line-height: 1.4;
+    transition: all .12s;
+  }
+  .fav-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .fav-btn.on { border-color: var(--gold); color: var(--gold); background: var(--tag-bg); font-weight: 600; }
+  .fav-actions { display: flex; gap: 8px; margin-top: 8px; }
+  /* 右栏最下面：收藏 + 随机 */
+  .right-bottom {
+    flex: none;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px;
+  }
+  .rb-row { display: flex; align-items: center; gap: 8px; }
+  .rb-row .fopt { flex: 1; min-width: 0; }
+  .rb-row .mini-btn { flex: none; padding: 7px 12px; font-size: 13px; }
+  .rb-row .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .rb-row .mini-btn.on { border-color: var(--gold); color: var(--gold); background: var(--tag-bg); font-weight: 600; }
+  .mini-btn {
+    flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 12px; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: all .12s;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .fav-hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .fav-textarea {
+    width: 100%; min-height: 220px; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    font-size: 13px; line-height: 1.6; resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .fav-modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+  .fav-modal-note { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+
   .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .group-title {
     grid-column: 1 / -1;
@@ -491,6 +527,19 @@
         </div>
       </div>
       <aside class="detail" id="detail"></aside>
+      <div class="right-bottom">
+        <div class="rb-row">
+          <div class="fopt" id="fav-only" title="只看收藏的条目">
+            <span class="dot"></span><span class="nm">只看收藏</span><span class="ct" id="fav-count">0</span>
+          </div>
+          <button class="mini-btn" id="random-btn" title="不管筛选，从全站随机换一批">🎲 随机</button>
+        </div>
+        <div class="fav-actions">
+          <button class="mini-btn" id="fav-export">导出清单</button>
+          <button class="mini-btn" id="fav-import">导入</button>
+        </div>
+        <div class="fav-hint">收藏只存在这台电脑的这个浏览器里。换电脑或清浏览器数据会丢，重要的话点「导出清单」存一份。</div>
+      </div>
     </div>
   </div>
 
@@ -524,11 +573,19 @@
     </div>
     <div class="help-item">
       <div class="ico">▥</div>
-      <div class="txt"><h4>右边：上工具、下详情</h4><p>右栏上面是统计数字、「使用教程」和「切换主题」按钮；下面是选中项目的详情：名称、主题/形态/来源、发布时间、入库日期、标签、完整摘要、原链接，以及「打开原链接」和「复制链接」按钮。发布时间指项目本身什么时候出来的（GitHub 项目取仓库创建日期），不是我们收录它的日子。窄屏下详情会变成底部抽屉，点卡片自动弹出。</p></div>
+      <div class="txt"><h4>右边：上工具、下详情</h4><p>右栏上面是统计数字、「使用教程」和「切换主题」按钮；中间是选中项目的详情：名称、主题/形态/来源、发布时间、入库日期、标签、完整摘要、原链接，以及「打开原链接」和「复制链接」按钮；最下面是收藏和随机。发布时间指项目本身什么时候出来的（GitHub 项目取仓库创建日期），不是我们收录它的日子。窄屏下详情会变成底部抽屉，点卡片自动弹出。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">★</div>
       <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源。金色「★ 数字」是 GitHub 真实 star 数；紫色「荐 ★×N」是 AI 推荐度（AI 评估这条内容值不值得看），最高 5 星——只有教程、文档、着色器这类没有 star 可数的内容才有，GitHub 项目一律用真实 star 数。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">☆</div>
+      <div class="txt"><h4>收藏</h4><p>每张卡片和详情里都有「☆ 收藏」按钮，点一下变成「★ 已收藏」。右栏最下面的「只看收藏」可以只列出你收藏的条目。收藏只存在这台电脑的这个浏览器里——换电脑或清掉浏览器数据就没了，所以重要的话点「导出清单」存一份，换电脑时用「导入」粘回来。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">🎲</div>
+      <div class="txt"><h4>随机</h4><p>右栏最下面「只看收藏」旁边的「🎲 随机」，点一下就从全站随便抽 20 条铺在中间列表里，标题变成「随机推荐」，不管你左边筛了什么。再点一次换一批。想回到正常浏览，动一下左边的筛选、搜索或排序就自动退出了。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">📅</div>
@@ -552,6 +609,23 @@
   </div>
 </div>
 
+<!-- 收藏导出 / 导入弹窗 -->
+<div class="modal-mask" id="fav-mask">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h2 id="fav-title">收藏清单</h2>
+      <button class="modal-close" id="fav-close">✕</button>
+    </div>
+    <div class="fav-modal-note" id="fav-note"></div>
+    <textarea class="fav-textarea" id="fav-text" spellcheck="false"></textarea>
+    <div class="fav-modal-actions">
+      <button class="mini-btn" id="fav-copy" style="flex:none;">复制</button>
+      <button class="mini-btn" id="fav-download" style="flex:none;">下载成文件</button>
+      <button class="mini-btn" id="fav-apply" style="flex:none; display:none;">导入</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div style="margin-bottom: 8px;">Godot 游戏开发资源库 · 每日更新 · 数据来自 resources.json</div>
   <div style="font-size: 12px; max-width: 720px; margin: 0 auto; line-height: 1.7; color: #5d6470;">
@@ -567,6 +641,8 @@ const state = {
   topic: '全部',      // 主题
   source: '全部',     // 来源
   age: '全部',        // 项目新旧
+  favOnly: false,     // 只看收藏
+  randomIds: null,    // 随机模式：抽中的一批 id；null 表示没在随机模式
   sortKey: 'date',    // date | stars
   sortOrder: 'desc',  // desc | asc
   selectedId: null,
@@ -596,6 +672,37 @@ document.getElementById('theme-btn').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   applyTheme(cur === 'light' ? 'dark' : 'light');
 });
+
+// ===== 收藏（存在浏览器本地） =====
+const FAV_KEY = 'ziyuan-fav';
+let favorites = new Set();
+
+function loadFav() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    favorites = new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { favorites = new Set(); }
+}
+function saveFav() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (e) {}
+}
+function isFav(id) { return favorites.has(id); }
+function toggleFav(id) {
+  if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+  saveFav();
+}
+function favBtnHtml(r) {
+  const on = isFav(r.id);
+  return `<button class="fav-btn ${on ? 'on' : ''}" data-fav="${esc(r.id)}" title="${on ? '取消收藏' : '收藏这条'}">${on ? '★ 已收藏' : '☆ 收藏'}</button>`;
+}
+function syncFavCount() {
+  // 只数还在站内的（死链已被隐藏的不算）
+  const n = state.all.filter(r => favorites.has(r.id)).length;
+  const el = document.getElementById('fav-count');
+  if (el) el.textContent = n;
+  const box = document.getElementById('fav-only');
+  if (box) box.classList.toggle('active', state.favOnly);
+}
 
 // ===== 工具 =====
 function esc(s) {
@@ -657,10 +764,11 @@ function matches(r, except) {
   const okTopic = except === 'topic' || state.topic === ALL || r.topic === state.topic;
   const okSource = except === 'source' || state.source === ALL || r.source === state.source;
   const okAge = except === 'age' || state.age === ALL || ageOf(r) === state.age;
+  const okFav = except === 'fav' || !state.favOnly || isFav(r.id);
   const q = state.keyword.toLowerCase();
   const hay = (r.title + ' ' + (r.description || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
   const okKw = !q || hay.includes(q);
-  return okForm && okTopic && okSource && okAge && okKw;
+  return okForm && okTopic && okSource && okAge && okFav && okKw;
 }
 
 // ===== 左栏筛选 =====
@@ -687,6 +795,7 @@ function buildFilter(axis, field, boxId) {
   box.querySelectorAll('.fopt').forEach(el => {
     el.onclick = () => {
       state[axis] = el.dataset.val;
+      exitRandom();
       render();
     };
   });
@@ -708,7 +817,7 @@ function buildAgeFilter() {
     </div>`).join('');
 
   box.querySelectorAll('.fopt').forEach(el => {
-    el.onclick = () => { state.age = el.dataset.val; render(); };
+    el.onclick = () => { state.age = el.dataset.val; exitRandom(); render(); };
   });
 }
 
@@ -722,10 +831,10 @@ function buildFilters() {
 // 排序按钮
 function bindSort() {
   document.querySelectorAll('#seg-key button').forEach(btn => {
-    btn.onclick = () => { state.sortKey = btn.dataset.key; syncSort(); render(); };
+    btn.onclick = () => { state.sortKey = btn.dataset.key; exitRandom(); syncSort(); render(); };
   });
   document.querySelectorAll('#seg-order button').forEach(btn => {
-    btn.onclick = () => { state.sortOrder = btn.dataset.order; syncSort(); render(); };
+    btn.onclick = () => { state.sortOrder = btn.dataset.order; exitRandom(); syncSort(); render(); };
   });
 }
 function syncSort() {
@@ -737,11 +846,14 @@ function syncSort() {
 
 document.getElementById('search').addEventListener('input', e => {
   state.keyword = e.target.value.trim();
+  exitRandom();
   render();
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {
   state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL; state.age = ALL;
+  state.favOnly = false;
+  exitRandom();
   state.sortKey = 'date'; state.sortOrder = 'desc';
   document.getElementById('search').value = '';
   syncSort();
@@ -791,6 +903,7 @@ function cardHtml(r) {
       <div class="foot">
         <span>${esc(r.added || r.week || '')}</span>
         ${starHtml(r)}
+        ${favBtnHtml(r)}
         <a class="open" href="${esc(r.url)}" target="_blank" rel="noopener">打开 →</a>
       </div>
     </div>
@@ -798,57 +911,73 @@ function cardHtml(r) {
 }
 
 function render() {
-  const list = state.all.filter(r => matches(r, null));
+  const random = !!state.randomIds;
+  let list;
+  if (random) {
+    // 随机模式：不管筛选、不管排序，就按抽出来的顺序排
+    const byId = new Map(state.all.map(r => [r.id, r]));
+    list = state.randomIds.map(id => byId.get(id)).filter(Boolean);
+  } else {
+    list = state.all.filter(r => matches(r, null));
+    list.sort((a, b) => {
+      if (state.sortKey === 'stars') {
+        return state.sortOrder === 'desc' ? (b.stars || 0) - (a.stars || 0) : (a.stars || 0) - (b.stars || 0);
+      }
+      // 优先按入库日期，缺失时退回周次
+      const wa = a.added || a.week || '', wb = b.added || b.week || '';
+      return state.sortOrder === 'desc' ? wb.localeCompare(wa) : wa.localeCompare(wb);
+    });
+  }
 
-  list.sort((a, b) => {
-    if (state.sortKey === 'stars') {
-      return state.sortOrder === 'desc' ? (b.stars || 0) - (a.stars || 0) : (a.stars || 0) - (b.stars || 0);
-    }
-    // 优先按入库日期，缺失时退回周次
-    const wa = a.added || a.week || '', wb = b.added || b.week || '';
-    return state.sortOrder === 'desc' ? wb.localeCompare(wa) : wa.localeCompare(wb);
-  });
-
-  // 选中的条目如果被筛掉了，就自动换成列表第一条
+  // 选中的条目如果不在列表里，就自动换成列表第一条
   if (!list.some(r => r.id === state.selectedId)) {
     state.selectedId = list.length ? list[0].id : null;
   }
 
   const box = document.getElementById('list');
   const empty = document.getElementById('empty');
-  document.getElementById('result-count').textContent =
-    list.length === state.all.length ? `共 ${list.length} 条` : `筛出 ${list.length} 条 / 共 ${state.all.length} 条`;
+  document.getElementById('result-count').textContent = random
+    ? `随机 ${list.length} 条 / 共 ${state.all.length} 条`
+    : (list.length === state.all.length ? `共 ${list.length} 条` : `筛出 ${list.length} 条 / 共 ${state.all.length} 条`);
 
   if (!list.length) {
     box.innerHTML = '';
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
-    const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
-    const latestWeek = weeks[0] || '';
-    const newest = list.filter(r => (r.week || '') === latestWeek);
-    const older = list.filter(r => (r.week || '') !== latestWeek);
-
     let html = '';
-    if (newest.length) {
-      html += `<div class="group-title"><span class="dot-mark"></span>本周更新<span class="count">（${esc(latestWeek)} · ${newest.length} 条）</span></div>`;
-      html += newest.map(cardHtml).join('');
-    }
-    if (older.length) {
-      html += `<div class="group-title"><span class="dot-mark"></span>往期资源<span class="count">（${older.length} 条）</span></div>`;
-      html += older.map(cardHtml).join('');
+    if (random) {
+      html += `<div class="group-title"><span class="dot-mark"></span>随机推荐<span class="count">（${list.length} 条 · 再点一次「随机」换一批）</span></div>`;
+      html += list.map(cardHtml).join('');
+    } else {
+      const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
+      const latestWeek = weeks[0] || '';
+      const newest = list.filter(r => (r.week || '') === latestWeek);
+      const older = list.filter(r => (r.week || '') !== latestWeek);
+
+      if (newest.length) {
+        html += `<div class="group-title"><span class="dot-mark"></span>本周更新<span class="count">（${esc(latestWeek)} · ${newest.length} 条）</span></div>`;
+        html += newest.map(cardHtml).join('');
+      }
+      if (older.length) {
+        html += `<div class="group-title"><span class="dot-mark"></span>往期资源<span class="count">（${older.length} 条）</span></div>`;
+        html += older.map(cardHtml).join('');
+      }
     }
     box.innerHTML = html;
 
     box.querySelectorAll('.card').forEach(el => {
       el.onclick = (e) => {
         if (e.target.closest('.open')) return;   // 点「打开 →」直接跳走，不选中
+        const fb = e.target.closest('.fav-btn');
+        if (fb) { toggleFav(fb.dataset.fav); render(); return; }   // 点收藏只切收藏，不选中
         select(el.dataset.id);
       };
     });
   }
 
   buildFilters();
+  syncFavCount();
   renderDetail();
 }
 
@@ -898,12 +1027,15 @@ function renderDetail() {
     <div class="d-actions">
       <a class="jump-btn" href="${esc(r.url)}" target="_blank" rel="noopener">打开原链接 →</a>
       <button class="copy-btn" id="copy-btn">复制链接</button>
+      ${favBtnHtml(r)}
     </div>
   `;
 
   const closeBtn = document.getElementById('detail-close');
   if (closeBtn) closeBtn.onclick = closeSheet;
   document.getElementById('copy-btn').onclick = function () { copyLink(r.url, this); };
+  const favBtn = box.querySelector('.fav-btn');
+  if (favBtn) favBtn.onclick = function () { toggleFav(r.id); render(); };
 }
 
 function copyLink(url, btn) {
@@ -1081,10 +1213,146 @@ document.getElementById('log-close').addEventListener('click', closeLog);
 logMask.addEventListener('click', (e) => { if (e.target === logMask) closeLog(); });
 document.getElementById('stat-updated-box').addEventListener('click', () => openLogOverview(fmtYmd(new Date())));
 
+// ===== 收藏：只看收藏 / 导出 / 导入 =====
+const favMask = document.getElementById('fav-mask');
+
+document.getElementById('fav-only').addEventListener('click', () => {
+  state.favOnly = !state.favOnly;
+  exitRandom();
+  render();
+});
+
+function closeFavModal() {
+  favMask.classList.remove('show');
+  document.body.style.overflow = '';
+}
+favMask.addEventListener('click', (e) => { if (e.target === favMask) closeFavModal(); });
+document.getElementById('fav-close').addEventListener('click', closeFavModal);
+
+function favExportText() {
+  const items = state.all.filter(r => favorites.has(r.id));
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  const stamp = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  const head = `# Godot 资源收藏清单（导出时间 ${stamp}）\n# 共 ${items.length} 条\n\n`;
+  return head + items.map(r => `- [${r.title}](${r.url})`).join('\n') + '\n';
+}
+
+function openFavModal(mode) {
+  const title = document.getElementById('fav-title');
+  const note = document.getElementById('fav-note');
+  const text = document.getElementById('fav-text');
+  const copy = document.getElementById('fav-copy');
+  const dl = document.getElementById('fav-download');
+  const apply = document.getElementById('fav-apply');
+
+  if (mode === 'export') {
+    const n = state.all.filter(r => favorites.has(r.id)).length;
+    title.textContent = `导出收藏清单（${n} 条）`;
+    note.textContent = n
+      ? '下面是纯文本，可以复制到备忘录，或者下载成文件存着。以后换电脑了，把这段文字粘到「导入」里就能恢复。'
+      : '你还没有收藏任何内容。';
+    text.value = n ? favExportText() : '';
+    text.readOnly = true;
+    copy.style.display = ''; dl.style.display = ''; apply.style.display = 'none';
+  } else {
+    title.textContent = '导入收藏清单';
+    note.textContent = '把之前导出的清单整段粘贴到下面，再点「导入」。只认本站收录的链接，认不出的会跳过，不会报错。';
+    text.value = '';
+    text.readOnly = false;
+    copy.style.display = 'none'; dl.style.display = 'none'; apply.style.display = '';
+  }
+  favMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('fav-export').addEventListener('click', () => openFavModal('export'));
+document.getElementById('fav-import').addEventListener('click', () => openFavModal('import'));
+
+// ===== 随机：不管筛选，从全站换一批 =====
+const RANDOM_BATCH = 20;
+
+function exitRandom() {
+  if (!state.randomIds) return;
+  state.randomIds = null;
+  document.getElementById('random-btn').classList.remove('on');
+}
+
+function pickRandomBatch() {
+  const pool = state.all.slice();
+  // Fisher–Yates 洗牌后取前 N 条；不足 N 条就全取
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  state.randomIds = pool.slice(0, RANDOM_BATCH).map(r => r.id);
+}
+
+document.getElementById('random-btn').addEventListener('click', () => {
+  pickRandomBatch();
+  document.getElementById('random-btn').classList.add('on');
+  // 换了一批，详情里那条旧的可能不在新批次里，先清掉，让 render 选中第一条
+  state.selectedId = null;
+  render();
+  if (isNarrow()) openSheet();
+});
+
+document.getElementById('fav-copy').addEventListener('click', function () {
+  const text = document.getElementById('fav-text').value;
+  const btn = this;
+  const orig = btn.textContent;
+  const done = () => { btn.textContent = '已复制'; setTimeout(() => { btn.textContent = orig; }, 1400); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+
+document.getElementById('fav-download').addEventListener('click', () => {
+  const text = document.getElementById('fav-text').value;
+  if (!text) return;
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'godot-收藏清单.md';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+document.getElementById('fav-apply').addEventListener('click', () => {
+  const raw = document.getElementById('fav-text').value || '';
+  const urls = (raw.match(/https?:\/\/[^\s)\]"'<>]+/g) || [])
+    .map(u => u.replace(/[.,;]+$/, ''));
+  const index = new Map();
+  state.all.forEach(r => index.set(String(r.url || '').replace(/\/+$/, '').toLowerCase(), r));
+
+  let hit = 0, addedNow = 0, miss = 0;
+  urls.forEach(u => {
+    const r = index.get(u.replace(/\/+$/, '').toLowerCase());
+    if (!r) { miss++; return; }
+    hit++;
+    if (!favorites.has(r.id)) { favorites.add(r.id); addedNow++; }
+  });
+  saveFav();
+  closeFavModal();
+  render();
+  alert(`导入完成：认得 ${hit} 条（其中新增 ${addedNow} 条），跳过 ${miss} 条。`);
+});
+
 // 按 Esc 关闭
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (logMask.classList.contains('show')) closeLog();
+  if (favMask.classList.contains('show')) closeFavModal();
+  else if (logMask.classList.contains('show')) closeLog();
   else if (helpMask.classList.contains('show')) closeHelp();
   else if (document.getElementById('detail').classList.contains('show')) closeSheet();
 });
@@ -1095,6 +1363,7 @@ async function load() {
     const res = await fetch('resources.json');
     const data = await res.json();
     state.all = (data.resources || []).filter(r => !r.dead);   // 死链（仓库已删）不显示
+    loadFav();
 
     document.getElementById('stat-total').textContent = state.all.length;
     document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;

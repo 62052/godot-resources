@@ -22,12 +22,19 @@ jobs:
           python-version: "3.11"
 
       - name: 运行 AI 精选脚本
+        id: update
+        # 失败不立刻中断：后面还要把 star 刷新、死链巡检的改动存下来。
+        # 真正让任务标红的是最后那一步。
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: python update.py
 
       - name: 提交改动
+        # always：即使上面的脚本失败也要执行。
+        # 以前脚本一失败这一步就被跳过，等于 star 刷新和死链巡检白跑一趟。
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -35,6 +42,18 @@ jobs:
           if git diff --cached --quiet; then
             echo "没有新内容，跳过提交"
           else
-            git commit -m "auto: AI 精选更新 $(date +%Y-%m-%d)"
+            if [ "${{ steps.update.outcome }}" = "success" ]; then
+              msg="auto: AI 精选更新 $(date +%Y-%m-%d)"
+            else
+              msg="auto: 刷新 star 与死链巡检（AI 精选未成功） $(date +%Y-%m-%d)"
+            fi
+            git commit -m "$msg"
             git push
           fi
+
+      - name: AI 精选失败时标红
+        # 改动已经存下来了，但任务仍要标红提醒：AI 这次没收到任何内容。
+        if: steps.update.outcome != 'success'
+        run: |
+          echo "::error::AI 精选没有成功，本次只保存了 star 刷新、发布时间和死链巡检的改动"
+          exit 1
