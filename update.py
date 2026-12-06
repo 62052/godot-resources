@@ -43,12 +43,20 @@ JSON_PATH = "resources.json"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) resource-collector"
 
 # ---------------- AI 配置 ----------------
-# 模型可以换：openai/gpt-4o-mini、openai/gpt-4.1-mini、meta-llama/... 等都行。
-# 注意：模型名必须带厂商前缀，否则新端点会报 Unknown model。
-MODEL = "openai/gpt-4o-mini"
-# 旧端点 models.inference.ai.azure.com 已于 2025-10-17 下线，必须用新的。
-GH_MODELS_ENDPOINT = "https://models.github.ai/inference/chat/completions"
-GH_MODELS_API_VERSION = "2022-11-28"
+# 走 OpenAI 兼容接口，以后换服务商只改这三行（或用环境变量覆盖）。
+# 当前用智谱 GLM：中文摘要质量最好，且 glm-4.7-flash 输入输出都是 0 元。
+#   换 Groq：      base=https://api.groq.com/openai/v1      model=openai/gpt-oss-120b
+#   换 OpenRouter：base=https://openrouter.ai/api/v1        model=见 openrouter.ai/models?max_price=0
+# 注意：glm-4.5-flash 已于 2026-01-30 下线，别照抄旧教程。
+AI_BASE = os.environ.get("AI_BASE", "https://open.bigmodel.cn/api/paas/v4")
+AI_MODEL = os.environ.get("AI_MODEL", "glm-4.7-flash")
+AI_ENDPOINT = AI_BASE.rstrip("/") + "/chat/completions"
+AI_KEY_ENV = "AI_API_KEY"          # 仓库 Settings → Secrets 里加这个名字
+# 智谱免费档并发只有 1，且单次约 15~25 秒，必须串行、不能并发。
+AI_MIN_INTERVAL = 2.0              # 两次调用之间至少隔这么多秒
+AI_TIMEOUT = 90                    # 单次调用超时（秒），免费档慢
+AI_MAX_RETRY = 2                   # 失败后重试次数（撞 429 限流时有用）
+AI_RETRY_BACKOFF = 30              # 重试前等待（秒）
 
 # ---------------- 来源 1：官方 RSS ----------------
 RSS_URL = "https://godotengine.org/rss.xml"
@@ -98,7 +106,17 @@ README_NAMES = ["README.md", "readme.md", "README.MD", "Readme.md", "README"]
 # ============================================================
 
 def token():
+    """GitHub 令牌：只用于调 GitHub API（star 刷新、仓库检索）。"""
     return os.environ.get("GITHUB_TOKEN", "")
+
+
+def ai_key():
+    """AI 服务商的 key：来自仓库 Secret AI_API_KEY。"""
+    return os.environ.get(AI_KEY_ENV, "").strip()
+
+
+# 记录上次 AI 调用时间，用于控制调用间隔（免费档并发只有 1）
+_ai_last_call = 0.0
 
 
 def http_get(url, timeout=30, headers=None):
@@ -415,10 +433,10 @@ def fetch_github_candidates(existing_urls):
 
 def ai_curate(cand, topics, categories):
     """
-    调 GitHub Models 判断是否收录，并生成中文标题、介绍、主题、形态、标签。
+    调 AI 服务判断是否收录，并生成中文标题、介绍、主题、形态、标签。
     返回 dict 或 None（None = 不收 / 调用失败）。
     """
-    t = token()
+    key = ai_key()
     system = (
         "你是一个 Godot 游戏开发资源库的编辑。给你一条候选资源，请判断是否值得收录进「精选资源库」，"
         "并写中文标题与介绍。\n"
@@ -467,7 +485,7 @@ def ai_curate(cand, topics, categories):
     user += '"topic": "主题", "category": "形态", "tags": ["标签1", "标签2"]}'
 
     payload = {
-        "model": MODEL,
+        "model": AI_MODEL,
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
@@ -476,14 +494,35 @@ def ai_curate(cand, topics, categories):
         "max_tokens": 600,
     }
 
-    try:
-        resp = http_post_json(GH_MODELS_ENDPOINT, payload, headers={
-            "Authorization": f"Bearer {t}",
-            "X-GitHub-Api-Version": GH_MODELS_API_VERSION,
-        })
-        content = resp["choices"][0]["message"]["content"].strip()
-    except Exception as e:
-        print(f"  AI 调用失败：{type(e).__name__}: {e}", flush=True)
+    # 免费档并发只有 1，必须串行；撞限流（429）时退避重试。
+    global _ai_last_call
+    gap = AI_MIN_INTERVAL - (time.time() - _ai_last_call)
+    if gap > 0:
+        time.sleep(gap)
+
+    last_err = None
+    for attempt in range(AI_MAX_RETRY + 1):
+        _ai_last_call = time.time()
+        try:
+            resp = http_post_json(AI_ENDPOINT, payload, timeout=AI_TIMEOUT, headers={
+                "Authorization": f"Bearer {key}",
+            })
+            content = resp["choices"][0]["message"]["content"].strip()
+            last_err = None
+            break
+        except Exception as e:
+            last_err = e
+            msg = str(e)
+            # 限流或网关超时：等一会儿再试
+            if attempt < AI_MAX_RETRY and ("429" in msg or "timed out" in msg.lower() or "timeout" in msg.lower()):
+                wait = AI_RETRY_BACKOFF * (attempt + 1)
+                print(f"  AI 限流/超时，{wait} 秒后重试（{attempt + 1}/{AI_MAX_RETRY}）", flush=True)
+                time.sleep(wait)
+                continue
+            break
+
+    if last_err is not None:
+        print(f"  AI 调用失败：{type(last_err).__name__}: {last_err}", flush=True)
         return "ERROR"
 
     m = re.search(r"\{.*\}", content, re.S)
@@ -551,9 +590,15 @@ def refresh_stars(data):
 
 def main():
     if not token():
-        print("未检测到 GITHUB_TOKEN：AI 精选和 star 刷新都依赖它，本次不改动任何数据。", flush=True)
+        print("未检测到 GITHUB_TOKEN：star 刷新和仓库检索都依赖它，本次不改动任何数据。", flush=True)
         print("（GitHub Actions 里会自动提供；本地测试请先 export GITHUB_TOKEN=你的令牌）", flush=True)
         return
+
+    # 没配 AI key 时：star 刷新照常做（它不依赖 AI），但不做 AI 精选。
+    ai_enabled = bool(ai_key())
+    if not ai_enabled:
+        print(f"未检测到 {AI_KEY_ENV}：本次只刷新 star，不做 AI 精选。", flush=True)
+        print(f"（去仓库 Settings → Secrets and variables → Actions 添加名为 {AI_KEY_ENV} 的密钥）", flush=True)
 
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -599,12 +644,21 @@ def main():
         print(f"GitHub 检索失败：{type(e).__name__}: {e}", flush=True)
 
     # ---- 2. 逐条精选 ----
+    if not ai_enabled:
+        # 没 key 就别抓候选白跑一趟，直接收尾
+        print("跳过 AI 精选（未配置 key）", flush=True)
+        candidates = []
+
     print("== AI 精选 ==", flush=True)
     added = 0
     ai_calls = 0
     ai_errors = 0
     ai_broken = False
     bucket_used = {}
+
+    if ai_enabled and candidates:
+        print(f"共 {len(candidates)} 条候选，最多送审 {MAX_AI_CALLS} 条、新增 {MAX_NEW_PER_RUN} 条", flush=True)
+        print(f"模型 {AI_MODEL}，免费档并发 1，预计耗时 {MAX_AI_CALLS * 20 // 60} 分钟以内", flush=True)
 
     for cand in candidates:
         if added >= MAX_NEW_PER_RUN:
