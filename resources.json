@@ -32,7 +32,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-10"
     },
     {
       "id": "franos-grass-demo",
@@ -49,7 +50,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-05-10"
     },
     {
       "id": "stylized-grass-shader",
@@ -82,7 +84,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-08-19"
     },
     {
       "id": "kb173-water",
@@ -98,7 +101,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2021-06-25"
     },
     {
       "id": "absorption-water",
@@ -148,7 +152,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-10-12"
     },
     {
       "id": "jeheno-tpc",
@@ -164,7 +169,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-04-06"
     },
     {
       "id": "expressobits-cc",
@@ -182,7 +188,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-11-20"
     },
     {
       "id": "phantom-camera",
@@ -198,7 +205,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-10-29"
     },
     {
       "id": "simplest-godray",
@@ -214,7 +222,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "光照",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-16"
     },
     {
       "id": "godrays-screen-space",
@@ -280,7 +289,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-09-07"
     },
     {
       "id": "sunshine-clouds",
@@ -291,14 +301,15 @@
         "编辑器绘制",
         "Cloud Effectors"
       ],
-      "url": "https://github.com/Bonkahe/SunshineClouds2Godot",
+      "url": "https://github.com/Bonkahe/SunshineClouds2",
       "description": "体积云插件，亮点是能在编辑器里「画」云、调区域颜色，还能用 Cloud Effectors 动态增减云量。Godot 4.x 专用。",
       "week": "2026-W49",
       "stars": 646,
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-06-02"
     },
     {
       "id": "nishita-sky",
@@ -315,7 +326,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-24"
     },
     {
       "id": "sky-shaders-demo",
@@ -331,7 +343,8 @@
       "starsReal": false,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2016-06-03"
     },
     {
       "id": "particles-guide",
@@ -431,7 +444,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-06-02"
     },
     {
       "id": "gaea",
@@ -447,7 +461,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-07-29"
     },
     {
       "id": "terrain3d",
@@ -463,7 +478,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-01-22"
     },
     {
       "id": "terrain-generator",
@@ -480,7 +496,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-10-28"
     },
     {
       "id": "n64-shader-demo",
@@ -496,7 +513,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2021-10-28"
     },
     {
       "id": "psx-retro-shader",
@@ -545,7 +563,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "入门/综合",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2016-06-03"
     },
     {
       "id": "godot-4-new-features",
@@ -561,7 +580,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "入门/综合",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-02-08"
     },
     {
       "id": "godot-official",
@@ -597,7 +617,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "入门/综合",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2015-04-12"
     },
     {
       "id": "godot-asset-library",
@@ -791,7 +812,8 @@
       "source": "GitHub",
       "stars": 841,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2021-10-09"
     },
     {
       "id": "godot-ik",
@@ -809,7 +831,8 @@
       "source": "GitHub",
       "stars": 262,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-02-04"
     },
     {
       "id": "osik",
@@ -827,7 +850,8 @@
       "source": "GitHub",
       "stars": 50,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-10-17"
     },
     {
       "id": "ui-design-tool",
@@ -845,7 +869,8 @@
       "source": "GitHub",
       "stars": 447,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-09-04"
     },
     {
       "id": "godot-open-world-db",
@@ -863,7 +888,8 @@
       "source": "GitHub",
       "stars": 421,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-18"
     },
     {
       "id": "eos-godot",
@@ -881,7 +907,8 @@
       "source": "GitHub",
       "stars": 330,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-04-07"
     },
     {
       "id": "monke-net",
@@ -899,7 +926,8 @@
       "source": "GitHub",
       "stars": 251,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-01-14"
     },
     {
       "id": "gd-sync",
@@ -917,7 +945,8 @@
       "source": "GitHub",
       "stars": 169,
       "starsReal": true,
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-11-08"
     },
     {
       "id": "godot-resonate",
@@ -934,7 +963,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-22"
     },
     {
       "id": "godot-steam-audio",
@@ -951,7 +981,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-12-29"
     },
     {
       "id": "raytraced-audio",
@@ -968,7 +999,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-06-28"
     },
     {
       "id": "wwise-godot-integration",
@@ -985,7 +1017,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-05-06"
     },
     {
       "id": "fmod-gdextension",
@@ -1002,7 +1035,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-03-28"
     },
     {
       "id": "gdsion",
@@ -1019,7 +1053,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-04-03"
     },
     {
       "id": "godot-midi",
@@ -1036,7 +1071,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-01-10"
     },
     {
       "id": "godot-material-footsteps",
@@ -1053,7 +1089,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "音频",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-01"
     },
     {
       "id": "godot-minimal-theme",
@@ -1070,7 +1107,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-25"
     },
     {
       "id": "godot-ui-components",
@@ -1087,7 +1125,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-08-19"
     },
     {
       "id": "expresso-inventory-system",
@@ -1104,7 +1143,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-12-10"
     },
     {
       "id": "gloot",
@@ -1121,7 +1161,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-06-12"
     },
     {
       "id": "pandora",
@@ -1138,7 +1179,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-03-20"
     },
     {
       "id": "gmui",
@@ -1155,7 +1197,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-06-05"
     },
     {
       "id": "godot-flexbox",
@@ -1172,7 +1215,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-12-22"
     },
     {
       "id": "proton-control-animation",
@@ -1189,7 +1233,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-01-21"
     },
     {
       "id": "simple-gui-transitions",
@@ -1206,7 +1251,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-07-27"
     },
     {
       "id": "themegen",
@@ -1223,7 +1269,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-05-23"
     },
     {
       "id": "godot-ui-animation-library",
@@ -1240,7 +1287,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-05-17"
     },
     {
       "id": "gtml",
@@ -1257,7 +1305,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-11-29"
     },
     {
       "id": "godot-liquid-ui",
@@ -1274,7 +1323,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "UI",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-08-15"
     },
     {
       "id": "godot-dialogue-manager",
@@ -1291,7 +1341,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-01-26"
     },
     {
       "id": "dialogic",
@@ -1308,7 +1359,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-06-07"
     },
     {
       "id": "dialogue-nodes",
@@ -1325,7 +1377,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-07-28"
     },
     {
       "id": "dialogue-engine",
@@ -1342,7 +1395,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-02-13"
     },
     {
       "id": "yarn-spinner-godot-gdscript",
@@ -1359,7 +1413,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-02-25"
     },
     {
       "id": "konado",
@@ -1376,7 +1431,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "对话/叙事",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-04-13"
     },
     {
       "id": "tweenfx",
@@ -1393,7 +1449,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-02-24"
     },
     {
       "id": "godot-tween-suite",
@@ -1410,7 +1467,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-31"
     },
     {
       "id": "tween-composer-godot",
@@ -1427,7 +1485,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-04-12"
     },
     {
       "id": "moon-interval",
@@ -1444,7 +1503,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-07-09"
     },
     {
       "id": "godot-vat-plugin",
@@ -1461,7 +1521,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-11-13"
     },
     {
       "id": "godot-vrm",
@@ -1478,7 +1539,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "动画/IK",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-09-25"
     },
     {
       "id": "brackeys-proto-controller",
@@ -1495,7 +1557,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-01-23"
     },
     {
       "id": "improved-kcc",
@@ -1512,7 +1575,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-03"
     },
     {
       "id": "modular-character-controller",
@@ -1529,7 +1593,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-08-31"
     },
     {
       "id": "godot-open-kcc",
@@ -1546,7 +1611,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-09-19"
     },
     {
       "id": "platformer-controller-2d",
@@ -1563,7 +1629,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2021-10-01"
     },
     {
       "id": "godot-2d-platformer-kit",
@@ -1580,7 +1647,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-04-18"
     },
     {
       "id": "2d-platformer-starter-kit",
@@ -1597,7 +1665,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "角色控制",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-09-29"
     },
     {
       "id": "little-camera-preview",
@@ -1614,7 +1683,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-03"
     },
     {
       "id": "godot-third-person-camera",
@@ -1631,7 +1701,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-03-25"
     },
     {
       "id": "godot-camera-shake",
@@ -1648,7 +1719,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-02"
     },
     {
       "id": "procam2d",
@@ -1665,7 +1737,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-06-15"
     },
     {
       "id": "godot-trackball-camera",
@@ -1682,7 +1755,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "摄像机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2017-10-19"
     },
     {
       "id": "godot-visual-effects",
@@ -1699,7 +1773,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-04-23"
     },
     {
       "id": "godot-vfx-library",
@@ -1716,7 +1791,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-10-25"
     },
     {
       "id": "brackeys-particle-controls",
@@ -1733,7 +1809,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-09-12"
     },
     {
       "id": "vfx-sketchbook-4",
@@ -1750,7 +1827,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-10-02"
     },
     {
       "id": "juicee",
@@ -1767,7 +1845,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-06-10"
     },
     {
       "id": "particle-vfx-textures",
@@ -1784,7 +1863,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-12-02"
     },
     {
       "id": "pixel-vfx-codex",
@@ -1801,7 +1881,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "粒子/特效",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-11-03"
     },
     {
       "id": "godot-color-correction",
@@ -1818,7 +1899,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-10-23"
     },
     {
       "id": "godot-post-process-plugin",
@@ -1835,7 +1917,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-02-16"
     },
     {
       "id": "godot-psx-shaders",
@@ -1852,7 +1935,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-11-14"
     },
     {
       "id": "universal-transition-shader",
@@ -1869,7 +1953,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-02"
     },
     {
       "id": "simple-crt-shader",
@@ -1886,7 +1971,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2016-02-13"
     },
     {
       "id": "godot-retro",
@@ -1903,7 +1989,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "后处理",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-10-29"
     },
     {
       "id": "pixelorama",
@@ -1920,7 +2007,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-08-18"
     },
     {
       "id": "godot-pixel-renderer",
@@ -1937,7 +2025,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-21"
     },
     {
       "id": "godot-psx-style-demo",
@@ -1954,7 +2043,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-07-28"
     },
     {
       "id": "ultimate-retro-shader-collection",
@@ -1971,7 +2061,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-05-11"
     },
     {
       "id": "godot-3d-pixelart-demo",
@@ -1988,7 +2079,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-03-01"
     },
     {
       "id": "godot-ocean-waves",
@@ -2005,7 +2097,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-05-07"
     },
     {
       "id": "godot4-oceanfft",
@@ -2022,7 +2115,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-11-20"
     },
     {
       "id": "boujie-water-shader",
@@ -2039,7 +2133,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-08-03"
     },
     {
       "id": "godot-water-shader-simple",
@@ -2056,7 +2151,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-09-08"
     },
     {
       "id": "2d-pixel-water-shader",
@@ -2073,7 +2169,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "水体",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-12"
     },
     {
       "id": "godot-grass-2retro",
@@ -2090,7 +2187,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-08-05"
     },
     {
       "id": "simple-grass-textured",
@@ -2107,7 +2205,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-01-16"
     },
     {
       "id": "detail-environment-interactions",
@@ -2124,7 +2223,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-06-22"
     },
     {
       "id": "godot-landscaper",
@@ -2141,7 +2241,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "草地/植被",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-10-21"
     },
     {
       "id": "godot-heightmap-plugin",
@@ -2158,7 +2259,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2018-02-07"
     },
     {
       "id": "smartshape2d",
@@ -2175,7 +2277,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2018-12-29"
     },
     {
       "id": "godot-mterrain",
@@ -2192,7 +2295,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-07-02"
     },
     {
       "id": "better-terrain",
@@ -2209,7 +2313,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-10-19"
     },
     {
       "id": "yugens-terrain-toolkit",
@@ -2226,7 +2331,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-01-11"
     },
     {
       "id": "dungeon-template-library",
@@ -2243,7 +2349,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "地形/散布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2018-12-14"
     },
     {
       "id": "sky3d",
@@ -2260,7 +2367,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-12-02"
     },
     {
       "id": "volumetric-cloud-demo-v2",
@@ -2277,7 +2385,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-09-10"
     },
     {
       "id": "godot-4-stylized-sky",
@@ -2294,7 +2403,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-16"
     },
     {
       "id": "godot-simple-sky-project",
@@ -2311,7 +2421,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-25"
     },
     {
       "id": "tca-weather-system",
@@ -2328,7 +2439,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "天空/云",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2026-03-26"
     },
     {
       "id": "desert-light-demo",
@@ -2345,7 +2457,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "光照",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-21"
     },
     {
       "id": "instant-realistic-light",
@@ -2362,7 +2475,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "光照",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-01-27"
     },
     {
       "id": "godot-shaders-gdquest",
@@ -2379,7 +2493,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-05-27"
     },
     {
       "id": "shaderv",
@@ -2396,7 +2511,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-11-01"
     },
     {
       "id": "acerola-compute",
@@ -2413,7 +2529,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-12-03"
     },
     {
       "id": "human-shaders",
@@ -2430,7 +2547,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-07-18"
     },
     {
       "id": "godot4-cel-shader",
@@ -2447,7 +2565,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-03-16"
     },
     {
       "id": "3d-game-shaders-for-beginners",
@@ -2464,7 +2583,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "渲染/Shader",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-05-12"
     },
     {
       "id": "netfox",
@@ -2481,7 +2601,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "网络/联机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-07-29"
     },
     {
       "id": "nakama-godot",
@@ -2498,7 +2619,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "网络/联机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-10-26"
     },
     {
       "id": "steam-multiplayer-peer",
@@ -2515,7 +2637,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "网络/联机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-09-23"
     },
     {
       "id": "tetraforce",
@@ -2532,7 +2655,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "网络/联机",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-10-26"
     },
     {
       "id": "godot-input-helper",
@@ -2549,7 +2673,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "输入",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2021-11-10"
     },
     {
       "id": "guide-input",
@@ -2566,7 +2691,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "输入",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-11-01"
     },
     {
       "id": "keychain-input",
@@ -2583,7 +2709,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "输入",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-05-02"
     },
     {
       "id": "godot-touch-input-manager",
@@ -2600,7 +2727,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "输入",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-01-09"
     },
     {
       "id": "godot-multiplayer-input",
@@ -2617,7 +2745,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "输入",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-10-10"
     },
     {
       "id": "beehave",
@@ -2634,7 +2763,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "AI/行为树",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-05-02"
     },
     {
       "id": "limboai",
@@ -2651,7 +2781,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "AI/行为树",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-07-26"
     },
     {
       "id": "gd-yafsm",
@@ -2668,7 +2799,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "AI/行为树",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-10-24"
     },
     {
       "id": "godot-design-patterns",
@@ -2685,7 +2817,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "AI/行为树",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-12-26"
     },
     {
       "id": "save-made-easy",
@@ -2702,7 +2835,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "存档/数据",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-08-15"
     },
     {
       "id": "locker",
@@ -2719,7 +2853,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "存档/数据",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-02-02"
     },
     {
       "id": "forge-json-gd",
@@ -2736,7 +2871,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "存档/数据",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-06-16"
     },
     {
       "id": "save-file-builder",
@@ -2753,7 +2889,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "存档/数据",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2024-06-10"
     },
     {
       "id": "godot-game-state-saver",
@@ -2770,7 +2907,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "存档/数据",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-07-18"
     },
     {
       "id": "panku-console",
@@ -2787,7 +2925,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-11-22"
     },
     {
       "id": "godot-debug-draw-3d",
@@ -2804,7 +2943,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2022-07-18"
     },
     {
       "id": "godot-debug-menu",
@@ -2821,7 +2961,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-05-19"
     },
     {
       "id": "signal-lens",
@@ -2838,7 +2979,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-01-09"
     },
     {
       "id": "monitor-overlay",
@@ -2855,7 +2997,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2020-09-24"
     },
     {
       "id": "cyclops-level-builder",
@@ -2872,7 +3015,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "调试/性能",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2023-03-07"
     },
     {
       "id": "godot-ci-docker",
@@ -2889,7 +3033,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "构建/发布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2018-10-24"
     },
     {
       "id": "godot-export-action",
@@ -2906,7 +3051,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "构建/发布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2019-12-24"
     },
     {
       "id": "godot-blender-exporter",
@@ -2923,7 +3069,8 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "构建/发布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2018-01-28"
     },
     {
       "id": "shipthis-cli",
@@ -2940,7 +3087,595 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "构建/发布",
-      "added": "2026-12-06"
+      "added": "2026-12-06",
+      "published": "2025-04-08"
+    },
+    {
+      "id": "doc-getting-started-introduction",
+      "title": "Godot 入门导览",
+      "category": "官方入口与文档",
+      "tags": [
+        "入门",
+        "引擎概览"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/index.html",
+      "description": "官方入门系列第一篇：介绍 Godot 是什么、整体架构和编辑器界面。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-getting-started-step-by-step",
+      "title": "逐步上手教程系列",
+      "category": "官方入口与文档",
+      "tags": [
+        "入门",
+        "系列教程"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/index.html",
+      "description": "在导览基础上的分步系列，覆盖节点、场景、脚本、信号等核心概念。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-getting-started-first-2d-game",
+      "title": "你的第一个 2D 游戏",
+      "category": "教程与深度文章",
+      "tags": [
+        "2D",
+        "入门",
+        "完整项目"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html",
+      "description": "分步教程系列：从零做一个完整的 2D 游戏。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-getting-started-first-3d-game",
+      "title": "你的第一个 3D 游戏",
+      "category": "教程与深度文章",
+      "tags": [
+        "3D",
+        "入门",
+        "完整项目"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html",
+      "description": "分步教程系列：从零做一个完整的 3D 游戏。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-scripting-gdscript-gdscript-basics",
+      "title": "GDScript 语言参考",
+      "category": "官方入口与文档",
+      "tags": [
+        "GDScript",
+        "脚本",
+        "参考手册"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "description": "GDScript 语法完整参考：它是一门高级、面向对象、渐进式类型的脚本语言。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-scripting-resources",
+      "title": "资源（Resource）系统",
+      "category": "教程与深度文章",
+      "tags": [
+        "Resource",
+        "数据",
+        "序列化"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+      "description": "讲 Resource 怎么把数据存成文件、怎么在编辑器里编辑、怎么在代码里读写。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "存档/数据"
+    },
+    {
+      "id": "doc-tutorials-scripting-scene-tree",
+      "title": "使用 SceneTree",
+      "category": "官方入口与文档",
+      "tags": [
+        "SceneTree",
+        "场景树"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/scene_tree.html",
+      "description": "场景树是 Godot 的核心组织方式，这页讲它的结构和用法。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-scripting-singletons-autoload",
+      "title": "单例与 Autoload",
+      "category": "教程与深度文章",
+      "tags": [
+        "Autoload",
+        "全局单例"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html",
+      "description": "用 Autoload 在场景系统之上做全局单例，解决跨场景共享数据的问题。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-2d-using-tilemaps",
+      "title": "使用 TileMap 瓦片地图",
+      "category": "教程与深度文章",
+      "tags": [
+        "TileMap",
+        "2D",
+        "关卡搭建"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html",
+      "description": "瓦片地图是用网格瓦片拼关卡的标准做法，这页讲怎么搭、怎么用。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "doc-tutorials-2d-2d-lights-and-shadows",
+      "title": "2D 光照与阴影",
+      "category": "教程与深度文章",
+      "tags": [
+        "2D",
+        "光照",
+        "阴影"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html",
+      "description": "2D 场景默认没有光照，这页讲怎么加灯光和阴影。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "光照"
+    },
+    {
+      "id": "doc-tutorials-3d-lights-and-shadows",
+      "title": "3D 光照与阴影",
+      "category": "教程与深度文章",
+      "tags": [
+        "3D",
+        "光照",
+        "阴影"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html",
+      "description": "光源发出的光会和材质混合，这页讲 3D 灯光与阴影的设置。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "光照"
+    },
+    {
+      "id": "doc-tutorials-3d-global-illumination",
+      "title": "全局光照（GI）",
+      "category": "教程与深度文章",
+      "tags": [
+        "GI",
+        "VoxelGI",
+        "间接光"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/index.html",
+      "description": "全局光照入门，含 VoxelGI 等几种间接光方案怎么用。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "光照"
+    },
+    {
+      "id": "doc-tutorials-shaders-your-first-shader",
+      "title": "你的第一个着色器",
+      "category": "教程与深度文章",
+      "tags": [
+        "Shader",
+        "入门"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/your_first_shader/index.html",
+      "description": "教程系列：带你写出第一个着色器。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "渲染/Shader"
+    },
+    {
+      "id": "doc-tutorials-shaders-shader-reference",
+      "title": "着色器参考手册",
+      "category": "官方入口与文档",
+      "tags": [
+        "Shader",
+        "参考手册"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/index.html",
+      "description": "着色器语言、内置函数、预处理器的完整参考。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "渲染/Shader"
+    },
+    {
+      "id": "doc-tutorials-animation-introduction",
+      "title": "动画功能入门",
+      "category": "教程与深度文章",
+      "tags": [
+        "AnimationPlayer",
+        "动画"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html",
+      "description": "AnimationPlayer 能做从简单到复杂的各种动画，这页是动画功能的总入口。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "动画/IK"
+    },
+    {
+      "id": "doc-tutorials-animation-animation-tree",
+      "title": "使用 AnimationTree",
+      "category": "教程与深度文章",
+      "tags": [
+        "AnimationTree",
+        "状态机",
+        "混合"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+      "description": "在 AnimationPlayer 之上做动画状态机与混合。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "动画/IK"
+    },
+    {
+      "id": "doc-tutorials-audio-audio-streams",
+      "title": "音频流（AudioStream）",
+      "category": "教程与深度文章",
+      "tags": [
+        "音频",
+        "AudioStream"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html",
+      "description": "讲各类音频流资源怎么用。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "音频"
+    },
+    {
+      "id": "doc-tutorials-audio-audio-buses",
+      "title": "音频总线（Audio Bus）",
+      "category": "教程与深度文章",
+      "tags": [
+        "音频",
+        "混音",
+        "效果器"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html",
+      "description": "Godot 的音频处理是按总线组织的，这页讲总线怎么接效果器、怎么混音。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "音频"
+    },
+    {
+      "id": "doc-tutorials-networking-high-level-multiplayer",
+      "title": "高层多人联机",
+      "category": "教程与深度文章",
+      "tags": [
+        "联机",
+        "MultiplayerAPI",
+        "RPC"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html",
+      "description": "讲高层与底层联机 API 的区别，以及怎么用高层 API 做多人。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "网络/联机"
+    },
+    {
+      "id": "doc-tutorials-performance-using-servers",
+      "title": "用 Servers 做性能优化",
+      "category": "教程与深度文章",
+      "tags": [
+        "性能",
+        "Server",
+        "优化"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/performance/using_servers.html",
+      "description": "绕过节点直接调底层 Server 接口来提升性能。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "调试/性能"
+    },
+    {
+      "id": "doc-tutorials-performance-thread-safe-apis",
+      "title": "线程安全 API",
+      "category": "教程与深度文章",
+      "tags": [
+        "多线程",
+        "性能"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html",
+      "description": "多线程可以把计算分摊到多个 CPU 核上，这页列出哪些 API 能安全地在线程里用。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "调试/性能"
+    },
+    {
+      "id": "doc-tutorials-export-exporting-projects",
+      "title": "导出项目",
+      "category": "教程与深度文章",
+      "tags": [
+        "导出",
+        "发布"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+      "description": "讲为什么要导出、怎么把项目导出成可执行文件。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "构建/发布"
+    },
+    {
+      "id": "doc-tutorials-export-exporting-for-web",
+      "title": "导出到 Web",
+      "category": "教程与深度文章",
+      "tags": [
+        "Web",
+        "HTML5",
+        "导出"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html",
+      "description": "把 Godot 项目导出成能在浏览器里跑的 HTML5 版本。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "构建/发布"
+    },
+    {
+      "id": "doc-tutorials-plugins-editor-installing-plugins",
+      "title": "安装插件",
+      "category": "教程与深度文章",
+      "tags": [
+        "插件",
+        "编辑器扩展"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/plugins/editor/installing_plugins.html",
+      "description": "Godot 有编辑器插件系统，这页讲怎么装插件。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "doc-tutorials-plugins-running-code-in-the-editor",
+      "title": "在编辑器里运行代码（@tool）",
+      "category": "教程与深度文章",
+      "tags": [
+        "@tool",
+        "编辑器脚本"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/plugins/running_code_in_the_editor.html",
+      "description": "给脚本加 @tool 就能让它在编辑器里运行，是写编辑器插件的基础。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "doc-tutorials-physics-physics-introduction",
+      "title": "物理系统入门",
+      "category": "教程与深度文章",
+      "tags": [
+        "物理",
+        "碰撞",
+        "刚体"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html",
+      "description": "游戏开发里的物理基础：物体怎么运动、怎么碰撞。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "物理"
+    },
+    {
+      "id": "doc-tutorials-assets-pipeline-importing-images",
+      "title": "导入图片",
+      "category": "教程与深度文章",
+      "tags": [
+        "导入",
+        "贴图",
+        "资产管线"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html",
+      "description": "Godot 支持哪些图片格式、导入时会发生什么。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-io-data-paths",
+      "title": "Godot 项目里的文件路径",
+      "category": "官方入口与文档",
+      "tags": [
+        "路径",
+        "res://",
+        "user://"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html",
+      "description": "讲项目内文件路径的规则，res:// 和 user:// 分别指向哪里。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-editor-project-settings",
+      "title": "项目设置",
+      "category": "官方入口与文档",
+      "tags": [
+        "项目设置",
+        "配置"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/editor/project_settings.html",
+      "description": "项目设置里有几十项可调，这页说明它们各自控制什么。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "doc-tutorials-xr",
+      "title": "XR（VR / AR）开发",
+      "category": "官方入口与文档",
+      "tags": [
+        "XR",
+        "VR",
+        "AR"
+      ],
+      "url": "https://docs.godotengine.org/en/stable/tutorials/xr/index.html",
+      "description": "手册里 XR 相关内容的总入口，覆盖虚拟现实与增强现实开发。",
+      "week": "2026-W49",
+      "added": "2026-12-06",
+      "published": "",
+      "origin": "人工整理",
+      "stars": 0,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "XR/虚拟现实"
     }
   ]
 }

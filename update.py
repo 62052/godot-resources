@@ -4,7 +4,7 @@
 Godot 资源库 · AI 自动精选脚本（可离开 WorkBuddy 独立运行）
 
 定位：这是一个「精选资源库」，每条进站的内容都要精挑细选、有来源、有中文介绍。
-本脚本用 GitHub Models（免费 AI）自动完成「候选 → 精选 → 进站」全流程。
+本脚本用智谱 GLM（免费档 AI）自动完成「候选 → 精选 → 进站」全流程。
 
 三个来源：
   1. Godot 官方 RSS           —— 官方博客与版本资讯
@@ -12,10 +12,10 @@ Godot 资源库 · AI 自动精选脚本（可离开 WorkBuddy 独立运行）
   3. GitHub 检索接口          —— 新出现/活跃的 Godot 开源项目（带真实 star）
 
 流程：
-  0. 刷新站内已有 GitHub 条目的 star（防止星数过期）
-  1. 从三个来源抓候选
+  0. 刷新站内已有 GitHub 条目的 star、补发布时间、巡检死链
+  1. 从三个来源抓候选（三个来源轮流送审，避免某一个把 AI 额度吃光）
   2. 去重（和已进站资源比对）
-  3. 调 GitHub Models，让 AI 判断「值不值得收」并写中文标题与介绍
+  3. 调智谱 GLM，让 AI 判断「值不值得收」并写中文标题与介绍
   4. 把 AI 判定值得收的写进 resources.json
 
 设计为「可重复运行」：同一条目只会进站一次，重复运行不产生重复。
@@ -24,7 +24,7 @@ Godot 资源库 · AI 自动精选脚本（可离开 WorkBuddy 独立运行）
 依赖：
   - Python 3.8+（仅标准库，无第三方依赖）
   - 环境变量 GITHUB_TOKEN（GitHub Actions 里自动提供；本地跑需要自己 export）
-  - 已同意 GitHub Models 使用条款（首次用去 github.com/marketplace/models 点一次）
+  - 环境变量 AI_API_KEY（智谱开放平台密钥；不配就只刷新 star 和发布时间，不做 AI 精选）
 """
 
 import hashlib
@@ -34,6 +34,7 @@ import re
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -67,7 +68,9 @@ RSS_LOOKBACK_DAYS = 30
 ASSET_API = "https://godotengine.org/asset-library/api/asset"
 # 注意：列表接口必须带 godot_version 参数，否则返回空；page 从 0 开始。
 ASSET_GODOT_VERSIONS = ["4.4", "4.5", "4.6", "4.7"]
-ASSET_LOOKBACK_DAYS = 30
+# 插件库更新频率比 GitHub 低得多，30 天窗口里往往只剩个位数候选，
+# 放到 90 天才够挑。
+ASSET_LOOKBACK_DAYS = 90
 
 # ---------------- 来源 3：GitHub 检索 ----------------
 GH_API = "https://api.github.com"
@@ -97,7 +100,10 @@ BUCKET_CAPS = {"ai": 2, "game": 2}
 
 # ---------------- 每日限额（防止撞 AI 额度、也防止站里刷屏） ----------------
 MAX_NEW_PER_RUN = 10   # 一次运行最多新增几条
-MAX_AI_CALLS = 15      # 一次运行最多送审几条给 AI（免费档限流严，送太多会跑一小时）
+# 一次运行最多送审几条给 AI。
+# 2026-12-06 实测：送审 15 条时全部撞限流，跑了 76 分钟后一条没收到、任务失败。
+# 免费档撑不住这个量，所以降到 5 条——宁可每天少收几条，也别把时间耗在限流重试上。
+MAX_AI_CALLS = 5
 
 README_NAMES = ["README.md", "readme.md", "README.MD", "Readme.md", "README"]
 
@@ -182,6 +188,16 @@ def today_cn():
     return datetime.now(CN_TZ).strftime("%Y-%m-%d")
 
 
+def cn_date(dt):
+    """把带时区的时间转成北京时间的 YYYY-MM-DD。"""
+    if not dt:
+        return ""
+    try:
+        return dt.astimezone(CN_TZ).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
 def iso_week(dt):
     iso = dt.isocalendar()
     return f"{iso[0]}-W{iso[1]:02d}"
@@ -249,6 +265,7 @@ def fetch_rss_candidates():
 
         items.append({
             "kind": "news",
+            "origin": "官方RSS",
             "title": title,
             "url": link,
             "date": dt,
@@ -279,9 +296,16 @@ def rc_info(text):
 # ============================================================
 
 def fetch_asset_candidates(existing_urls):
-    """列表接口只给元信息，描述要逐条调详情接口，所以只在通过去重后才取详情。"""
+    """列表接口只给元信息，描述要逐条调详情接口，所以只在通过去重后才取详情。
+
+    两个坑：
+      1. 同一个插件在插件库里会按 Godot 版本各有一条记录（asset_id 不同），
+         不按链接去重就会把同一个插件送审多次，白白浪费 AI 额度。
+      2. 详情接口偶尔握手/读取超时，超时一次就把条目丢了，所以要重试。
+    """
     cutoff = datetime.now(timezone.utc) - timedelta(days=ASSET_LOOKBACK_DAYS)
     seen_ids = set()
+    seen_urls = {}      # url -> 已收候选在 out 里的下标
     out = []
 
     for gv in ASSET_GODOT_VERSIONS:
@@ -292,7 +316,7 @@ def fetch_asset_candidates(existing_urls):
             "page": 0,
         })
         try:
-            data = json.loads(http_get(f"{ASSET_API}?{q}", timeout=30).decode("utf-8", "ignore"))
+            data = json.loads(http_get(f"{ASSET_API}?{q}", timeout=45).decode("utf-8", "ignore"))
         except Exception as e:
             print(f"  AssetLib 列表抓取失败(godot {gv})：{type(e).__name__}: {e}", flush=True)
             continue
@@ -307,21 +331,31 @@ def fetch_asset_candidates(existing_urls):
             if dt is None or dt < cutoff:
                 continue
 
-            # 详情接口拿描述、源码地址
-            try:
-                detail = json.loads(http_get(f"{ASSET_API}/{aid}", timeout=30).decode("utf-8", "ignore"))
-            except Exception as e:
-                print(f"  AssetLib 详情失败({aid})：{type(e).__name__}: {e}", flush=True)
+            # 详情接口拿描述、源码地址（慢接口，最多试 3 次）
+            detail = None
+            for attempt in range(3):
+                try:
+                    detail = json.loads(http_get(f"{ASSET_API}/{aid}", timeout=45).decode("utf-8", "ignore"))
+                    break
+                except Exception as e:
+                    if attempt == 2:
+                        print(f"  AssetLib 详情失败({aid})：{type(e).__name__}: {e}", flush=True)
+                    else:
+                        time.sleep(3)
+
+            if not detail:
                 continue
 
             url = (detail.get("browse_url") or "").strip()
             if not url:
                 continue
-            if url.rstrip("/").lower() in existing_urls:
+            key = url.rstrip("/").lower()
+            if key in existing_urls:
                 continue
 
-            out.append({
+            cand = {
                 "kind": "asset",
+                "origin": "AssetLib",
                 "asset_id": aid,
                 "title": detail.get("title", "").strip(),
                 "url": url,
@@ -332,7 +366,16 @@ def fetch_asset_candidates(existing_urls):
                 "author": detail.get("author", ""),
                 "category_hint": detail.get("category", ""),
                 "desc": strip_html(detail.get("description", ""))[:1200],
-            })
+            }
+
+            # 同一个插件被多个 Godot 版本各报了一次：只留最新那条
+            if key in seen_urls:
+                old = out[seen_urls[key]]
+                if cand["date"] > old["date"]:
+                    out[seen_urls[key]] = cand
+                continue
+            seen_urls[key] = len(out)
+            out.append(cand)
 
     out.sort(key=lambda x: x["date"], reverse=True)
     return out
@@ -411,10 +454,12 @@ def fetch_github_candidates(existing_urls):
 
             cand = {
                 "kind": "repo",
+                "origin": "GitHub检索",
                 "full_name": full_name,
                 "title": it["name"],
                 "url": url,
                 "date": pushed,
+                "created": parse_date(it.get("created_at", "")),
                 "stars": stars,
                 "language": it.get("language") or "",
                 "topics": it.get("topics") or [],
@@ -582,10 +627,18 @@ def ai_curate(cand, topics, categories):
 
 
 # ============================================================
-# 刷新已有条目的 star
+# 刷新已有条目的 star，并补齐缺失的发布时间
 # ============================================================
 
 def refresh_stars(data):
+    """每次运行都过一遍站内 GitHub 条目：更新 star，顺手补上缺的 published。
+
+    两者用的是同一个仓库接口返回的数据，所以不额外消耗 API 额度。
+
+    顺带做死链巡检：仓库返回 404（改名或删除）时给条目标上 `dead: true`，
+    前端会把它从列表里隐藏。数据不删——万一仓库只是改名后又恢复，
+    下次运行查得到就会自动把标记去掉。
+    """
     changed = 0
     for r in data.get("resources", []):
         if not r.get("starsReal"):
@@ -596,14 +649,36 @@ def refresh_stars(data):
         owner, repo = rr
         try:
             info = gh_get_json(f"/repos/{owner}/{repo}")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                if not r.get("dead"):
+                    r["dead"] = True
+                    r["deadSince"] = today_cn()
+                    changed += 1
+                    print(f"  死链（仓库已不存在，前端隐藏）：{owner}/{repo}", flush=True)
+            else:
+                print(f"  star 刷新失败 {owner}/{repo}：HTTP {e.code}", flush=True)
+            continue
         except Exception as e:
             print(f"  star 刷新失败 {owner}/{repo}：{type(e).__name__}", flush=True)
             continue
+
+        if r.get("dead"):
+            r.pop("dead", None)
+            r.pop("deadSince", None)
+            changed += 1
+            print(f"  死链已恢复：{owner}/{repo}", flush=True)
+
         new = int(info.get("stargazers_count") or 0)
         if new and new != r.get("stars"):
             print(f"  star 更新 {owner}/{repo}: {r.get('stars')} -> {new}", flush=True)
             r["stars"] = new
             changed += 1
+        if not r.get("published"):
+            pub = cn_date(parse_date(info.get("created_at", "")))
+            if pub:
+                r["published"] = pub
+                changed += 1
     return changed
 
 
@@ -637,34 +712,43 @@ def main():
     print("== 刷新已有条目的 star ==", flush=True)
     try:
         n = refresh_stars(data)
-        print(f"star 有变化的条目：{n}", flush=True)
+        print(f"star / 发布时间 / 死链 有变化的条目：{n}", flush=True)
     except Exception as e:
         print(f"star 刷新整体失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
 
     # ---- 1. 抓候选 ----
     print("== 抓取候选 ==", flush=True)
-    candidates = []
+    groups = []     # 每个来源一组，后面轮流送审
 
     try:
         news = fetch_rss_candidates()
         print(f"官方 RSS：{len(news)} 条", flush=True)
-        candidates += news
+        groups.append(news)
     except Exception as e:
         print(f"官方 RSS 抓取失败：{type(e).__name__}: {e}", flush=True)
 
     try:
         assets = fetch_asset_candidates(existing_urls)
         print(f"Asset Library：{len(assets)} 条", flush=True)
-        candidates += assets
+        groups.append(assets)
     except Exception as e:
         print(f"Asset Library 抓取失败：{type(e).__name__}: {e}", flush=True)
 
     try:
         repos = fetch_github_candidates(existing_urls)
         print(f"GitHub 检索：{len(repos)} 条", flush=True)
-        candidates += repos
+        groups.append(repos)
     except Exception as e:
         print(f"GitHub 检索失败：{type(e).__name__}: {e}", flush=True)
+
+    # 三个来源轮流送审（各取一条交替），而不是「一个来源取完再轮到下一个」。
+    # AI 额度有限，顺序取的话 GitHub 检索的几十条会把额度吃光，
+    # 官方资讯和插件库永远轮不上——之前站内来源单一就是这么来的。
+    candidates = []
+    for i in range(max((len(g) for g in groups), default=0)):
+        for g in groups:
+            if i < len(g):
+                candidates.append(g[i])
 
     # ---- 2. 逐条精选 ----
     if not ai_enabled:
@@ -741,9 +825,11 @@ def main():
             continue
 
         # ---- 3. 生成条目 ----
+        published = ""   # 项目本身的发布时间（北京时间日期）
         if cand["kind"] == "repo":
             new_id = "gh-" + slugify(cand["full_name"].replace("/", "-"))
             stars, stars_real, source = cand["stars"], True, "GitHub"
+            published = cn_date(cand.get("created"))
         elif cand["kind"] == "asset":
             new_id = f"al-{cand['asset_id']}"
             stars, stars_real, source = 0, False, "AssetLib"
@@ -754,11 +840,13 @@ def main():
                     stars = int(info.get("stargazers_count") or 0)
                     stars_real = True
                     source = "GitHub"
+                    published = cn_date(parse_date(info.get("created_at", "")))
                 except Exception:
                     pass
         else:
             new_id = "news-" + hashlib.md5(cand["url"].encode("utf-8")).hexdigest()[:10]
             stars, stars_real, source = 0, False, "官方"
+            published = cn_date(cand.get("date"))   # RSS 的发布时间
 
         if new_id in existing_ids:
             new_id = f"{new_id}-{len(existing_ids)}"
@@ -772,6 +860,8 @@ def main():
             "description": result["description"],
             "week": iso_week(cand["date"]),
             "added": today_cn(),   # 入站日期（北京时间），用于站内「更新日志」
+            "published": published,  # 项目本身的发布时间，用于详情页展示
+            "origin": cand.get("origin", ""),  # 从哪条渠道收进来的（官方RSS / AssetLib / GitHub检索）
             "stars": stars,
             "starsReal": stars_real,
             "source": source,

@@ -451,6 +451,13 @@
       </div>
 
       <div class="side-block">
+        <div class="side-title foldable" data-fold="age">
+          项目新旧（什么时候出的）<span class="caret">▼</span>
+        </div>
+        <div class="fold-body" id="age-list"></div>
+      </div>
+
+      <div class="side-block">
         <div class="side-title foldable" data-fold="source">
           来源<span class="caret">▼</span>
         </div>
@@ -505,7 +512,11 @@
     </div>
     <div class="help-item">
       <div class="ico">◧</div>
-      <div class="txt"><h4>左边：筛选</h4><p>左栏从上到下是搜索、排序、形态、主题、来源。三个筛选可以叠加，比如「主题=水体」+「来源=GitHub」就只看 GitHub 上的水体项目。每个选项后面的数字，是「其它筛选已生效的前提下，选了它还剩多少条」。形态、主题、来源三个分组标题可以点击折叠或展开，折叠状态会记住。</p></div>
+      <div class="txt"><h4>左边：筛选</h4><p>左栏从上到下是搜索、排序、形态、主题、项目新旧、来源。四个筛选可以叠加，比如「主题=水体」+「来源=GitHub」就只看 GitHub 上的水体项目。每个选项后面的数字，是「其它筛选已生效的前提下，选了它还剩多少条」。各分组标题可以点击折叠或展开，折叠状态会记住。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">⏳</div>
+      <div class="txt"><h4>按项目新旧挑</h4><p>「项目新旧」按项目本身的发布时间分三档：1 年内（新）、1～3 年、3 年以上（成熟）。想找新东西看前两档；想找经过时间检验、坑基本被踩完的看最后一档。显示「未记录发布时间」的是查不到可靠日期的内容（着色器站、博客、视频等），这类不参与分档。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">▤</div>
@@ -513,7 +524,7 @@
     </div>
     <div class="help-item">
       <div class="ico">▥</div>
-      <div class="txt"><h4>右边：上工具、下详情</h4><p>右栏上面是统计数字、「使用教程」和「切换主题」按钮；下面是选中项目的详情：名称、主题/形态/来源、标签、完整摘要、原链接，以及「打开原链接」和「复制链接」按钮。窄屏下详情会变成底部抽屉，点卡片自动弹出。</p></div>
+      <div class="txt"><h4>右边：上工具、下详情</h4><p>右栏上面是统计数字、「使用教程」和「切换主题」按钮；下面是选中项目的详情：名称、主题/形态/来源、发布时间、入库日期、标签、完整摘要、原链接，以及「打开原链接」和「复制链接」按钮。发布时间指项目本身什么时候出来的（GitHub 项目取仓库创建日期），不是我们收录它的日子。窄屏下详情会变成底部抽屉，点卡片自动弹出。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">★</div>
@@ -555,6 +566,7 @@ const state = {
   form: '全部',       // 形态
   topic: '全部',      // 主题
   source: '全部',     // 来源
+  age: '全部',        // 项目新旧
   sortKey: 'date',    // date | stars
   sortOrder: 'desc',  // desc | asc
   selectedId: null,
@@ -607,15 +619,48 @@ function starHtml(r) {
   return '';
 }
 
+// 把 YYYY-MM-DD 换算成「多久以前」，比如「3 个月前」「2 年前」
+function sinceText(dateStr) {
+  const t = Date.parse(dateStr + 'T00:00:00Z');
+  if (isNaN(t)) return '';
+  const days = Math.max(0, Math.floor((Date.now() - t) / 86400000));
+  if (days < 1) return '今天';
+  if (days < 30) return days + ' 天前';
+  const months = Math.floor(days / 30.44);
+  if (months < 12) return months + ' 个月前';
+  const years = Math.floor(days / 365.25);
+  const rem = Math.floor((days - years * 365.25) / 30.44);
+  return rem > 0 && years < 5 ? `${years} 年 ${rem} 个月前` : years + ' 年前';
+}
+
+// 项目新旧分档：判断一个 Godot 项目能不能用，年代是很关键的信号
+// （3.x 时代的老插件在 4.x 上基本跑不起来）
+const AGE_BUCKETS = [
+  { key: 'new', name: '1 年内（新）' },
+  { key: 'mid', name: '1～3 年' },
+  { key: 'old', name: '3 年以上（成熟）' },
+  { key: 'unknown', name: '未记录发布时间' },
+];
+function ageOf(r) {
+  if (!r.published) return 'unknown';
+  const t = Date.parse(r.published + 'T00:00:00Z');
+  if (isNaN(t)) return 'unknown';
+  const days = (Date.now() - t) / 86400000;
+  if (days < 365) return 'new';
+  if (days < 365 * 3) return 'mid';
+  return 'old';
+}
+
 // 是否通过筛选；except 用来算「某个维度不筛时」的计数
 function matches(r, except) {
   const okForm = except === 'form' || state.form === ALL || r.category === state.form;
   const okTopic = except === 'topic' || state.topic === ALL || r.topic === state.topic;
   const okSource = except === 'source' || state.source === ALL || r.source === state.source;
+  const okAge = except === 'age' || state.age === ALL || ageOf(r) === state.age;
   const q = state.keyword.toLowerCase();
   const hay = (r.title + ' ' + (r.description || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
   const okKw = !q || hay.includes(q);
-  return okForm && okTopic && okSource && okKw;
+  return okForm && okTopic && okSource && okAge && okKw;
 }
 
 // ===== 左栏筛选 =====
@@ -647,10 +692,31 @@ function buildFilter(axis, field, boxId) {
   });
 }
 
+// 项目新旧：档位固定按「从新到旧」排，不像其它维度按数量排
+function buildAgeFilter() {
+  const pool = state.all.filter(r => matches(r, 'age'));
+  const counts = new Map();
+  pool.forEach(r => { const k = ageOf(r); counts.set(k, (counts.get(k) || 0) + 1); });
+
+  const box = document.getElementById('age-list');
+  const rows = [{ key: ALL, name: ALL, n: pool.length }].concat(
+    AGE_BUCKETS.map(b => ({ key: b.key, name: b.name, n: counts.get(b.key) || 0 })));
+
+  box.innerHTML = rows.map(o => `
+    <div class="fopt ${o.key === state.age ? 'active' : ''}" data-val="${esc(o.key)}" title="${esc(o.name)}">
+      <span class="dot"></span><span class="nm">${esc(o.name)}</span><span class="ct">${o.n}</span>
+    </div>`).join('');
+
+  box.querySelectorAll('.fopt').forEach(el => {
+    el.onclick = () => { state.age = el.dataset.val; render(); };
+  });
+}
+
 function buildFilters() {
   buildFilter('form', 'category', 'form-list');
   buildFilter('topic', 'topic', 'topic-list');
   buildFilter('source', 'source', 'source-list');
+  buildAgeFilter();
 }
 
 // 排序按钮
@@ -675,7 +741,7 @@ document.getElementById('search').addEventListener('input', e => {
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {
-  state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL;
+  state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL; state.age = ALL;
   state.sortKey = 'date'; state.sortOrder = 'desc';
   document.getElementById('search').value = '';
   syncSort();
@@ -814,7 +880,9 @@ function renderDetail() {
     </div>
     <h2>${esc(r.title)}</h2>
     <div class="d-meta">
+      <span title="项目本身的发布时间；GitHub 项目取仓库创建日期">发布：${esc(r.published || '未记录')}${r.published ? `（${esc(sinceText(r.published))}）` : ''}</span>
       <span>入库：${esc(r.added || r.week || '—')}</span>
+      ${r.origin ? `<span title="这条内容是从哪个渠道被收进来的">收录自：${esc(r.origin)}</span>` : ''}
       ${starHtml(r)}
     </div>
 
@@ -1026,7 +1094,7 @@ async function load() {
   try {
     const res = await fetch('resources.json');
     const data = await res.json();
-    state.all = data.resources || [];
+    state.all = (data.resources || []).filter(r => !r.dead);   // 死链（仓库已删）不显示
 
     document.getElementById('stat-total').textContent = state.all.length;
     document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;
