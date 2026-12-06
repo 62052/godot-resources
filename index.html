@@ -375,7 +375,7 @@
     </div>
     <div class="help-item">
       <div class="ico">⇅</div>
-      <div class="txt"><h4>排序</h4><p>按「时间」或「人气」排序，各自可选正序/倒序。按人气时，GitHub 仓库用的是真实 star 数，教程/文档用推荐指数（★ 1~5 星）。</p></div>
+      <div class="txt"><h4>排序</h4><p>按「时间」或「人气」排序，各自可选正序/倒序。按人气时，GitHub 仓库用的是真实 star 数，教程/文档用 AI 推荐度（★ 1~5 星，最高 5 星）。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">⌕</div>
@@ -383,7 +383,7 @@
     </div>
     <div class="help-item">
       <div class="ico">★</div>
-      <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源；底部金色 ★ 数字是 GitHub 真实 star 数，紫色「荐 ★×N」是推荐指数。点卡片直接打开原链接。</p></div>
+      <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源。底部金色「★ 数字」是 GitHub 真实 star 数；紫色「荐 ★×N」是 AI 推荐度（AI 评估这条内容值不值得看），最高 5 星——只有教程、文档、着色器这类没有 star 可数的内容才有，GitHub 项目一律用真实 star 数。点卡片直接打开原链接。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">☀</div>
@@ -646,7 +646,7 @@ function cardHtml(r) {
       <div class="foot">
         <span class="week">${r.week || ''}</span>
         ${r.starsReal ? `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`
-                       : (r.stars > 0 ? `<span class="rec" title="推荐指数（1~5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>` : '')}
+                       : (r.stars > 0 ? `<span class="rec" title="AI 推荐度（最高 5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>` : '')}
         <span class="arrow">打开 →</span>
       </div>
     </a>
