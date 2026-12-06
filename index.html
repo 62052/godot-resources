@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Godot 游戏开发资源库</title>
+<meta name="description" content="每周更新的 Godot 游戏开发与风格化渲染资源收集" />
+<script>
+  // 提前设置主题，避免页面闪烁
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ziyuan-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181b21;
+    --card-hover: #1e222a;
+    --border: #2a2f3a;
+    --text: #e8eaed;
+    --muted: #9aa0ab;
+    --accent: #4f8cff;
+    --accent2: #7c5cff;
+    --tag-bg: #232834;
+    --gold: #ffb74d;
+    --header-grad: linear-gradient(135deg, #141821 0%, #1a1c2a 60%, #171426 100%);
+    --shadow: rgba(0,0,0,.5);
+  }
+  [data-theme="light"] {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --card-hover: #fbfbfd;
+    --border: #e2e5ea;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --accent: #2f6bff;
+    --accent2: #6d4bff;
+    --tag-bg: #eef0f4;
+    --gold: #d98a1f;
+    --header-grad: linear-gradient(135deg, #eef2ff 0%, #f3ecff 60%, #eef4ff 100%);
+    --shadow: rgba(0,0,0,.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    padding: 56px 0 36px;
+    background: var(--header-grad);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .theme-btn {
+    width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; cursor: pointer; font-size: 18px;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    transition: all .15s;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .help-btn {
+    width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    transition: all .15s;
+  }
+  .help-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* 帮助弹窗（模态框） */
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.55);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 8vh 20px 20px; overflow-y: auto;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 560px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 24px 60px var(--shadow);
+    padding: 28px; animation: modalIn .18s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .modal-head h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+  .modal-close {
+    width: 32px; height: 32px; border: none; background: transparent;
+    color: var(--muted); font-size: 20px; cursor: pointer; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--tag-bg); color: var(--text); }
+  .help-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .help-item:last-child { border-bottom: none; }
+  .help-item .ico {
+    width: 32px; height: 32px; flex: none; border-radius: 8px;
+    background: var(--tag-bg); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .help-item .txt h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .help-item .txt p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #5b8cff, #8f6bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-theme="light"] header h1 {
+    background: linear-gradient(90deg, #2f5fe0, #5b3fd4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header .sub { color: var(--muted); margin-top: 10px; font-size: 15px; }
+  .meta-badge {
+    display: inline-block; margin-top: 18px; padding: 6px 14px;
+    background: var(--tag-bg); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--muted);
+  }
+  .meta-badge b { color: var(--accent); font-weight: 600; }
+
+  /* 统计概览条 */
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px 18px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    min-width: 90px;
+  }
+  .stat .num { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .stat .lbl { font-size: 12px; color: var(--muted); }
+
+  /* ===== 工具栏：三个按钮 ===== */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 28px 0 8px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; border-radius: 10px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-size: 14px; transition: all .15s;
+    user-select: none; white-space: nowrap;
+  }
+  .btn:hover { border-color: #3a4250; }
+  .btn.active { border-color: var(--accent); color: var(--accent); }
+  .btn .caret { font-size: 10px; color: var(--muted); transition: transform .15s; }
+  .btn.open .caret { transform: rotate(180deg); }
+  .btn .icon { font-size: 15px; }
+
+  /* 搜索框（第三个按钮位） */
+  .search-wrap { position: relative; flex: 1; min-width: 200px; }
+  .search {
+    width: 100%; padding: 9px 16px 9px 38px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 15px; pointer-events: none;
+  }
+
+  /* 下拉面板 */
+  .panel-wrap { position: relative; }
+  .panel {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 50;
+    min-width: 200px; padding: 8px;
+    background: var(--card-hover); border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: 0 12px 30px var(--shadow);
+    display: none;
+  }
+  .panel.show { display: block; }
+  .opt {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; color: var(--text); transition: background .12s;
+    user-select: none;
+  }
+  .opt:hover { background: var(--tag-bg); }
+  .opt .dot {
+    width: 16px; height: 16px; border-radius: 50%; flex: none;
+    border: 2px solid #3a4250; transition: all .12s;
+  }
+  .opt.active .dot { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--card-hover); }
+  .panel .divider { height: 1px; background: var(--border); margin: 6px 4px; }
+  .panel .label {
+    font-size: 11px; color: #5d6470; padding: 2px 12px 6px; letter-spacing: .5px;
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px; padding: 20px 0 60px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; text-decoration: none;
+    color: var(--text); display: flex; flex-direction: column; gap: 10px;
+    transition: transform .15s, border-color .15s, background .15s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--card-hover); }
+  .card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card .top .src { margin-left: auto; }
+  .cat {
+    font-size: 12px; color: var(--accent2); font-weight: 600;
+    padding: 3px 10px; border-radius: 6px; background: rgba(124,92,255,.12);
+  }
+  .src {
+    font-size: 11px; color: var(--muted); font-weight: 500;
+    padding: 3px 8px; border-radius: 6px; background: var(--tag-bg); border: 1px solid var(--border);
+  }
+  .form-badge {
+    font-size: 11px; color: var(--accent); font-weight: 600;
+    padding: 3px 8px; border-radius: 6px; background: rgba(79,140,255,.10); border: 1px solid rgba(79,140,255,.25);
+  }
+  .card h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .card .desc { color: var(--muted); font-size: 14px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; color: var(--muted); background: var(--tag-bg);
+    padding: 3px 9px; border-radius: 6px;
+  }
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+  .week { font-size: 12px; color: #5d6470; }
+  .stars { font-size: 12px; color: var(--gold); font-weight: 600; }
+  .rec { font-size: 12px; color: #7c5cff; font-weight: 600; }
+  .arrow { color: var(--accent); font-size: 14px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
+
+  /* ===== 本周更新区 ===== */
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin: 28px 0 14px; font-size: 18px; font-weight: 700;
+  }
+  .section-title .dot-mark {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    flex: none;
+  }
+  .section-title .count { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px;
+    color: #5d6470; font-size: 13px; text-align: center;
+  }
+
+  /* 关于本站 */
+  .about {
+    margin: 20px 0 0; padding: 24px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .about p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .about p + p { margin-top: 8px; }
+  .about a { color: var(--accent); text-decoration: none; }
+  .about a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header h1 { font-size: 26px; }
+    .grid { grid-template-columns: 1fr; }
+    .toolbar { gap: 8px; }
+    .search-wrap { flex-basis: 100%; order: 3; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="header-top">
+      <h1>Godot 游戏开发资源库</h1>
+      <div style="display:flex; gap:10px;">
+        <button class="help-btn" id="help-btn" title="使用教程">?</button>
+        <button class="theme-btn" id="theme-btn" title="切换浅色/深色主题">
+          <span class="theme-icon" id="theme-icon">☀</span>
+        </button>
+      </div>
+    </div>
+    <p class="sub">草地 · 水体 · 角色 · 光照 · 天空 · 粒子 · 地形 · 后处理 · 复古像素 · 每日自动更新</p>
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-total">0</span><span class="lbl">资源总数</span></div>
+      <div class="stat"><span class="num" id="stat-topic">0</span><span class="lbl">主题</span></div>
+      <div class="stat"><span class="num" id="stat-source">0</span><span class="lbl">来源</span></div>
+      <div class="stat"><span class="num" id="stat-updated">—</span><span class="lbl">最近更新</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <!-- 形态筛选按钮（第一轴） -->
+    <div class="panel-wrap" id="form-wrap">
+      <button class="btn" id="form-btn"><span class="icon">▦</span><span id="form-label">形态：全部</span><span class="caret">▼</span></button>
+      <div class="panel" id="form-panel"></div>
+    </div>
+
+    <!-- 主题筛选按钮（第二轴） -->
+    <div class="panel-wrap" id="topic-wrap">
+      <button class="btn" id="topic-btn"><span class="icon">◎</span><span id="topic-label">主题：全部</span><span class="caret">▼</span></button>
+      <div class="panel" id="topic-panel"></div>
+    </div>
+
+    <!-- 来源筛选按钮 -->
+    <div class="panel-wrap" id="source-wrap">
+      <button class="btn" id="source-btn"><span class="icon">⌂</span><span id="source-label">来源：全部</span><span class="caret">▼</span></button>
+      <div class="panel" id="source-panel"></div>
+    </div>
+
+    <!-- 排序按钮 -->
+    <div class="panel-wrap" id="sort-wrap">
+      <button class="btn" id="sort-btn"><span class="icon">⇅</span><span id="sort-label">排序：时间</span><span class="caret">▼</span></button>
+      <div class="panel" id="sort-panel">
+        <div class="label">排序依据</div>
+        <div class="opt active" data-key="week"><span class="dot"></span>按时间</div>
+        <div class="opt" data-key="stars"><span class="dot"></span>按人气（star / 推荐）</div>
+        <div class="divider"></div>
+        <div class="label">顺序</div>
+        <div class="opt" data-order="desc"><span class="dot"></span>从新到旧 / 从高到低</div>
+        <div class="opt" data-order="asc"><span class="dot"></span>从旧到新 / 从低到高</div>
+      </div>
+    </div>
+
+    <!-- 搜索按钮 -->
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search" id="search" type="text" placeholder="搜索资源、标签、关键词…" />
+    </div>
+  </div>
+
+  <div class="grid" id="grid-new"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none;">没有找到匹配的资源</div>
+
+  <div class="about">
+    <h2>关于本站</h2>
+    <p>这是一个 <b>Godot 游戏开发与风格化渲染</b>的资源收集站，聚焦草地、水体、光照、天空、粒子、地形、后处理、角色控制等主题，收录开源项目、插件、着色器、教程与官方动态。</p>
+    <p>内容每日自动更新，资讯来自 <a href="https://godotengine.org/rss.xml" target="_blank" rel="noopener">Godot 官方 RSS</a>，其余资源来自社区整理。本站为内容聚合与导航站，只收录标题、摘要与来源链接，不缓存原文全文。</p>
+  </div>
+</main>
+
+<!-- 使用教程弹窗 -->
+<div class="modal-mask" id="help-mask">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>使用教程</h2>
+      <button class="modal-close" id="help-close">✕</button>
+    </div>
+    <div class="help-item">
+      <div class="ico">▦</div>
+      <div class="txt"><h4>筛选：形态 / 主题 / 来源</h4><p>顶部三个按钮分别按「内容形态」（这是什么）、「开发主题」（解决什么问题）、「内容来源」筛选资源。三个可以叠加使用，比如「主题=水体」+「来源=GitHub」只看 GitHub 上的水体项目。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">⇅</div>
+      <div class="txt"><h4>排序</h4><p>按「时间」或「人气」排序，各自可选正序/倒序。按人气时，GitHub 仓库用的是真实 star 数，教程/文档用推荐指数（★ 1~5 星）。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">⌕</div>
+      <div class="txt"><h4>搜索</h4><p>输入关键词即时筛选标题、描述和标签。比如搜「体积云」「草地」都能找到相关内容。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">★</div>
+      <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源；底部金色 ★ 数字是 GitHub 真实 star 数，紫色「荐 ★×N」是推荐指数。点卡片直接打开原链接。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">☀</div>
+      <div class="txt"><h4>浅色 / 深色主题</h4><p>右上角月亮/太阳图标切换明暗主题，会记住你的选择，首次访问自动跟随系统偏好。</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom: 8px;">Godot 游戏开发资源库 · 每日更新 · 数据来自 resources.json</div>
+  <div style="font-size: 12px; max-width: 720px; margin: 0 auto; line-height: 1.7; color: #5d6470;">
+    本站为内容聚合与导航站，仅收录资源的标题、简短摘要与来源链接，不缓存原文全文。所有内容的版权归原作者所有，摘要仅供预览，点击卡片将跳转至原始来源。若某条资源侵犯了您的权益，请联系我们删除。
+  </div>
+</footer>
+
+<script>
+const state = {
+  all: [],
+  keyword: '',
+  form: '全部',      // 形态（第一轴）
+  topic: '全部',     // 主题（第二轴）
+  source: '全部',    // 来源
+  sortKey: 'week',   // week | stars
+  sortOrder: 'desc', // desc | asc
+};
+
+// ===== 主题切换 =====
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('theme-icon');
+  // 深色主题显示太阳（点击切到浅色），浅色主题显示月亮
+  icon.textContent = theme === 'light' ? '☾' : '☀';
+  try { localStorage.setItem('ziyuan-theme', theme); } catch (e) {}
+}
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('ziyuan-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') {
+    applyTheme(saved);
+  } else {
+    // 跟随系统偏好
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    applyTheme(prefersLight ? 'light' : 'dark');
+  }
+}
+
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+
+// ===== 使用教程弹窗 =====
+const helpMask = document.getElementById('help-mask');
+
+function openHelp() {
+  helpMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeHelp() {
+  helpMask.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('help-btn').addEventListener('click', openHelp);
+document.getElementById('help-close').addEventListener('click', closeHelp);
+
+// 点遮罩空白处关闭
+helpMask.addEventListener('click', (e) => {
+  if (e.target === helpMask) closeHelp();
+});
+
+// 按 Esc 关闭
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && helpMask.classList.contains('show')) closeHelp();
+});
+
+function closeAllPanels(except) {
+  ['form', 'topic', 'source', 'sort'].forEach(name => {
+    if (name === except) return;
+    document.getElementById(name + '-panel').classList.remove('show');
+    document.getElementById(name + '-btn').classList.remove('open');
+  });
+}
+
+// 点击面板外部关闭
+document.addEventListener('click', e => {
+  document.querySelectorAll('.panel-wrap').forEach(wrap => {
+    if (!wrap.contains(e.target)) {
+      wrap.querySelector('.panel').classList.remove('show');
+      wrap.querySelector('.btn').classList.remove('open');
+    }
+  });
+});
+
+async function load() {
+  try {
+    const res = await fetch('resources.json');
+    const data = await res.json();
+    state.all = data.resources || [];
+
+    // 统计概览
+    document.getElementById('stat-total').textContent = state.all.length;
+    document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;
+    document.getElementById('stat-source').textContent = new Set(state.all.map(r => r.source).filter(Boolean)).size;
+    document.getElementById('stat-updated').textContent = data.lastUpdated || '—';
+
+    buildFormFilters();
+    buildTopicFilters();
+    buildSourceFilters();
+    render();
+  } catch (e) {
+    document.getElementById('grid').innerHTML = '<div class="empty">加载资源失败，请刷新重试</div>';
+  }
+}
+
+function buildFormFilters() {
+  const forms = ['全部', ...new Set(state.all.map(r => r.category))];
+  const box = document.getElementById('form-panel');
+  box.innerHTML = '<div class="label">内容形态（这是什么）</div>' + forms.map(c =>
+    `<div class="opt ${c === state.form ? 'active' : ''}" data-val="${c}"><span class="dot"></span>${c}</div>`
+  ).join('');
+
+  box.querySelectorAll('.opt').forEach(el => {
+    el.onclick = () => {
+      state.form = el.dataset.val;
+      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('form-label').textContent = '形态：' + state.form;
+      closePanel('form');
+      render();
+    };
+  });
+}
+
+function buildTopicFilters() {
+  const topics = ['全部', ...new Set(state.all.map(r => r.topic).filter(Boolean))];
+  const box = document.getElementById('topic-panel');
+  box.innerHTML = '<div class="label">开发主题（解决什么问题）</div>' + topics.map(t =>
+    `<div class="opt ${t === state.topic ? 'active' : ''}" data-val="${t}"><span class="dot"></span>${t}</div>`
+  ).join('');
+
+  box.querySelectorAll('.opt').forEach(el => {
+    el.onclick = () => {
+      state.topic = el.dataset.val;
+      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('topic-label').textContent = '主题：' + state.topic;
+      closePanel('topic');
+      render();
+    };
+  });
+}
+
+function buildSourceFilters() {
+  const sources = ['全部', ...new Set(state.all.map(r => r.source).filter(Boolean))];
+  const box = document.getElementById('source-panel');
+  box.innerHTML = '<div class="label">内容来源</div>' + sources.map(s =>
+    `<div class="opt ${s === state.source ? 'active' : ''}" data-val="${s}"><span class="dot"></span>${s}</div>`
+  ).join('');
+
+  box.querySelectorAll('.opt').forEach(el => {
+    el.onclick = () => {
+      state.source = el.dataset.val;
+      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('source-label').textContent = '来源：' + state.source;
+      closePanel('source');
+      render();
+    };
+  });
+}
+
+function closePanel(name) {
+  document.getElementById(name + '-panel').classList.remove('show');
+  document.getElementById(name + '-btn').classList.remove('open');
+}
+
+// 把推荐指数（大致 0~1000+）映射成 1~5 星
+function recStars(v) {
+  if (v >= 800) return 5;
+  if (v >= 300) return 4;
+  if (v >= 120) return 3;
+  if (v >= 50) return 2;
+  return 1;
+}
+
+// 形态筛选按钮
+document.getElementById('form-btn').addEventListener('click', () => {
+  const p = document.getElementById('form-panel');
+  const b = document.getElementById('form-btn');
+  const willOpen = !p.classList.contains('show');
+  closeAllPanels('form');
+  p.classList.toggle('show', willOpen);
+  b.classList.toggle('open', willOpen);
+});
+
+// 主题筛选按钮
+document.getElementById('topic-btn').addEventListener('click', () => {
+  const p = document.getElementById('topic-panel');
+  const b = document.getElementById('topic-btn');
+  const willOpen = !p.classList.contains('show');
+  closeAllPanels('topic');
+  p.classList.toggle('show', willOpen);
+  b.classList.toggle('open', willOpen);
+});
+
+// 来源筛选按钮
+document.getElementById('source-btn').addEventListener('click', () => {
+  const p = document.getElementById('source-panel');
+  const b = document.getElementById('source-btn');
+  const willOpen = !p.classList.contains('show');
+  closeAllPanels('source');
+  p.classList.toggle('show', willOpen);
+  b.classList.toggle('open', willOpen);
+});
+
+// 排序按钮
+document.getElementById('sort-btn').addEventListener('click', () => {
+  const p = document.getElementById('sort-panel');
+  const b = document.getElementById('sort-btn');
+  const willOpen = !p.classList.contains('show');
+  closeAllPanels('sort');
+  p.classList.toggle('show', willOpen);
+  b.classList.toggle('open', willOpen);
+});
+
+// 排序面板选项
+const sortPanel = document.getElementById('sort-panel');
+sortPanel.querySelectorAll('.opt').forEach(el => {
+  el.onclick = () => {
+    if (el.dataset.key) {
+      state.sortKey = el.dataset.key;
+    } else if (el.dataset.order) {
+      state.sortOrder = el.dataset.order;
+    }
+    // 更新勾选状态
+    sortPanel.querySelectorAll('.opt[data-key]').forEach(x =>
+      x.classList.toggle('active', x.dataset.key === state.sortKey));
+    sortPanel.querySelectorAll('.opt[data-order]').forEach(x =>
+      x.classList.toggle('active', x.dataset.order === state.sortOrder));
+    const keyName = state.sortKey === 'week' ? '时间' : '人气';
+    const orderName = state.sortOrder === 'desc' ? '↓' : '↑';
+    document.getElementById('sort-label').textContent = '排序：' + keyName + orderName;
+    render();
+  };
+});
+
+function cardHtml(r) {
+  return `
+    <a class="card" href="${r.url}" target="_blank" rel="noopener">
+      <div class="top">
+        <span class="cat">${r.topic || ''}</span>
+        <span class="form-badge">${r.category || ''}</span>
+        <span class="src">${r.source || ''}</span>
+      </div>
+      <h3>${r.title}</h3>
+      <div class="desc">${r.description || ''}</div>
+      <div class="tags">${(r.tags||[]).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('')}${(r.tags||[]).length > 4 ? `<span class="tag">+${r.tags.length - 4}</span>` : ''}</div>
+      <div class="foot">
+        <span class="week">${r.week || ''}</span>
+        ${r.starsReal ? `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`
+                       : `<span class="rec" title="推荐指数（1~5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>`}
+        <span class="arrow">打开 →</span>
+      </div>
+    </a>
+  `;
+}
+
+function render() {
+  const q = state.keyword.toLowerCase();
+  const list = state.all.filter(r => {
+    const okForm = state.form === '全部' || r.category === state.form;
+    const okTopic = state.topic === '全部' || r.topic === state.topic;
+    const okSource = state.source === '全部' || r.source === state.source;
+    const hay = (r.title + ' ' + (r.description||'') + ' ' + (r.tags||[]).join(' ')).toLowerCase();
+    const okKw = !q || hay.includes(q);
+    return okForm && okTopic && okSource && okKw;
+  });
+
+  // 排序
+  list.sort((a, b) => {
+    if (state.sortKey === 'stars') {
+      return state.sortOrder === 'desc' ? (b.stars||0) - (a.stars||0) : (a.stars||0) - (b.stars||0);
+    } else {
+      const wa = a.week || '', wb = b.week || '';
+      return state.sortOrder === 'desc' ? wb.localeCompare(wa) : wa.localeCompare(wb);
+    }
+  });
+
+  // 找出最新的周次（"本周"）
+  const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
+  const latestWeek = weeks[0] || '';
+
+  // 拆分成「本周更新」和「更早」
+  const isNew = r => (r.week || '') === latestWeek;
+  const newest = list.filter(isNew);
+  const older = list.filter(r => !isNew(r));
+
+  const gridNew = document.getElementById('grid-new');
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+
+  // 清除旧的 section-title（每次重渲染）
+  document.querySelectorAll('.section-title').forEach(el => el.remove());
+
+  if (list.length === 0) {
+    gridNew.innerHTML = ''; grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // 本周更新区
+  if (newest.length > 0) {
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.innerHTML = `<span class="dot-mark"></span>本周更新 <span class="count">（${latestWeek} · ${newest.length} 条）</span>`;
+    gridNew.before(title);
+    gridNew.innerHTML = newest.map(cardHtml).join('');
+  } else {
+    gridNew.innerHTML = '';
+  }
+
+  // 更早资源区
+  if (older.length > 0) {
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.innerHTML = `<span class="dot-mark"></span>往期资源 <span class="count">（${older.length} 条）</span>`;
+    grid.before(title);
+    grid.innerHTML = older.map(cardHtml).join('');
+  } else {
+    grid.innerHTML = '';
+  }
+}
+
+document.getElementById('search').addEventListener('input', e => {
+  state.keyword = e.target.value.trim();
+  render();
+});
+
+initTheme();
+load();
+</script>
+</body>
+</html>

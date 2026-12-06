@@ -1,0 +1,733 @@
+{
+  "lastUpdated": "2026-12-06",
+  "resources": [
+    {
+      "id": "dylearn-grass",
+      "title": "Dylearn 风格化草地（开源项目）",
+      "category": "项目与作品展示",
+      "tags": [
+        "像素风",
+        "MultiMesh"
+      ],
+      "url": "https://github.com/Dylearn/Godot-pixelart-grass",
+      "description": "像素风 3D 草地的 Godot 开源项目。核心：MultiMesh 撒草 + 噪声风摆 + 量化跳帧 + 角色踩压 + 卡通光影。就是你正在跑的 grass_project 的来源。",
+      "week": "2026-W49",
+      "stars": 283,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被"
+    },
+    {
+      "id": "bramreth-grass",
+      "title": "Godot 4 3D 风格化草地（带视频教程）",
+      "category": "项目与作品展示",
+      "tags": [
+        "Blender"
+      ],
+      "url": "https://github.com/bramreth/Godot-4-3D-Stylized-Grass",
+      "description": "60+ 星的风格化 3D 草地项目，配套 YouTube 教程，从 Blender 建模到 Godot 4 顶点/片段着色器一步一步教，代码带注释。需要配合 Blender 建模。",
+      "week": "2026-W49",
+      "stars": 61,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被"
+    },
+    {
+      "id": "franos-grass-demo",
+      "title": "franos-cm/grass-demo 高效草地渲染",
+      "category": "项目与作品展示",
+      "tags": [
+        "贝塞尔曲线",
+        "GPU实例化"
+      ],
+      "url": "https://github.com/franos-cm/grass-demo",
+      "description": "用贝塞尔曲线定义草叶形状、GPU 逐根实例化的草地渲染 demo，灵感来自《对马岛之魂》的技术分享，附详细原理文档。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 5,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被"
+    },
+    {
+      "id": "stylized-grass-shader",
+      "title": "Stylized Customable Grass（着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "风摆",
+        "交互"
+      ],
+      "url": "https://godotshaders.com/shader/stylized-customable-grass",
+      "description": "Godot Shaders 社区的可定制风格化草地着色器：双色噪声、风力参数、物体踩压交互，代码带注释。适用于 Godot 4.x（spatial 着色器）。",
+      "week": "2026-W49",
+      "stars": 120,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "草地/植被"
+    },
+    {
+      "id": "proton-scatter",
+      "title": "ProtonScatter 场景散布工具",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "散布"
+      ],
+      "url": "https://github.com/HungryProton/scatter",
+      "description": "2700+ 星的资产散布插件，在地形上自动摆放草、树、石头等——正好是「草地笔刷」的工程化实现。Godot 4.x 专用。",
+      "week": "2026-W49",
+      "stars": 3050,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "kb173-water",
+      "title": "kb173/godot-interactive-water 交互水体",
+      "category": "项目与作品展示",
+      "tags": [
+        "交互波纹"
+      ],
+      "url": "https://github.com/kb173/godot-interactive-water",
+      "description": "Godot 交互水体插件（MIT 开源）。角色碰到水面会起波纹并扩散，配合深度染色和焦散效果。对应开发日志 004 的水面。",
+      "week": "2026-W49",
+      "stars": 21,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体"
+    },
+    {
+      "id": "absorption-water",
+      "title": "Absorption Based Stylized Water（着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "焦散",
+        "屏幕空间反射"
+      ],
+      "url": "https://godotshaders.com/shader/absorption-based-stylized-water",
+      "description": "高级风格化水体着色器：深度吸收染色、菲涅尔、波浪置换、焦散、屏幕空间反射，玩家交互也支持。适用于 Godot 4.x（页面标注 4.3+）。",
+      "week": "2026-W49",
+      "stars": 150,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "水体"
+    },
+    {
+      "id": "godot-realistic-water",
+      "title": "Godot Realistic Water Shader 写实水体",
+      "category": "素材与模板",
+      "tags": [
+        "法线贴图",
+        "写实"
+      ],
+      "url": "https://gitcode.com/gh_mirrors/go/godot-realistic-water",
+      "description": "写实风格水体着色器：双法线贴图混合波浪、焦散光斑、泡沫、雨天涟漪，参数丰富。适用于 Godot 4.x。",
+      "week": "2026-W49",
+      "stars": 95,
+      "starsReal": false,
+      "source": "GitCode",
+      "topic": "水体"
+    },
+    {
+      "id": "gdquest-tps",
+      "title": "GDQuest 第三人称射击角色控制器",
+      "category": "项目与作品展示",
+      "tags": [
+        "第三人称"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-4-3d-third-person-controller",
+      "description": "1000+ 星的即插即用第三人称射击（TPS）角色控制器，灵感来自《瑞奇与叮当》，代码注释齐全。",
+      "week": "2026-W49",
+      "stars": 1053,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制"
+    },
+    {
+      "id": "jeheno-tpc",
+      "title": "Third Person Controller 2.2（状态机版）",
+      "category": "项目与作品展示",
+      "tags": [
+        "有限状态机"
+      ],
+      "url": "https://github.com/Jeh3no/Godot-Third-Person-Controller",
+      "description": "基于有限状态机的第三人称控制器，带斜坡、土狼时间、跳跃缓冲、多档摄像机，附可爱角色模型和动画树。",
+      "week": "2026-W49",
+      "stars": 121,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制"
+    },
+    {
+      "id": "expressobits-cc",
+      "title": "Character Controller 模块化角色控制器",
+      "category": "项目与作品展示",
+      "tags": [
+        "FPS",
+        "游泳",
+        "飞行"
+      ],
+      "url": "https://github.com/expressobits/character-controller",
+      "description": "模块化角色控制器，走路/下蹲/冲刺/游泳/飞行一应俱全，还有带头部摆动和镜头移动的 FPS 版本。",
+      "week": "2026-W49",
+      "stars": 440,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制"
+    },
+    {
+      "id": "phantom-camera",
+      "title": "Phantom Camera 镜头插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "镜头控制"
+      ],
+      "url": "https://github.com/ramokz/phantom-camera",
+      "description": "3000+ 星的摄像机插件，封装了 3D 镜头跟随、运镜等常用行为，做 3D 场景演示很方便。Godot 4.x 专用。",
+      "week": "2026-W49",
+      "stars": 3695,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机"
+    },
+    {
+      "id": "simplest-godray",
+      "title": "SimplestGodRay3D 体积光柱插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "god rays"
+      ],
+      "url": "https://github.com/AguaMineral/SimplestGodRay3D",
+      "description": "用单个 QuadMesh + shader 做出风格化光柱（god rays），体积雾的轻量替代，编辑器里直接调参数。Godot 4.x 专用。",
+      "week": "2026-W49",
+      "stars": 15,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "光照"
+    },
+    {
+      "id": "godrays-screen-space",
+      "title": "Screen Space God Rays（着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "径向模糊",
+        "遮挡"
+      ],
+      "url": "https://godotshaders.com/?p=8466",
+      "description": "屏幕空间体积光着色器：对光源圆做径向模糊并乘以遮挡掩码，模拟上帝之光，含完整脚本。适用于 Godot 4.x。",
+      "week": "2026-W49",
+      "stars": 110,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "光照"
+    },
+    {
+      "id": "volumetric-fog-guide",
+      "title": "Godot 体积光终极指南（中文）",
+      "category": "教程与深度文章",
+      "tags": [
+        "体积雾",
+        "阴影"
+      ],
+      "url": "https://blog.csdn.net/weixin_34080571/article/details/94662763",
+      "description": "中文教程，讲透如何用体积雾能量 + 灯光阴影做出光束、上帝之光，含不同光源类型实战。注意：这篇是 Godot 3 时代的老教程，Godot 4 体积雾 API 已有变化，思路可参考、代码需自行适配。",
+      "week": "2026-W49",
+      "stars": 60,
+      "starsReal": false,
+      "source": "教程博客",
+      "topic": "光照"
+    },
+    {
+      "id": "toon-shading-tutorial",
+      "title": "Godot Toon Shading 卡通着色教程",
+      "category": "教程与深度文章",
+      "tags": [
+        "卡通着色"
+      ],
+      "url": "https://bun3d.com/tutorials/shading/godot-toon-shading",
+      "description": "从零手写卡通着色（toon shading）的图文教程，从朗伯光照讲到硬阴影、色阶、边缘光，讲得很透。",
+      "week": "2026-W49",
+      "stars": 90,
+      "starsReal": false,
+      "source": "教程博客",
+      "topic": "光照"
+    },
+    {
+      "id": "mahamaya-sky",
+      "title": "Mahamaya Sky Shader 全程序化天空",
+      "category": "项目与作品展示",
+      "tags": [
+        "昼夜循环"
+      ],
+      "url": "https://github.com/MahamayaGames-5/Mahamaya-Sky-Shader",
+      "description": "全程序化实时天空着色器：体积云（光线步进+自阴影）、日出日落散射、月相、星空，参数全暴露可调。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 3,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云"
+    },
+    {
+      "id": "sunshine-clouds",
+      "title": "Sunshine Clouds 2 体积云插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "体积云",
+        "编辑器绘制",
+        "Cloud Effectors"
+      ],
+      "url": "https://github.com/Bonkahe/SunshineClouds2Godot",
+      "description": "体积云插件，亮点是能在编辑器里「画」云、调区域颜色，还能用 Cloud Effectors 动态增减云量。Godot 4.x 专用。",
+      "week": "2026-W49",
+      "stars": 646,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云"
+    },
+    {
+      "id": "nishita-sky",
+      "title": "Nishita Sky With Volumetric Clouds",
+      "category": "项目与作品展示",
+      "tags": [
+        "大气散射",
+        "日食月相"
+      ],
+      "url": "https://github.com/MMqd/godot-nishita-sky-with-volumetric-clouds",
+      "description": "物理大气散射天空 + 体积云，支持日出日落、月相、日食、银河星空，NASA 贴图素材。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 135,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云"
+    },
+    {
+      "id": "sky-shaders-demo",
+      "title": "官方 3D Sky Shaders 天空演示",
+      "category": "项目与作品展示",
+      "tags": [
+        "瑞利散射"
+      ],
+      "url": "https://github.com/godotengine/godot-demo-projects/tree/master/3d/sky_shaders",
+      "description": "Godot 官方演示：实时体积云 + 瑞利/米氏散射物理天空，昼夜循环用 AnimationPlayer 驱动。",
+      "week": "2026-W49",
+      "stars": 200,
+      "starsReal": false,
+      "source": "GitHub",
+      "topic": "天空/云"
+    },
+    {
+      "id": "particles-guide",
+      "title": "Godot 4 GPUParticles 粒子完整指南",
+      "category": "教程与深度文章",
+      "tags": [
+        "GPUParticles",
+        "VFX"
+      ],
+      "url": "https://godot-mcp.abyo.net/zh-hant/guides/godot4-particles.html",
+      "description": "GPUParticles2D/3D 完整指南，从雪花、火把到自定义粒子着色器，代码示例齐全。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 75,
+      "starsReal": false,
+      "source": "教程博客",
+      "topic": "粒子/特效"
+    },
+    {
+      "id": "particles-docs",
+      "title": "官方 2D 粒子系统文档（中文）",
+      "category": "教程与深度文章",
+      "tags": [
+        "翻页纹理"
+      ],
+      "url": "https://docs.godotengine.org/zh-cn/4.3/tutorials/2d/particle_systems_2d.html",
+      "description": "官方中文文档，讲粒子系统、翻页（flipbook）纹理做烟/火/爆炸，含现成素材。",
+      "week": "2026-W49",
+      "stars": 100,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "粒子/特效"
+    },
+    {
+      "id": "bloom-viewport",
+      "title": "Bloom 泛光后处理（着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "HDR"
+      ],
+      "url": "https://godotshaders.com/shader/bloom-post-processing-for-viewports/",
+      "description": "Viewport 泛光后处理着色器：8 邻域采样 + 阈值 + 双线性模糊，移动端友好。适用于 Godot 4.2/4.3（canvas_item 着色器）。",
+      "week": "2026-W49",
+      "stars": 85,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "后处理"
+    },
+    {
+      "id": "custom-postprocess",
+      "title": "自定义后处理官方教程（中文）",
+      "category": "教程与深度文章",
+      "tags": [
+        "全屏shader"
+      ],
+      "url": "https://docs.godotengine.org/zh-tw/4.4/tutorials/shaders/custom_postprocessing.html",
+      "description": "官方教程，教你用 CanvasLayer + ColorRect + hint_screen_texture 写全屏后处理着色器。",
+      "week": "2026-W49",
+      "stars": 70,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "后处理"
+    },
+    {
+      "id": "env-postprocess",
+      "title": "环境与后处理官方文档",
+      "category": "教程与深度文章",
+      "tags": [
+        "色调映射",
+        "SSAO"
+      ],
+      "url": "https://docs.godotengine.org/en/4.5/tutorials/3d/environment_and_post_processing.html",
+      "description": "官方文档，讲透内置泛光（glow）、色调映射、景深、SSAO 的每个参数怎么调。",
+      "week": "2026-W49",
+      "stars": 80,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "后处理"
+    },
+    {
+      "id": "gdquest-procgen",
+      "title": "gdquest-demos/godot-4-procedural-generation",
+      "category": "项目与作品展示",
+      "tags": [
+        "程序化生成",
+        "随机地图",
+        "算法合集"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-4-procedural-generation",
+      "description": "GDQuest 官方的 Godot 4 程序化生成算法与演示合集，近 2000 星，是学地形/地图随机生成的权威起点。",
+      "week": "2026-W49",
+      "stars": 1965,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "gaea",
+      "title": "Gaea — Godot 4 程序化生成插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "procgen"
+      ],
+      "url": "https://github.com/gaea-godot/gaea",
+      "description": "1600+ 星的 Godot 4 程序化生成附加组件，做随机地图、地形、生物群落的利器。",
+      "week": "2026-W49",
+      "stars": 1671,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "terrain3d",
+      "title": "Terrain3D 可编辑 3D 地形系统",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "高性能"
+      ],
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "description": "3400+ 星的高性能可编辑 3D 地形系统，游戏里刷地形、做大地图的标配插件。Godot 4.x 专用。",
+      "week": "2026-W49",
+      "stars": 5040,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "terrain-generator",
+      "title": "Procedural Terrain Generator 高度图地形",
+      "category": "项目与作品展示",
+      "tags": [
+        "高度图",
+        "CC0"
+      ],
+      "url": "https://github.com/EmberNoGlow/Procedural-Terrain-Generator-for-Godot",
+      "description": "基于高度图（heightmap）的程序化地形生成器，编辑器内就能生成并保存地形网格，CC0 协议随便用。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 25,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布"
+    },
+    {
+      "id": "n64-shader-demo",
+      "title": "MenacingMecha/godot-n64-shader-demo",
+      "category": "项目与作品展示",
+      "tags": [
+        "N64"
+      ],
+      "url": "https://github.com/MenacingMecha/godot-n64-shader-demo",
+      "description": "在 Godot 4 里高度还原 N64 主机低分辨率、抖色、锯齿等复古渲染风格的着色器 demo。",
+      "week": "2026-W49",
+      "stars": 257,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素"
+    },
+    {
+      "id": "psx-retro-shader",
+      "title": "Godot 4 复古渲染：复刻 PSX 美学",
+      "category": "教程与深度文章",
+      "tags": [
+        "PSX"
+      ],
+      "url": "http://www.hqwc.cn/a/851659.html",
+      "description": "中文教程，拆解如何用顶点抖动、色彩量化、低分辨率渲染复刻 PS1 那种复古像素风。适用于 Godot 4。",
+      "week": "2026-W49",
+      "stars": 55,
+      "starsReal": false,
+      "source": "教程博客",
+      "topic": "复古/像素"
+    },
+    {
+      "id": "pixel-art-outline",
+      "title": "3D 像素风描边高光着色器",
+      "category": "素材与模板",
+      "tags": [
+        "像素风",
+        "描边"
+      ],
+      "url": "https://godotshaders.com/shader/3d-pixel-art-outline-highlight-shader-adapted-for-in-editor-perspective/",
+      "description": "3D 像素风物体的描边 + 高光 + 像素化后处理着色器，适合像素风 3D 游戏（MIT 协议）。适用于 Godot 4.x（spatial 着色器）。",
+      "week": "2026-W49",
+      "stars": 95,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "复古/像素"
+    },
+    {
+      "id": "godot-demo-projects",
+      "title": "Godot 官方示例项目合集（5.9k 星）",
+      "category": "项目与作品展示",
+      "tags": [
+        "2D/3D"
+      ],
+      "url": "https://github.com/godotengine/godot-demo-projects",
+      "description": "官方 40+ 示例项目合集，覆盖 2D/3D/音频/网络/视口等，每个都是能独立运行的完整小游戏，新手最佳起点。",
+      "week": "2026-W49",
+      "stars": 9876,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "godot-4-new-features",
+      "title": "GDQuest Godot 4 新特性演示",
+      "category": "项目与作品展示",
+      "tags": [
+        "GDQuest"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-4-new-features",
+      "description": "20+ 个 Godot 4 新特性小演示，从动画树、粒子湍流到导航网格，每个都能跑能改。",
+      "week": "2026-W49",
+      "stars": 532,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "godot-official",
+      "title": "Godot 官方文档",
+      "category": "官方入口与文档",
+      "tags": [
+        "API 文档",
+        "节点手册",
+        "官方教程"
+      ],
+      "url": "https://docs.godotengine.org/",
+      "description": "Godot 引擎官方文档，查 API、学节点、看教程的第一手资料。",
+      "week": "2026-W49",
+      "stars": 800,
+      "starsReal": false,
+      "source": "官方文档",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "awesome-godot",
+      "title": "Awesome Godot 精选资源清单",
+      "category": "官方入口与文档",
+      "tags": [
+        "精选清单",
+        "插件合集",
+        "模板"
+      ],
+      "url": "https://github.com/godotengine/awesome-godot",
+      "description": "社区维护的 Godot 精选资源大合集：插件、教程、模板、游戏、着色器应有尽有，按需翻找。",
+      "week": "2026-W49",
+      "stars": 11061,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "godot-asset-library",
+      "title": "Godot 官方资产库",
+      "category": "官方入口与文档",
+      "tags": [
+        "插件下载",
+        "素材库",
+        "编辑器安装"
+      ],
+      "url": "https://godotengine.org/asset-library/",
+      "description": "Godot 官方资产库，插件、素材、工具的一站式下载，都能在编辑器里直接搜到装上。",
+      "week": "2026-W49",
+      "stars": 700,
+      "starsReal": false,
+      "source": "官方",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "godot-shaders",
+      "title": "Godot Shaders 社区",
+      "category": "官方入口与文档",
+      "tags": [
+        "着色器库",
+        "水/草/天空",
+        "效果检索"
+      ],
+      "url": "https://godotshaders.com/",
+      "description": "海量 Godot 着色器（shader）共享社区，水、草、天空、后处理等效果都能搜到现成的。",
+      "week": "2026-W49",
+      "stars": 900,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader"
+    },
+    {
+      "id": "godot-forum-plugins",
+      "title": "Godot 官方论坛 · 插件板块",
+      "category": "官方入口与文档",
+      "tags": [
+        "论坛"
+      ],
+      "url": "https://forum.godotengine.org/c/resources/plugins/21",
+      "description": "Godot 官方论坛的插件板块，能看到最新上线的插件和工具发布帖，追踪新资源的好地方。",
+      "week": "2026-W49",
+      "stars": 300,
+      "starsReal": false,
+      "source": "官方",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "bili-devlog-001",
+      "title": "开发日志001：学习一下风格化草地生成",
+      "category": "项目与作品展示",
+      "tags": [
+        "B站",
+        "开发日志"
+      ],
+      "url": "https://www.bilibili.com/video/BV1LY3g6DEYZ/",
+      "description": "UP 主的风格化草地开发日志，参考 Dylearn 教程，搓了一个草地笔刷。",
+      "week": "2026-W49",
+      "stars": 45,
+      "starsReal": false,
+      "source": "B站",
+      "topic": "草地/植被"
+    },
+    {
+      "id": "bili-devlog-004",
+      "title": "开发日志004：秋风吹走夏日的波光粼粼",
+      "category": "项目与作品展示",
+      "tags": [
+        "B站",
+        "开发日志",
+        "天气系统"
+      ],
+      "url": "https://www.bilibili.com/video/BV1jM8m6MEkH/",
+      "description": "同一 UP 主的开发日志，主题是水体渲染 + 天气/季节切换，参考 Kextex 交互水体项目。",
+      "week": "2026-W49",
+      "stars": 45,
+      "starsReal": false,
+      "source": "B站",
+      "topic": "水体"
+    },
+    {
+      "id": "news-4.8-rc2",
+      "title": "Godot 4.8 发布候选 RC 2",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "发布候选",
+        "4.8",
+        "临近正式版"
+      ],
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+      "description": "Godot 4.8 第二个发布候选（RC2）上线，说明引擎已基本稳定、临近正式发布。RC 阶段主要修最后一轮 bug，不新增功能，想尝鲜可用，正式项目建议等正式版。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 50,
+      "starsReal": false
+    },
+    {
+      "id": "news-w4-console",
+      "title": "W4 Games 向基金会捐赠主机移植技术",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "主机移植",
+        "W4 Games",
+        "基金会"
+      ],
+      "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+      "description": "W4 Games 把商业主机移植技术捐给了 Godot 基金会，意味着未来开发者上主机（Switch/Xbox/PS）的门槛可能降低。对想做主机发布的人是重要利好。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 80,
+      "starsReal": false
+    },
+    {
+      "id": "news-vision-pro",
+      "title": "Godot 支持 Apple Vision Pro",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "Apple Vision Pro",
+        "XR"
+      ],
+      "url": "https://godotengine.org/article/godot-apple-vision-pro/",
+      "description": "从 Godot 4.8 起，用 Godot XR 平台做的项目可直接原生运行在 Apple Vision Pro（M2 和 M5 芯片）。做 VR/XR 内容的开发者可以关注。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 70,
+      "starsReal": false
+    },
+    {
+      "id": "news-showreel-2026",
+      "title": "Godot 2026 年度作品集（Showreel）",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "Showreel",
+        "作品集",
+        "灵感"
+      ],
+      "url": "https://godotengine.org/article/godot-showreel-2026/",
+      "description": "Godot 2026 年度作品集发布，从 422 份投稿里精选出社区最佳作品。适合找灵感、了解引擎能做多好。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 60,
+      "starsReal": false
+    },
+    {
+      "id": "news-manus-sponsor",
+      "title": "Manus 成为 Godot 基金会白金赞助商",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "赞助",
+        "基金会",
+        "生态"
+      ],
+      "url": "https://godotengine.org/article/partners_manus_sponsorship_2026_announcement/",
+      "description": "Manus 成为 Godot 基金会白金赞助商，为引擎的持续免费、开源开发提供资金支持。是生态健康的一个信号。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 40,
+      "starsReal": false
+    }
+  ]
+}
