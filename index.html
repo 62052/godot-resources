@@ -210,6 +210,36 @@
   .rb-row .mini-btn { flex: none; padding: 7px 12px; font-size: 13px; }
   .rb-row .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
   .rb-row .mini-btn.on { border-color: var(--gold); color: var(--gold); background: var(--tag-bg); font-weight: 600; }
+
+  /* ---- 列表底部：滚动模式的加载提示 / 分页模式的换页条 ---- */
+  .more, .pager { margin-top: 16px; text-align: center; font-size: 13px; color: var(--muted); }
+  .more { padding: 14px 0 6px; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 8px 0; }
+  .pg-btn {
+    min-width: 36px; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .12s;
+  }
+  .pg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pg-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .pg-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(79,140,255,.08); font-weight: 600; }
+  .pg-gap { padding: 0 4px; color: var(--muted); }
+  .pg-info { margin-left: 6px; font-size: 12px; color: var(--muted); }
+
+  /* ---- 设置弹窗 ---- */
+  .set-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .set-item:last-child { border-bottom: none; }
+  .set-label { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .set-hint { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+  .set-stepper { display: flex; align-items: center; gap: 8px; }
+  .set-stepper .mini-btn { flex: none; width: 38px; font-size: 16px; line-height: 1; padding: 8px 0; }
+  .set-input {
+    width: 84px; text-align: center; padding: 8px 10px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-size: 14px; outline: none;
+  }
+  .set-input:focus { border-color: var(--accent); }
+  .set-warn { font-size: 12px; color: var(--gold); margin-top: 8px; min-height: 18px; }
   .mini-btn {
     flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--text);
     font-size: 12px; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: all .12s;
@@ -510,6 +540,8 @@
       </div>
       <div class="list" id="list"></div>
       <div class="empty" id="empty" style="display:none;">没有找到匹配的资源</div>
+      <div class="more" id="more" style="display:none;"></div>
+      <div class="pager" id="pager" style="display:none;"></div>
     </section>
 
     <!-- 右栏：上部统计与工具，下部详情 -->
@@ -537,6 +569,7 @@
         <div class="fav-actions">
           <button class="mini-btn" id="fav-export">导出清单</button>
           <button class="mini-btn" id="fav-import">导入</button>
+          <button class="mini-btn" id="set-btn" title="显示方式与每页条数">⚙ 设置</button>
         </div>
         <div class="fav-hint">收藏只存在这台电脑的这个浏览器里。换电脑或清浏览器数据会丢，重要的话点「导出清单」存一份。</div>
       </div>
@@ -588,6 +621,10 @@
       <div class="txt"><h4>随机</h4><p>右栏最下面「只看收藏」旁边的「🎲 随机」，点一下就从全站随便抽 20 条铺在中间列表里，标题变成「随机推荐」，不管你左边筛了什么。再点一次换一批。想回到正常浏览，动一下左边的筛选、搜索或排序就自动退出了。</p></div>
     </div>
     <div class="help-item">
+      <div class="ico">⚙</div>
+      <div class="txt"><h4>设置：滚动还是换页</h4><p>右栏最下面的「⚙ 设置」里有两项。一是浏览方式：选「滚动」，往下滑到底会自动加载下一批，不用点按钮；选「切换」，列表底下会出现页码和「上一页 / 下一页」，一次只看一页。二是「项目单次显示上限」：滚动方式下每滑到底加这么多条，切换方式下每页显示这么多条。默认 10 条，最低 4 条。设置会记住，下次打开还是这样。</p></div>
+    </div>
+    <div class="help-item">
       <div class="ico">📅</div>
       <div class="txt"><h4>更新日志</h4><p>点右栏上方的「最近更新 · 看日志」，弹出近 7 天每天新增了多少条（没新增的日子显示 0）。在弹窗里再点某一天，就变成当天具体收录了哪些内容。</p></div>
     </div>
@@ -606,6 +643,34 @@
       <button class="modal-close" id="log-close">✕</button>
     </div>
     <div id="log-body"></div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal-mask" id="set-mask">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>设置</h2>
+      <button class="modal-close" id="set-close">✕</button>
+    </div>
+    <div class="set-item">
+      <div class="set-label">界面浏览方式</div>
+      <div class="seg" id="set-mode">
+        <button data-mode="scroll">滚动</button>
+        <button data-mode="pager">切换</button>
+      </div>
+      <div class="set-hint" id="set-mode-hint"></div>
+    </div>
+    <div class="set-item">
+      <div class="set-label">项目单次显示上限</div>
+      <div class="set-stepper">
+        <button class="mini-btn" id="set-minus" title="减少">−</button>
+        <input class="set-input" id="set-size" type="number" min="4" max="200" step="1" />
+        <button class="mini-btn" id="set-plus" title="增加">+</button>
+      </div>
+      <div class="set-warn" id="set-warn"></div>
+      <div class="set-hint">最低 4 条。滚动方式下，每滑到底就再加载这么多条；切换方式下，每页显示这么多条。设置会记住，下次打开还是这样。</div>
+    </div>
   </div>
 </div>
 
@@ -643,6 +708,10 @@ const state = {
   age: '全部',        // 项目新旧
   favOnly: false,     // 只看收藏
   randomIds: null,    // 随机模式：抽中的一批 id；null 表示没在随机模式
+  mode: 'scroll',     // 滚动（滑到底加载）| pager（底下换页）
+  pageSize: 10,       // 单次显示上限，最低 4
+  page: 1,            // 切换方式下当前第几页
+  shown: 10,          // 滚动方式下当前已显示多少条
   sortKey: 'date',    // date | stars
   sortOrder: 'desc',  // desc | asc
   selectedId: null,
@@ -672,6 +741,38 @@ document.getElementById('theme-btn').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   applyTheme(cur === 'light' ? 'dark' : 'light');
 });
+
+// ===== 设置（显示方式 + 单次显示上限） =====
+const SET_KEY = 'ziyuan-settings';
+const PAGE_SIZE_MIN = 4;
+const PAGE_SIZE_MAX = 200;
+
+function clampPageSize(n) {
+  n = Math.round(Number(n));
+  if (!isFinite(n) || n < 1) return PAGE_SIZE_MIN;
+  return Math.min(PAGE_SIZE_MAX, Math.max(PAGE_SIZE_MIN, n));
+}
+
+function loadSettings() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SET_KEY) || '{}');
+    if (o.mode === 'scroll' || o.mode === 'pager') state.mode = o.mode;
+    if (o.pageSize != null) state.pageSize = clampPageSize(o.pageSize);
+  } catch (e) {}
+  state.shown = state.pageSize;
+  state.page = 1;
+}
+function saveSettings() {
+  try {
+    localStorage.setItem(SET_KEY, JSON.stringify({ mode: state.mode, pageSize: state.pageSize }));
+  } catch (e) {}
+}
+
+// 筛选条件变了就回到第一页 / 回到只显示第一屏，否则会停在第 8 页看着像没反应
+function resetPaging() {
+  state.page = 1;
+  state.shown = state.pageSize;
+}
 
 // ===== 收藏（存在浏览器本地） =====
 const FAV_KEY = 'ziyuan-fav';
@@ -795,7 +896,7 @@ function buildFilter(axis, field, boxId) {
   box.querySelectorAll('.fopt').forEach(el => {
     el.onclick = () => {
       state[axis] = el.dataset.val;
-      exitRandom();
+      exitRandom(); resetPaging();
       render();
     };
   });
@@ -817,7 +918,7 @@ function buildAgeFilter() {
     </div>`).join('');
 
   box.querySelectorAll('.fopt').forEach(el => {
-    el.onclick = () => { state.age = el.dataset.val; exitRandom(); render(); };
+    el.onclick = () => { state.age = el.dataset.val; exitRandom(); resetPaging(); render(); };
   });
 }
 
@@ -831,10 +932,10 @@ function buildFilters() {
 // 排序按钮
 function bindSort() {
   document.querySelectorAll('#seg-key button').forEach(btn => {
-    btn.onclick = () => { state.sortKey = btn.dataset.key; exitRandom(); syncSort(); render(); };
+    btn.onclick = () => { state.sortKey = btn.dataset.key; exitRandom(); resetPaging(); syncSort(); render(); };
   });
   document.querySelectorAll('#seg-order button').forEach(btn => {
-    btn.onclick = () => { state.sortOrder = btn.dataset.order; exitRandom(); syncSort(); render(); };
+    btn.onclick = () => { state.sortOrder = btn.dataset.order; exitRandom(); resetPaging(); syncSort(); render(); };
   });
 }
 function syncSort() {
@@ -846,14 +947,14 @@ function syncSort() {
 
 document.getElementById('search').addEventListener('input', e => {
   state.keyword = e.target.value.trim();
-  exitRandom();
+  exitRandom(); resetPaging();
   render();
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {
   state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL; state.age = ALL;
   state.favOnly = false;
-  exitRandom();
+  exitRandom(); resetPaging();
   state.sortKey = 'date'; state.sortOrder = 'desc';
   document.getElementById('search').value = '';
   syncSort();
@@ -929,31 +1030,45 @@ function render() {
     });
   }
 
-  // 选中的条目如果不在列表里，就自动换成列表第一条
-  if (!list.some(r => r.id === state.selectedId)) {
-    state.selectedId = list.length ? list[0].id : null;
+  // ---- 按设置切出当前该显示的那一批 ----
+  const total = list.length;
+  let visible, totalPages = 1;
+  if (state.mode === 'pager') {
+    totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    const start = (state.page - 1) * state.pageSize;
+    visible = list.slice(start, start + state.pageSize);
+  } else {
+    if (state.shown < state.pageSize) state.shown = state.pageSize;
+    visible = list.slice(0, state.shown);
+  }
+
+  // 选中的条目如果不在当前显示的这批里，就自动换成这批的第一条
+  if (!visible.some(r => r.id === state.selectedId)) {
+    state.selectedId = visible.length ? visible[0].id : null;
   }
 
   const box = document.getElementById('list');
   const empty = document.getElementById('empty');
   document.getElementById('result-count').textContent = random
-    ? `随机 ${list.length} 条 / 共 ${state.all.length} 条`
-    : (list.length === state.all.length ? `共 ${list.length} 条` : `筛出 ${list.length} 条 / 共 ${state.all.length} 条`);
+    ? `随机 ${total} 条 / 共 ${state.all.length} 条`
+    : (total === state.all.length ? `共 ${total} 条` : `筛出 ${total} 条 / 共 ${state.all.length} 条`);
 
-  if (!list.length) {
+  if (!total) {
     box.innerHTML = '';
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
     let html = '';
     if (random) {
-      html += `<div class="group-title"><span class="dot-mark"></span>随机推荐<span class="count">（${list.length} 条 · 再点一次「随机」换一批）</span></div>`;
-      html += list.map(cardHtml).join('');
+      html += `<div class="group-title"><span class="dot-mark"></span>随机推荐<span class="count">（${total} 条 · 再点一次「随机」换一批）</span></div>`;
+      html += visible.map(cardHtml).join('');
     } else {
       const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
       const latestWeek = weeks[0] || '';
-      const newest = list.filter(r => (r.week || '') === latestWeek);
-      const older = list.filter(r => (r.week || '') !== latestWeek);
+      const newest = visible.filter(r => (r.week || '') === latestWeek);
+      const older = visible.filter(r => (r.week || '') !== latestWeek);
 
       if (newest.length) {
         html += `<div class="group-title"><span class="dot-mark"></span>本周更新<span class="count">（${esc(latestWeek)} · ${newest.length} 条）</span></div>`;
@@ -976,10 +1091,84 @@ function render() {
     });
   }
 
+  renderFooter(total, visible.length, totalPages);
+
   buildFilters();
   syncFavCount();
   renderDetail();
 }
+
+// 列表底下：滚动方式给加载提示，切换方式给换页条
+function renderFooter(total, shownCount, totalPages) {
+  const more = document.getElementById('more');
+  const pager = document.getElementById('pager');
+
+  if (!total) {
+    more.style.display = 'none';
+    pager.style.display = 'none';
+    pager.innerHTML = '';
+    return;
+  }
+
+  if (state.mode === 'pager') {
+    more.style.display = 'none';
+    pager.style.display = 'flex';
+    const btn = (label, page, opts) => {
+      const o = opts || {};
+      return `<button class="pg-btn${o.active ? ' active' : ''}" data-page="${page}"${o.disabled ? ' disabled' : ''}>${label}</button>`;
+    };
+    // 页码太多时只留当前页附近的，中间用 … 代替
+    const pages = [];
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - state.page) <= 1) pages.push(p);
+    }
+    let html = btn('上一页', state.page - 1, { disabled: state.page <= 1 });
+    let prev = 0;
+    pages.forEach(p => {
+      if (prev && p - prev > 1) html += `<span class="pg-gap">…</span>`;
+      html += btn(String(p), p, { active: p === state.page });
+      prev = p;
+    });
+    html += btn('下一页', state.page + 1, { disabled: state.page >= totalPages });
+    html += `<span class="pg-info">第 ${state.page} / ${totalPages} 页 · 共 ${total} 条</span>`;
+    pager.innerHTML = html;
+    pager.querySelectorAll('.pg-btn').forEach(el => {
+      el.onclick = () => {
+        const p = Number(el.dataset.page);
+        if (!p || p === state.page || p < 1 || p > totalPages) return;
+        state.page = p;
+        render();
+        // 换页后回到列表顶部，不然还停在上一页的位置看着像没变
+        const mid = document.querySelector('.mid');
+        if (mid && mid.scrollIntoView) mid.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+    });
+  } else {
+    pager.style.display = 'none';
+    pager.innerHTML = '';
+    more.style.display = 'block';
+    more.textContent = shownCount >= total
+      ? `已显示全部 ${total} 条`
+      : `已显示 ${shownCount} / ${total} 条 · 往下滑继续加载`;
+  }
+}
+
+// 滚动方式：滑到页面底部附近就再加载一批
+let scrollTick = false;
+window.addEventListener('scroll', () => {
+  if (state.mode !== 'scroll') return;
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    scrollTick = false;
+    const list = state.all.filter(r => state.randomIds ? state.randomIds.includes(r.id) : matches(r, null));
+    if (state.shown >= list.length) return;
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 260;
+    if (!nearBottom) return;
+    state.shown += state.pageSize;
+    render();
+  });
+});
 
 function select(id) {
   state.selectedId = id;
@@ -1218,7 +1407,7 @@ const favMask = document.getElementById('fav-mask');
 
 document.getElementById('fav-only').addEventListener('click', () => {
   state.favOnly = !state.favOnly;
-  exitRandom();
+  exitRandom(); resetPaging();
   render();
 });
 
@@ -1269,6 +1458,84 @@ function openFavModal(mode) {
 document.getElementById('fav-export').addEventListener('click', () => openFavModal('export'));
 document.getElementById('fav-import').addEventListener('click', () => openFavModal('import'));
 
+// ===== 设置弹窗 =====
+const setMask = document.getElementById('set-mask');
+const MODE_HINT = {
+  scroll: '滚动：往下滑，滑到底自动加载下一批，不用点任何按钮。适合随便逛。',
+  pager: '切换：列表底下有页码和「上一页 / 下一页」，一次只看一页。适合找特定东西。',
+};
+
+function openSet() {
+  syncSetUI();
+  setMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSet() {
+  setMask.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function syncSetUI() {
+  document.querySelectorAll('#set-mode button').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === state.mode));
+  document.getElementById('set-mode-hint').textContent = MODE_HINT[state.mode] || '';
+  document.getElementById('set-size').value = state.pageSize;
+  document.getElementById('set-warn').textContent = '';
+}
+
+function applyPageSize(raw) {
+  const n = Number(raw);
+  const warn = document.getElementById('set-warn');
+  if (!isFinite(n) || String(raw).trim() === '') {
+    warn.textContent = '请输入一个数字，已恢复成 ' + state.pageSize + '。';
+    document.getElementById('set-size').value = state.pageSize;
+    return;
+  }
+  const v = clampPageSize(n);
+  if (v !== Math.round(n)) {
+    warn.textContent = n < PAGE_SIZE_MIN
+      ? `最低 ${PAGE_SIZE_MIN} 条，已改成 ${v}。`
+      : `最多 ${PAGE_SIZE_MAX} 条，已改成 ${v}。`;
+  } else {
+    warn.textContent = '';
+  }
+  if (v === state.pageSize) return;
+  state.pageSize = v;
+  saveSettings();
+  resetPaging();
+  render();
+}
+
+function bindSettings() {
+  document.getElementById('set-btn').addEventListener('click', openSet);
+  document.getElementById('set-close').addEventListener('click', closeSet);
+  setMask.addEventListener('click', (e) => { if (e.target === setMask) closeSet(); });
+
+  document.querySelectorAll('#set-mode button').forEach(b => {
+    b.addEventListener('click', () => {
+      const m = b.dataset.mode;
+      if (m !== 'scroll' && m !== 'pager') return;
+      if (m === state.mode) return;
+      state.mode = m;
+      saveSettings();
+      resetPaging();
+      syncSetUI();
+      render();
+    });
+  });
+
+  const input = document.getElementById('set-size');
+  input.addEventListener('change', () => applyPageSize(input.value));
+  document.getElementById('set-minus').addEventListener('click', () => {
+    applyPageSize(state.pageSize - 1);
+    syncSetUI();
+  });
+  document.getElementById('set-plus').addEventListener('click', () => {
+    applyPageSize(state.pageSize + 1);
+    syncSetUI();
+  });
+}
+
 // ===== 随机：不管筛选，从全站换一批 =====
 const RANDOM_BATCH = 20;
 
@@ -1293,6 +1560,7 @@ document.getElementById('random-btn').addEventListener('click', () => {
   document.getElementById('random-btn').classList.add('on');
   // 换了一批，详情里那条旧的可能不在新批次里，先清掉，让 render 选中第一条
   state.selectedId = null;
+  resetPaging();
   render();
   if (isNarrow()) openSheet();
 });
@@ -1351,7 +1619,8 @@ document.getElementById('fav-apply').addEventListener('click', () => {
 // 按 Esc 关闭
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (favMask.classList.contains('show')) closeFavModal();
+  if (setMask.classList.contains('show')) closeSet();
+  else if (favMask.classList.contains('show')) closeFavModal();
   else if (logMask.classList.contains('show')) closeLog();
   else if (helpMask.classList.contains('show')) closeHelp();
   else if (document.getElementById('detail').classList.contains('show')) closeSheet();
@@ -1370,8 +1639,10 @@ async function load() {
     document.getElementById('stat-source').textContent = new Set(state.all.map(r => r.source).filter(Boolean)).size;
     document.getElementById('stat-updated').textContent = data.lastUpdated || '—';
 
+    loadSettings();
     bindSort();
     bindFold();
+    bindSettings();
     syncSort();
     render();
   } catch (e) {

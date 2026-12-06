@@ -117,6 +117,35 @@ def token():
     return os.environ.get("GITHUB_TOKEN", "")
 
 
+# ============================================================
+# 本地密钥文件（.env.local）
+# ============================================================
+# 只在环境变量里没有的时候才读它，所以 GitHub Actions 里完全不受影响。
+# .env.local 已写进 .gitignore，不会被提交。
+# 格式（每行一个，# 开头是注释）：
+#   AI_API_KEY=你的智谱密钥
+#   GITHUB_TOKEN=你的GitHub令牌（可选，没有就跳过 star 刷新和仓库检索）
+
+def load_local_env(path=".env.local"):
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except FileNotFoundError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        # 环境变量优先：已经设了就不覆盖
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
+load_local_env()
+
+
 def ai_key():
     """AI 服务商的 key：来自仓库 Secret AI_API_KEY。"""
     return os.environ.get(AI_KEY_ENV, "").strip()
@@ -125,6 +154,14 @@ def ai_key():
 # 记录上次 AI 调用时间与当前间隔，用于控制调用节奏（免费档并发只有 1）
 _ai_last_call = 0.0
 _ai_interval = AI_MIN_INTERVAL
+
+# 最近一次 AI 给的判定理由（不收时打印出来，否则日志里只有「不收」两个字，没法排查）
+_ai_note = ""
+
+
+def _set_ai_note(note):
+    global _ai_note
+    _ai_note = (note or "").strip()
 
 
 def http_get(url, timeout=30, headers=None):
@@ -528,7 +565,8 @@ def ai_curate(cand, topics, categories):
     user += f"\n\n可选主题（必须选其一）：{'、'.join(topics)}"
     user += f"\n可选形态（必须选其一）：{'、'.join(categories)}"
     user += "\n\n严格按下面的 JSON 格式返回，不要输出任何别的东西：\n"
-    user += '{"include": true/false, "title": "中文名（英文原名）", "description": "中文介绍", '
+    user += '{"include": true/false, "reason": "一句话说明为什么收或不收（20 字以内）", '
+    user += '"title": "中文名（英文原名）", "description": "中文介绍", '
     user += '"topic": "主题", "category": "形态", "tags": ["标签1", "标签2"]}'
 
     payload = {
@@ -595,16 +633,23 @@ def ai_curate(cand, topics, categories):
 
     m = re.search(r"\{.*\}", content, re.S)
     if not m:
+        _set_ai_note("AI 没按 JSON 格式回答")
         return None
     try:
         obj = json.loads(m.group(0))
     except json.JSONDecodeError:
+        _set_ai_note("AI 回答的 JSON 解析失败")
         return None
+
+    # 无论收不收，都把 AI 给的理由记下来；不收时主循环会打印，方便排查「为什么一条都没加」
+    note = (obj.get("reason") or "").strip()
+    _set_ai_note(note)
 
     if not obj.get("include"):
         return None
     desc = (obj.get("description") or "").strip()
     if not desc:
+        _set_ai_note(note + "（AI 说要收，但没写介绍）" if note else "AI 说要收，但没写介绍")
         return None
 
     title = (obj.get("title") or "").strip() or cand["title"]
@@ -687,10 +732,18 @@ def refresh_stars(data):
 # ============================================================
 
 def main():
-    if not token():
+    # --dry-run：只跑流程打印结果，不写 resources.json。排查「为什么一条都没加」时用它，
+    # 免得在本地试的时候把线上数据改乱。
+    dry_run = "--dry-run" in sys.argv
+    if dry_run:
+        print("【试跑模式】只打印结果，不会改动 resources.json", flush=True)
+
+    if not token() and not dry_run:
         print("未检测到 GITHUB_TOKEN：star 刷新和仓库检索都依赖它，本次不改动任何数据。", flush=True)
         print("（GitHub Actions 里会自动提供；本地测试请先 export GITHUB_TOKEN=你的令牌）", flush=True)
         return
+    if not token():
+        print("未检测到 GITHUB_TOKEN：试跑模式下继续，GitHub 接口按未认证额度走（很紧，可能不够用）", flush=True)
 
     # 没配 AI key 时：star 刷新照常做（它不依赖 AI），但不做 AI 精选。
     ai_enabled = bool(ai_key())
@@ -710,11 +763,14 @@ def main():
 
     # ---- 0. 刷新 star ----
     print("== 刷新已有条目的 star ==", flush=True)
-    try:
-        n = refresh_stars(data)
-        print(f"star / 发布时间 / 死链 有变化的条目：{n}", flush=True)
-    except Exception as e:
-        print(f"star 刷新整体失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
+    if dry_run:
+        print("试跑模式：跳过 star 刷新（它要挨个查 200 多个仓库，很慢且和排查无关）", flush=True)
+    else:
+        try:
+            n = refresh_stars(data)
+            print(f"star / 发布时间 / 死链 有变化的条目：{n}", flush=True)
+        except Exception as e:
+            print(f"star 刷新整体失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
 
     # ---- 1. 抓候选 ----
     print("== 抓取候选 ==", flush=True)
@@ -821,7 +877,8 @@ def main():
             continue
         ai_errors = 0
         if not result:
-            print(f"  - 不收(AI判定): {cand['title']}", flush=True)
+            note = f" —— {_ai_note}" if _ai_note else ""
+            print(f"  - 不收(AI判定): {cand['title']}{note}", flush=True)
             continue
 
         # ---- 3. 生成条目 ----
@@ -874,12 +931,19 @@ def main():
         added += 1
         print(f"  + 收录: {entry['title']}  [{entry['topic']} / {entry['source']}]", flush=True)
         print(f"     介绍: {entry['description']}", flush=True)
+        if _ai_note:
+            print(f"     理由: {_ai_note}", flush=True)
 
     data["resources"] = resources
     data["lastUpdated"] = today_cn()
 
-    with open(JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    if dry_run:
+        print("【试跑模式】以下内容本该写进 resources.json，但没有写：", flush=True)
+        for e in resources[len(resources) - added:]:
+            print(f"  · {e['title']}  [{e['topic']} / {e['source']}]  {e['url']}", flush=True)
+    else:
+        with open(JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
 
     print(f"完成：新增 {added} 条，AI 调用 {ai_calls} 次，现有 {len(resources)} 条，"
           f"lastUpdated={data['lastUpdated']}", flush=True)
