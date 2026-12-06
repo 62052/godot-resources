@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Godot 游戏开发资源库</title>
-<meta name="description" content="每周更新的 Godot 游戏开发与风格化渲染资源收集" />
+<meta name="description" content="每日更新的 Godot 游戏开发与风格化渲染资源收集" />
 <script>
   // 提前设置主题，避免页面闪烁
   (function () {
@@ -54,32 +54,251 @@
     line-height: 1.6;
     min-height: 100vh;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 0 20px; }
 
   header {
-    padding: 56px 0 36px;
+    padding: 44px 0 30px;
     background: var(--header-grad);
     border-bottom: 1px solid var(--border);
   }
   .header-top {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .theme-btn {
-    width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center;
-    border-radius: 10px; cursor: pointer; font-size: 18px;
-    background: var(--card); border: 1px solid var(--border); color: var(--text);
-    transition: all .15s;
-  }
-  .theme-btn:hover { border-color: var(--accent); }
-  .help-btn {
-    width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center;
-    border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700;
-    background: var(--card); border: 1px solid var(--border); color: var(--muted);
-    transition: all .15s;
-  }
-  .help-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* 帮助弹窗（模态框） */
+  header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #5b8cff, #8f6bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-theme="light"] header h1 {
+    background: linear-gradient(90deg, #2f5fe0, #5b3fd4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header .sub { color: var(--muted); margin-top: 8px; font-size: 14px; }
+
+  /* 统计概览（现在在右栏上部） */
+  .right-top {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px;
+  }
+  .right-top .stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 12px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .stat .num { font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .stat .lbl { font-size: 12px; color: var(--muted); }
+  .stat.clickable { cursor: pointer; transition: all .15s; }
+  .stat.clickable:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stat.clickable .lbl { color: var(--accent); }
+  .tools { display: flex; gap: 8px; margin-top: 10px; }
+  .tool-btn {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    transition: all .15s;
+  }
+  .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== 三栏布局 ===== */
+  .layout {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr) 356px;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 0 40px;
+  }
+
+  /* ---- 左栏：筛选 ---- */
+  .side {
+    position: sticky; top: 16px;
+    max-height: calc(100vh - 32px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .side-block + .side-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .side-title { font-size: 12px; color: var(--muted); letter-spacing: .5px; margin-bottom: 8px; font-weight: 600; }
+  /* 可折叠的分组标题 */
+  .side-title.foldable {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    margin: -4px -6px 8px; padding: 4px 6px; border-radius: 6px;
+    transition: background .12s; user-select: none;
+  }
+  .side-title.foldable:hover { background: var(--tag-bg); color: var(--text); }
+  .side-title.foldable .caret {
+    margin-left: auto; font-size: 10px; transition: transform .15s; color: var(--muted);
+  }
+  .side-block.folded .side-title.foldable { margin-bottom: -4px; }
+  .side-block.folded .side-title.foldable .caret { transform: rotate(-90deg); }
+  .side-block.folded .fold-body { display: none; }
+  .search {
+    width: 100%; padding: 9px 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  .seg { display: flex; gap: 6px; }
+  .seg + .seg { margin-top: 6px; }
+  .seg button {
+    flex: 1; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--muted); font-size: 13px; transition: all .12s;
+  }
+  .seg button:hover { border-color: var(--accent); }
+  .seg button.active {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(79,140,255,.08); font-weight: 600;
+  }
+  .fopt {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; color: var(--text); transition: background .12s; user-select: none;
+  }
+  .fopt:hover { background: var(--tag-bg); }
+  .fopt .dot {
+    width: 14px; height: 14px; border-radius: 50%; flex: none;
+    border: 2px solid #3a4250; transition: all .12s;
+  }
+  .fopt.active .dot {
+    border-color: var(--accent); background: var(--accent);
+    box-shadow: inset 0 0 0 3px var(--card);
+  }
+  .fopt .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fopt .ct { font-size: 12px; color: var(--muted); flex: none; }
+  .fopt.active { color: var(--accent); font-weight: 600; }
+  .fopt.active .ct { color: var(--accent); }
+
+  /* ---- 中栏：项目列表 ---- */
+  .mid-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .result-count { font-size: 13px; color: var(--muted); flex: 1; }
+  .reset-btn, .filter-toggle {
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    transition: all .12s;
+  }
+  .reset-btn:hover, .filter-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-toggle { display: none; }
+
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .group-title {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 10px;
+    margin: 6px 0 2px; font-size: 15px; font-weight: 700;
+  }
+  .group-title .dot-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .group-title .count { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--card-hover); }
+  .card.selected {
+    border-color: var(--accent); background: var(--card-hover);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .card .top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .card h3 { font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .card .desc {
+    color: var(--muted); font-size: 13px; line-height: 1.6; flex: 1;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card .foot { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; color: #5d6470; }
+  .card .foot .open { margin-left: auto; color: var(--accent); text-decoration: none; }
+  .card .foot .open:hover { text-decoration: underline; }
+
+  .cat {
+    font-size: 12px; color: var(--accent2); font-weight: 600;
+    padding: 3px 10px; border-radius: 6px; background: rgba(124,92,255,.12);
+  }
+  .src {
+    font-size: 11px; color: var(--muted); font-weight: 500;
+    padding: 3px 8px; border-radius: 6px; background: var(--tag-bg); border: 1px solid var(--border);
+  }
+  .form-badge {
+    font-size: 11px; color: var(--accent); font-weight: 600;
+    padding: 3px 8px; border-radius: 6px; background: rgba(79,140,255,.10); border: 1px solid rgba(79,140,255,.25);
+  }
+  .stars { font-size: 12px; color: var(--gold); font-weight: 600; }
+  .rec { font-size: 12px; color: var(--accent2); font-weight: 600; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
+
+  /* ---- 右栏：上部工具 + 下部详情 ---- */
+  .right {
+    position: sticky; top: 16px;
+    max-height: calc(100vh - 32px);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .detail {
+    flex: 1; min-height: 0; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px;
+  }
+  .detail-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 70px 10px; line-height: 1.8; }
+  .detail-close {
+    display: none; align-items: center; gap: 6px; margin-bottom: 12px;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    background: var(--tag-bg); border: 1px solid var(--border); color: var(--text);
+  }
+  .d-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .detail h2 { font-size: 19px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; }
+  .d-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .d-sec { font-size: 12px; color: var(--muted); letter-spacing: .5px; font-weight: 600; margin: 16px 0 6px; }
+  .d-desc { font-size: 14px; color: var(--text); line-height: 1.75; white-space: pre-wrap; }
+  .d-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; color: var(--muted); background: var(--tag-bg);
+    padding: 3px 9px; border-radius: 6px;
+  }
+  .d-link { display: block; font-size: 13px; color: var(--accent); word-break: break-all; text-decoration: none; }
+  .d-link:hover { text-decoration: underline; }
+  .d-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .jump-btn {
+    flex: 1; text-align: center; padding: 11px 16px; border-radius: 10px;
+    background: linear-gradient(90deg, #5b8cff, #8f6bff);
+    color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: opacity .15s;
+  }
+  .jump-btn:hover { opacity: .9; }
+  .copy-btn {
+    padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 13px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    transition: all .12s;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 85; display: none; }
+  .sheet-mask.show { display: block; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px;
+    color: #5d6470; font-size: 13px; text-align: center;
+  }
+
+  .about {
+    margin: 0 0 28px; padding: 24px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .about p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .about p + p { margin-top: 8px; }
+  .about a { color: var(--accent); text-decoration: none; }
+  .about a:hover { text-decoration: underline; }
+
+  /* ===== 弹窗 ===== */
   .modal-mask {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(0,0,0,.55);
@@ -93,6 +312,7 @@
     border-radius: 16px; box-shadow: 0 24px 60px var(--shadow);
     padding: 28px; animation: modalIn .18s ease;
   }
+  .modal.modal-lg { max-width: 680px; }
   @keyframes modalIn {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -117,174 +337,71 @@
   }
   .help-item .txt h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
   .help-item .txt p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-  header h1 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    background: linear-gradient(90deg, #5b8cff, #8f6bff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  [data-theme="light"] header h1 {
-    background: linear-gradient(90deg, #2f5fe0, #5b3fd4);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  header .sub { color: var(--muted); margin-top: 10px; font-size: 15px; }
-  .meta-badge {
-    display: inline-block; margin-top: 18px; padding: 6px 14px;
-    background: var(--tag-bg); border: 1px solid var(--border);
-    border-radius: 20px; font-size: 13px; color: var(--muted);
-  }
-  .meta-badge b { color: var(--accent); font-weight: 600; }
 
-  /* 统计概览条 */
-  .stats {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+  /* 更新日志弹窗 */
+  .log-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 10px; cursor: pointer;
+    border: 1px solid transparent; transition: all .12s;
   }
-  .stat {
-    display: flex; flex-direction: column; gap: 2px;
-    padding: 10px 18px; border-radius: 12px;
-    background: var(--card); border: 1px solid var(--border);
-    min-width: 90px;
+  .log-row:hover { background: var(--tag-bg); border-color: var(--border); }
+  .log-row + .log-row { margin-top: 2px; }
+  .log-row .ld { width: 108px; flex: none; font-size: 14px; color: var(--text); font-weight: 600; }
+  .log-row .ld small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .log-row .lbar { flex: 1; height: 8px; border-radius: 4px; background: var(--tag-bg); overflow: hidden; }
+  .log-row .lbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; }
+  .log-row .ln { width: 62px; flex: none; text-align: right; font-size: 14px; font-weight: 700; color: var(--text); }
+  .log-row.zero .ln { color: #5d6470; font-weight: 500; }
+  .log-row .lgo { width: 52px; flex: none; text-align: right; font-size: 12px; color: var(--accent); }
+  .log-note { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.7; }
+  .log-back {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    background: var(--tag-bg); border: 1px solid var(--border); color: var(--text);
+    transition: all .12s; user-select: none;
   }
-  .stat .num { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
-  .stat .lbl { font-size: 12px; color: var(--muted); }
+  .log-back:hover { border-color: var(--accent); color: var(--accent); }
+  .log-day-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+  .log-day-title span { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .log-items { display: flex; flex-direction: column; gap: 10px; }
+  .log-item {
+    display: block; padding: 14px; border-radius: 12px; text-decoration: none;
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    transition: all .12s;
+  }
+  .log-item:hover { border-color: var(--accent); background: var(--card-hover); }
+  .log-item .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .log-item .t { font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 4px; }
+  .log-item .ds {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .log-item .mt { margin-top: 8px; font-size: 12px; color: var(--gold); font-weight: 600; }
+  .log-empty { text-align: center; color: var(--muted); padding: 36px 0; font-size: 14px; }
 
-  /* ===== 工具栏：三个按钮 ===== */
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    padding: 28px 0 8px;
+  /* ---- 窄屏：右栏工具条回到页面顶部，详情折叠成底部抽屉 ---- */
+  @media (max-width: 1120px) {
+    .layout { grid-template-columns: 220px minmax(0, 1fr); }
+    .right {
+      grid-column: 1 / -1; order: -1;
+      position: static; max-height: none;
+    }
+    .detail {
+      position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+      max-height: 78vh; z-index: 90;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -12px 40px var(--shadow);
+      transform: translateY(105%); transition: transform .22s ease;
+    }
+    .detail.show { transform: none; }
+    .detail-close { display: inline-flex; }
   }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 16px; border-radius: 10px; cursor: pointer;
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text); font-size: 14px; transition: all .15s;
-    user-select: none; white-space: nowrap;
-  }
-  .btn:hover { border-color: #3a4250; }
-  .btn.active { border-color: var(--accent); color: var(--accent); }
-  .btn .caret { font-size: 10px; color: var(--muted); transition: transform .15s; }
-  .btn.open .caret { transform: rotate(180deg); }
-  .btn .icon { font-size: 15px; }
-
-  /* 搜索框（第三个按钮位） */
-  .search-wrap { position: relative; flex: 1; min-width: 200px; }
-  .search {
-    width: 100%; padding: 9px 16px 9px 38px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 10px; color: var(--text); font-size: 14px; outline: none;
-  }
-  .search:focus { border-color: var(--accent); }
-  .search-icon {
-    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
-    color: var(--muted); font-size: 15px; pointer-events: none;
-  }
-
-  /* 下拉面板 */
-  .panel-wrap { position: relative; }
-  .panel {
-    position: absolute; top: calc(100% + 8px); left: 0; z-index: 50;
-    min-width: 200px; padding: 8px;
-    background: var(--card-hover); border: 1px solid var(--border);
-    border-radius: 12px; box-shadow: 0 12px 30px var(--shadow);
-    display: none;
-  }
-  .panel.show { display: block; }
-  .opt {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 12px; border-radius: 8px; cursor: pointer;
-    font-size: 14px; color: var(--text); transition: background .12s;
-    user-select: none;
-  }
-  .opt:hover { background: var(--tag-bg); }
-  .opt .dot {
-    width: 16px; height: 16px; border-radius: 50%; flex: none;
-    border: 2px solid #3a4250; transition: all .12s;
-  }
-  .opt.active .dot { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--card-hover); }
-  .panel .divider { height: 1px; background: var(--border); margin: 6px 4px; }
-  .panel .label {
-    font-size: 11px; color: #5d6470; padding: 2px 12px 6px; letter-spacing: .5px;
-  }
-
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px; padding: 20px 0 60px;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 20px; text-decoration: none;
-    color: var(--text); display: flex; flex-direction: column; gap: 10px;
-    transition: transform .15s, border-color .15s, background .15s;
-    position: relative;
-  }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--card-hover); }
-  .card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .card .top .src { margin-left: auto; }
-  .cat {
-    font-size: 12px; color: var(--accent2); font-weight: 600;
-    padding: 3px 10px; border-radius: 6px; background: rgba(124,92,255,.12);
-  }
-  .src {
-    font-size: 11px; color: var(--muted); font-weight: 500;
-    padding: 3px 8px; border-radius: 6px; background: var(--tag-bg); border: 1px solid var(--border);
-  }
-  .form-badge {
-    font-size: 11px; color: var(--accent); font-weight: 600;
-    padding: 3px 8px; border-radius: 6px; background: rgba(79,140,255,.10); border: 1px solid rgba(79,140,255,.25);
-  }
-  .card h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
-  .card .desc { color: var(--muted); font-size: 14px; flex: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    font-size: 12px; color: var(--muted); background: var(--tag-bg);
-    padding: 3px 9px; border-radius: 6px;
-  }
-  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
-  .week { font-size: 12px; color: #5d6470; }
-  .stars { font-size: 12px; color: var(--gold); font-weight: 600; }
-  .rec { font-size: 12px; color: #7c5cff; font-weight: 600; }
-  .arrow { color: var(--accent); font-size: 14px; }
-
-  .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
-
-  /* ===== 本周更新区 ===== */
-  .section-title {
-    display: flex; align-items: center; gap: 10px;
-    margin: 28px 0 14px; font-size: 18px; font-weight: 700;
-  }
-  .section-title .dot-mark {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-    flex: none;
-  }
-  .section-title .count { font-size: 13px; color: var(--muted); font-weight: 400; }
-
-  footer {
-    border-top: 1px solid var(--border); padding: 28px 0 40px;
-    color: #5d6470; font-size: 13px; text-align: center;
-  }
-
-  /* 关于本站 */
-  .about {
-    margin: 20px 0 0; padding: 24px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px;
-  }
-  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
-  .about p { font-size: 14px; color: var(--muted); line-height: 1.8; }
-  .about p + p { margin-top: 8px; }
-  .about a { color: var(--accent); text-decoration: none; }
-  .about a:hover { text-decoration: underline; }
-
-  @media (max-width: 640px) {
-    header h1 { font-size: 26px; }
-    .grid { grid-template-columns: 1fr; }
-    .toolbar { gap: 8px; }
-    .search-wrap { flex-basis: 100%; order: 3; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .side { display: none; position: static; max-height: none; }
+    .side.show { display: block; }
+    .filter-toggle { display: inline-flex; }
+    header h1 { font-size: 24px; }
   }
 </style>
 </head>
@@ -293,67 +410,82 @@
   <div class="wrap">
     <div class="header-top">
       <h1>Godot 游戏开发资源库</h1>
-      <div style="display:flex; gap:10px;">
-        <button class="help-btn" id="help-btn" title="使用教程">?</button>
-        <button class="theme-btn" id="theme-btn" title="切换浅色/深色主题">
-          <span class="theme-icon" id="theme-icon">☀</span>
-        </button>
-      </div>
     </div>
     <p class="sub">草地 · 水体 · 角色 · 光照 · 天空 · 粒子 · 地形 · 后处理 · 复古像素 · 每日自动更新</p>
-    <div class="stats">
-      <div class="stat"><span class="num" id="stat-total">0</span><span class="lbl">资源总数</span></div>
-      <div class="stat"><span class="num" id="stat-topic">0</span><span class="lbl">主题</span></div>
-      <div class="stat"><span class="num" id="stat-source">0</span><span class="lbl">来源</span></div>
-      <div class="stat"><span class="num" id="stat-updated">—</span><span class="lbl">最近更新</span></div>
-    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="toolbar">
-    <!-- 形态筛选按钮（第一轴） -->
-    <div class="panel-wrap" id="form-wrap">
-      <button class="btn" id="form-btn"><span class="icon">▦</span><span id="form-label">形态：全部</span><span class="caret">▼</span></button>
-      <div class="panel" id="form-panel"></div>
-    </div>
-
-    <!-- 主题筛选按钮（第二轴） -->
-    <div class="panel-wrap" id="topic-wrap">
-      <button class="btn" id="topic-btn"><span class="icon">◎</span><span id="topic-label">主题：全部</span><span class="caret">▼</span></button>
-      <div class="panel" id="topic-panel"></div>
-    </div>
-
-    <!-- 来源筛选按钮 -->
-    <div class="panel-wrap" id="source-wrap">
-      <button class="btn" id="source-btn"><span class="icon">⌂</span><span id="source-label">来源：全部</span><span class="caret">▼</span></button>
-      <div class="panel" id="source-panel"></div>
-    </div>
-
-    <!-- 排序按钮 -->
-    <div class="panel-wrap" id="sort-wrap">
-      <button class="btn" id="sort-btn"><span class="icon">⇅</span><span id="sort-label">排序：时间</span><span class="caret">▼</span></button>
-      <div class="panel" id="sort-panel">
-        <div class="label">排序依据</div>
-        <div class="opt active" data-key="week"><span class="dot"></span>按时间</div>
-        <div class="opt" data-key="stars"><span class="dot"></span>按人气（star / 推荐）</div>
-        <div class="divider"></div>
-        <div class="label">顺序</div>
-        <div class="opt" data-order="desc"><span class="dot"></span>从新到旧 / 从高到低</div>
-        <div class="opt" data-order="asc"><span class="dot"></span>从旧到新 / 从低到高</div>
+  <div class="layout">
+    <!-- 左栏：筛选 -->
+    <aside class="side" id="side">
+      <div class="side-block">
+        <div class="side-title">搜索</div>
+        <input class="search" id="search" type="text" placeholder="标题、摘要、标签…" />
       </div>
-    </div>
 
-    <!-- 搜索按钮 -->
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input class="search" id="search" type="text" placeholder="搜索资源、标签、关键词…" />
+      <div class="side-block">
+        <div class="side-title">排序</div>
+        <div class="seg" id="seg-key">
+          <button data-key="date" class="active">按时间</button>
+          <button data-key="stars">按人气</button>
+        </div>
+        <div class="seg" id="seg-order">
+          <button data-order="desc" class="active">从新到旧</button>
+          <button data-order="asc">从旧到新</button>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title foldable" data-fold="form">
+          形态（这是什么）<span class="caret">▼</span>
+        </div>
+        <div class="fold-body" id="form-list"></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title foldable" data-fold="topic">
+          主题（解决什么问题）<span class="caret">▼</span>
+        </div>
+        <div class="fold-body" id="topic-list"></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title foldable" data-fold="source">
+          来源<span class="caret">▼</span>
+        </div>
+        <div class="fold-body" id="source-list"></div>
+      </div>
+    </aside>
+
+    <!-- 中栏：项目列表 -->
+    <section class="mid">
+      <div class="mid-head">
+        <button class="filter-toggle" id="filter-toggle">☰ 筛选</button>
+        <span class="result-count" id="result-count"></span>
+        <button class="reset-btn" id="reset-btn">重置筛选</button>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="empty" id="empty" style="display:none;">没有找到匹配的资源</div>
+    </section>
+
+    <!-- 右栏：上部统计与工具，下部详情 -->
+    <div class="right">
+      <div class="right-top">
+        <div class="stats">
+          <div class="stat"><span class="num" id="stat-total">0</span><span class="lbl">资源总数</span></div>
+          <div class="stat"><span class="num" id="stat-topic">0</span><span class="lbl">主题</span></div>
+          <div class="stat"><span class="num" id="stat-source">0</span><span class="lbl">来源</span></div>
+          <div class="stat clickable" id="stat-updated-box" title="点击查看更新日志"><span class="num" id="stat-updated">—</span><span class="lbl">最近更新 · 看日志</span></div>
+        </div>
+        <div class="tools">
+          <button class="tool-btn" id="help-btn" title="使用教程"><span>?</span>使用教程</button>
+          <button class="tool-btn" id="theme-btn" title="切换浅色/深色主题"><span class="theme-icon" id="theme-icon">☀</span>切换主题</button>
+        </div>
+      </div>
+      <aside class="detail" id="detail"></aside>
     </div>
   </div>
-
-  <div class="grid" id="grid-new"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none;">没有找到匹配的资源</div>
 
   <div class="about">
     <h2>关于本站</h2>
@@ -361,6 +493,8 @@
     <p>内容每日自动更新，资讯来自 <a href="https://godotengine.org/rss.xml" target="_blank" rel="noopener">Godot 官方 RSS</a>，其余资源来自社区整理。本站为内容聚合与导航站，只收录标题、摘要与来源链接，不缓存原文全文。</p>
   </div>
 </main>
+
+<div class="sheet-mask" id="sheet-mask"></div>
 
 <!-- 使用教程弹窗 -->
 <div class="modal-mask" id="help-mask">
@@ -370,32 +504,47 @@
       <button class="modal-close" id="help-close">✕</button>
     </div>
     <div class="help-item">
-      <div class="ico">▦</div>
-      <div class="txt"><h4>筛选：形态 / 主题 / 来源</h4><p>顶部三个按钮分别按「内容形态」（这是什么）、「开发主题」（解决什么问题）、「内容来源」筛选资源。三个可以叠加使用，比如「主题=水体」+「来源=GitHub」只看 GitHub 上的水体项目。</p></div>
+      <div class="ico">◧</div>
+      <div class="txt"><h4>左边：筛选</h4><p>左栏从上到下是搜索、排序、形态、主题、来源。三个筛选可以叠加，比如「主题=水体」+「来源=GitHub」就只看 GitHub 上的水体项目。每个选项后面的数字，是「其它筛选已生效的前提下，选了它还剩多少条」。形态、主题、来源三个分组标题可以点击折叠或展开，折叠状态会记住。</p></div>
     </div>
     <div class="help-item">
-      <div class="ico">⇅</div>
-      <div class="txt"><h4>排序</h4><p>按「时间」或「人气」排序，各自可选正序/倒序。按人气时，GitHub 仓库用的是真实 star 数，教程/文档用 AI 推荐度（★ 1~5 星，最高 5 星）。</p></div>
+      <div class="ico">▤</div>
+      <div class="txt"><h4>中间：项目列表</h4><p>点一下任意卡片，右边就显示它的完整信息。卡片右下角的「打开 →」可以直接跳到原链接，不用先看详情。</p></div>
     </div>
     <div class="help-item">
-      <div class="ico">⌕</div>
-      <div class="txt"><h4>搜索</h4><p>输入关键词即时筛选标题、描述和标签。比如搜「体积云」「草地」都能找到相关内容。</p></div>
+      <div class="ico">▥</div>
+      <div class="txt"><h4>右边：上工具、下详情</h4><p>右栏上面是统计数字、「使用教程」和「切换主题」按钮；下面是选中项目的详情：名称、主题/形态/来源、标签、完整摘要、原链接，以及「打开原链接」和「复制链接」按钮。窄屏下详情会变成底部抽屉，点卡片自动弹出。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">★</div>
-      <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源。底部金色「★ 数字」是 GitHub 真实 star 数；紫色「荐 ★×N」是 AI 推荐度（AI 评估这条内容值不值得看），最高 5 星——只有教程、文档、着色器这类没有 star 可数的内容才有，GitHub 项目一律用真实 star 数。点卡片直接打开原链接。</p></div>
+      <div class="txt"><h4>卡片上的标记</h4><p>紫色徽章=主题，蓝色徽章=形态，灰色徽章=来源。金色「★ 数字」是 GitHub 真实 star 数；紫色「荐 ★×N」是 AI 推荐度（AI 评估这条内容值不值得看），最高 5 星——只有教程、文档、着色器这类没有 star 可数的内容才有，GitHub 项目一律用真实 star 数。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">📅</div>
+      <div class="txt"><h4>更新日志</h4><p>点右栏上方的「最近更新 · 看日志」，弹出近 7 天每天新增了多少条（没新增的日子显示 0）。在弹窗里再点某一天，就变成当天具体收录了哪些内容。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">☀</div>
-      <div class="txt"><h4>浅色 / 深色主题</h4><p>右上角月亮/太阳图标切换明暗主题，会记住你的选择，首次访问自动跟随系统偏好。</p></div>
+      <div class="txt"><h4>浅色 / 深色主题</h4><p>右栏上方的「切换主题」按钮切换明暗主题，会记住你的选择，首次访问自动跟随系统偏好。</p></div>
     </div>
+  </div>
+</div>
+
+<!-- 更新日志弹窗 -->
+<div class="modal-mask" id="log-mask">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h2 id="log-title">更新日志</h2>
+      <button class="modal-close" id="log-close">✕</button>
+    </div>
+    <div id="log-body"></div>
   </div>
 </div>
 
 <footer>
   <div style="margin-bottom: 8px;">Godot 游戏开发资源库 · 每日更新 · 数据来自 resources.json</div>
   <div style="font-size: 12px; max-width: 720px; margin: 0 auto; line-height: 1.7; color: #5d6470;">
-    本站为内容聚合与导航站，仅收录资源的标题、简短摘要与来源链接，不缓存原文全文。所有内容的版权归原作者所有，摘要仅供预览，点击卡片将跳转至原始来源。若某条资源侵犯了您的权益，请联系我们删除。
+    本站为内容聚合与导航站，仅收录资源的标题、简短摘要与来源链接，不缓存原文全文。所有内容的版权归原作者所有，摘要仅供预览。若某条资源侵犯了您的权益，请联系我们删除。
   </div>
 </footer>
 
@@ -403,19 +552,20 @@
 const state = {
   all: [],
   keyword: '',
-  form: '全部',      // 形态（第一轴）
-  topic: '全部',     // 主题（第二轴）
-  source: '全部',    // 来源
-  sortKey: 'week',   // week | stars
-  sortOrder: 'desc', // desc | asc
+  form: '全部',       // 形态
+  topic: '全部',      // 主题
+  source: '全部',     // 来源
+  sortKey: 'date',    // date | stars
+  sortOrder: 'desc',  // desc | asc
+  selectedId: null,
 };
+
+const ALL = '全部';
 
 // ===== 主题切换 =====
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  const icon = document.getElementById('theme-icon');
-  // 深色主题显示太阳（点击切到浅色），浅色主题显示月亮
-  icon.textContent = theme === 'light' ? '☾' : '☀';
+  document.getElementById('theme-icon').textContent = theme === 'light' ? '☾' : '☀';
   try { localStorage.setItem('ziyuan-theme', theme); } catch (e) {}
 }
 
@@ -425,7 +575,6 @@ function initTheme() {
   if (saved === 'light' || saved === 'dark') {
     applyTheme(saved);
   } else {
-    // 跟随系统偏好
     const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
     applyTheme(prefersLight ? 'light' : 'dark');
   }
@@ -436,130 +585,11 @@ document.getElementById('theme-btn').addEventListener('click', () => {
   applyTheme(cur === 'light' ? 'dark' : 'light');
 });
 
-// ===== 使用教程弹窗 =====
-const helpMask = document.getElementById('help-mask');
-
-function openHelp() {
-  helpMask.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeHelp() {
-  helpMask.classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('help-btn').addEventListener('click', openHelp);
-document.getElementById('help-close').addEventListener('click', closeHelp);
-
-// 点遮罩空白处关闭
-helpMask.addEventListener('click', (e) => {
-  if (e.target === helpMask) closeHelp();
-});
-
-// 按 Esc 关闭
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && helpMask.classList.contains('show')) closeHelp();
-});
-
-function closeAllPanels(except) {
-  ['form', 'topic', 'source', 'sort'].forEach(name => {
-    if (name === except) return;
-    document.getElementById(name + '-panel').classList.remove('show');
-    document.getElementById(name + '-btn').classList.remove('open');
-  });
-}
-
-// 点击面板外部关闭
-document.addEventListener('click', e => {
-  document.querySelectorAll('.panel-wrap').forEach(wrap => {
-    if (!wrap.contains(e.target)) {
-      wrap.querySelector('.panel').classList.remove('show');
-      wrap.querySelector('.btn').classList.remove('open');
-    }
-  });
-});
-
-async function load() {
-  try {
-    const res = await fetch('resources.json');
-    const data = await res.json();
-    state.all = data.resources || [];
-
-    // 统计概览
-    document.getElementById('stat-total').textContent = state.all.length;
-    document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;
-    document.getElementById('stat-source').textContent = new Set(state.all.map(r => r.source).filter(Boolean)).size;
-    document.getElementById('stat-updated').textContent = data.lastUpdated || '—';
-
-    buildFormFilters();
-    buildTopicFilters();
-    buildSourceFilters();
-    render();
-  } catch (e) {
-    document.getElementById('grid').innerHTML = '<div class="empty">加载资源失败，请刷新重试</div>';
-  }
-}
-
-function buildFormFilters() {
-  const forms = ['全部', ...new Set(state.all.map(r => r.category))];
-  const box = document.getElementById('form-panel');
-  box.innerHTML = '<div class="label">内容形态（这是什么）</div>' + forms.map(c =>
-    `<div class="opt ${c === state.form ? 'active' : ''}" data-val="${c}"><span class="dot"></span>${c}</div>`
-  ).join('');
-
-  box.querySelectorAll('.opt').forEach(el => {
-    el.onclick = () => {
-      state.form = el.dataset.val;
-      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('form-label').textContent = '形态：' + state.form;
-      closePanel('form');
-      render();
-    };
-  });
-}
-
-function buildTopicFilters() {
-  const topics = ['全部', ...new Set(state.all.map(r => r.topic).filter(Boolean))];
-  const box = document.getElementById('topic-panel');
-  box.innerHTML = '<div class="label">开发主题（解决什么问题）</div>' + topics.map(t =>
-    `<div class="opt ${t === state.topic ? 'active' : ''}" data-val="${t}"><span class="dot"></span>${t}</div>`
-  ).join('');
-
-  box.querySelectorAll('.opt').forEach(el => {
-    el.onclick = () => {
-      state.topic = el.dataset.val;
-      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('topic-label').textContent = '主题：' + state.topic;
-      closePanel('topic');
-      render();
-    };
-  });
-}
-
-function buildSourceFilters() {
-  const sources = ['全部', ...new Set(state.all.map(r => r.source).filter(Boolean))];
-  const box = document.getElementById('source-panel');
-  box.innerHTML = '<div class="label">内容来源</div>' + sources.map(s =>
-    `<div class="opt ${s === state.source ? 'active' : ''}" data-val="${s}"><span class="dot"></span>${s}</div>`
-  ).join('');
-
-  box.querySelectorAll('.opt').forEach(el => {
-    el.onclick = () => {
-      state.source = el.dataset.val;
-      box.querySelectorAll('.opt').forEach(x => x.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('source-label').textContent = '来源：' + state.source;
-      closePanel('source');
-      render();
-    };
-  });
-}
-
-function closePanel(name) {
-  document.getElementById(name + '-panel').classList.remove('show');
-  document.getElementById(name + '-btn').classList.remove('open');
+// ===== 工具 =====
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 // 把推荐指数（大致 0~1000+）映射成 1~5 星
@@ -571,159 +601,446 @@ function recStars(v) {
   return 1;
 }
 
-// 形态筛选按钮
-document.getElementById('form-btn').addEventListener('click', () => {
-  const p = document.getElementById('form-panel');
-  const b = document.getElementById('form-btn');
-  const willOpen = !p.classList.contains('show');
-  closeAllPanels('form');
-  p.classList.toggle('show', willOpen);
-  b.classList.toggle('open', willOpen);
-});
-
-// 主题筛选按钮
-document.getElementById('topic-btn').addEventListener('click', () => {
-  const p = document.getElementById('topic-panel');
-  const b = document.getElementById('topic-btn');
-  const willOpen = !p.classList.contains('show');
-  closeAllPanels('topic');
-  p.classList.toggle('show', willOpen);
-  b.classList.toggle('open', willOpen);
-});
-
-// 来源筛选按钮
-document.getElementById('source-btn').addEventListener('click', () => {
-  const p = document.getElementById('source-panel');
-  const b = document.getElementById('source-btn');
-  const willOpen = !p.classList.contains('show');
-  closeAllPanels('source');
-  p.classList.toggle('show', willOpen);
-  b.classList.toggle('open', willOpen);
-});
-
-// 排序按钮
-document.getElementById('sort-btn').addEventListener('click', () => {
-  const p = document.getElementById('sort-panel');
-  const b = document.getElementById('sort-btn');
-  const willOpen = !p.classList.contains('show');
-  closeAllPanels('sort');
-  p.classList.toggle('show', willOpen);
-  b.classList.toggle('open', willOpen);
-});
-
-// 排序面板选项
-const sortPanel = document.getElementById('sort-panel');
-sortPanel.querySelectorAll('.opt').forEach(el => {
-  el.onclick = () => {
-    if (el.dataset.key) {
-      state.sortKey = el.dataset.key;
-    } else if (el.dataset.order) {
-      state.sortOrder = el.dataset.order;
-    }
-    // 更新勾选状态
-    sortPanel.querySelectorAll('.opt[data-key]').forEach(x =>
-      x.classList.toggle('active', x.dataset.key === state.sortKey));
-    sortPanel.querySelectorAll('.opt[data-order]').forEach(x =>
-      x.classList.toggle('active', x.dataset.order === state.sortOrder));
-    const keyName = state.sortKey === 'week' ? '时间' : '人气';
-    const orderName = state.sortOrder === 'desc' ? '↓' : '↑';
-    document.getElementById('sort-label').textContent = '排序：' + keyName + orderName;
-    render();
-  };
-});
-
-function cardHtml(r) {
-  return `
-    <a class="card" href="${r.url}" target="_blank" rel="noopener">
-      <div class="top">
-        <span class="cat">${r.topic || ''}</span>
-        <span class="form-badge">${r.category || ''}</span>
-        <span class="src">${r.source || ''}</span>
-      </div>
-      <h3>${r.title}</h3>
-      <div class="desc">${r.description || ''}</div>
-      <div class="tags">${(r.tags||[]).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('')}${(r.tags||[]).length > 4 ? `<span class="tag">+${r.tags.length - 4}</span>` : ''}</div>
-      <div class="foot">
-        <span class="week">${r.week || ''}</span>
-        ${r.starsReal ? `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`
-                       : (r.stars > 0 ? `<span class="rec" title="AI 推荐度（最高 5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>` : '')}
-        <span class="arrow">打开 →</span>
-      </div>
-    </a>
-  `;
+function starHtml(r) {
+  if (r.starsReal) return `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`;
+  if (r.stars > 0) return `<span class="rec" title="AI 推荐度（最高 5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>`;
+  return '';
 }
 
-function render() {
+// 是否通过筛选；except 用来算「某个维度不筛时」的计数
+function matches(r, except) {
+  const okForm = except === 'form' || state.form === ALL || r.category === state.form;
+  const okTopic = except === 'topic' || state.topic === ALL || r.topic === state.topic;
+  const okSource = except === 'source' || state.source === ALL || r.source === state.source;
   const q = state.keyword.toLowerCase();
-  const list = state.all.filter(r => {
-    const okForm = state.form === '全部' || r.category === state.form;
-    const okTopic = state.topic === '全部' || r.topic === state.topic;
-    const okSource = state.source === '全部' || r.source === state.source;
-    const hay = (r.title + ' ' + (r.description||'') + ' ' + (r.tags||[]).join(' ')).toLowerCase();
-    const okKw = !q || hay.includes(q);
-    return okForm && okTopic && okSource && okKw;
+  const hay = (r.title + ' ' + (r.description || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
+  const okKw = !q || hay.includes(q);
+  return okForm && okTopic && okSource && okKw;
+}
+
+// ===== 左栏筛选 =====
+function buildFilter(axis, field, boxId) {
+  const pool = state.all.filter(r => matches(r, axis));
+  const counts = new Map();
+  pool.forEach(r => { const v = r[field]; if (v) counts.set(v, (counts.get(v) || 0) + 1); });
+
+  const cur = state[axis];
+  const vals = [...counts.keys()].sort((a, b) =>
+    (counts.get(b) - counts.get(a)) || a.localeCompare(b, 'zh'));
+  // 已选中的值即使计数为 0 也要留着，否则用户没法取消它
+  if (cur !== ALL && !counts.has(cur)) { vals.unshift(cur); counts.set(cur, 0); }
+
+  const box = document.getElementById(boxId);
+  box.innerHTML = [ALL, ...vals].map(v => {
+    const n = v === ALL ? pool.length : counts.get(v);
+    return `
+      <div class="fopt ${v === cur ? 'active' : ''}" data-val="${esc(v)}" title="${esc(v)}">
+        <span class="dot"></span><span class="nm">${esc(v)}</span><span class="ct">${n}</span>
+      </div>`;
+  }).join('');
+
+  box.querySelectorAll('.fopt').forEach(el => {
+    el.onclick = () => {
+      state[axis] = el.dataset.val;
+      render();
+    };
   });
+}
 
-  // 排序
-  list.sort((a, b) => {
-    if (state.sortKey === 'stars') {
-      return state.sortOrder === 'desc' ? (b.stars||0) - (a.stars||0) : (a.stars||0) - (b.stars||0);
-    } else {
-      const wa = a.week || '', wb = b.week || '';
-      return state.sortOrder === 'desc' ? wb.localeCompare(wa) : wa.localeCompare(wb);
-    }
+function buildFilters() {
+  buildFilter('form', 'category', 'form-list');
+  buildFilter('topic', 'topic', 'topic-list');
+  buildFilter('source', 'source', 'source-list');
+}
+
+// 排序按钮
+function bindSort() {
+  document.querySelectorAll('#seg-key button').forEach(btn => {
+    btn.onclick = () => { state.sortKey = btn.dataset.key; syncSort(); render(); };
   });
-
-  // 找出最新的周次（"本周"）
-  const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
-  const latestWeek = weeks[0] || '';
-
-  // 拆分成「本周更新」和「更早」
-  const isNew = r => (r.week || '') === latestWeek;
-  const newest = list.filter(isNew);
-  const older = list.filter(r => !isNew(r));
-
-  const gridNew = document.getElementById('grid-new');
-  const grid = document.getElementById('grid');
-  const empty = document.getElementById('empty');
-
-  // 清除旧的 section-title（每次重渲染）
-  document.querySelectorAll('.section-title').forEach(el => el.remove());
-
-  if (list.length === 0) {
-    gridNew.innerHTML = ''; grid.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
-  empty.style.display = 'none';
-
-  // 本周更新区
-  if (newest.length > 0) {
-    const title = document.createElement('div');
-    title.className = 'section-title';
-    title.innerHTML = `<span class="dot-mark"></span>本周更新 <span class="count">（${latestWeek} · ${newest.length} 条）</span>`;
-    gridNew.before(title);
-    gridNew.innerHTML = newest.map(cardHtml).join('');
-  } else {
-    gridNew.innerHTML = '';
-  }
-
-  // 更早资源区
-  if (older.length > 0) {
-    const title = document.createElement('div');
-    title.className = 'section-title';
-    title.innerHTML = `<span class="dot-mark"></span>往期资源 <span class="count">（${older.length} 条）</span>`;
-    grid.before(title);
-    grid.innerHTML = older.map(cardHtml).join('');
-  } else {
-    grid.innerHTML = '';
-  }
+  document.querySelectorAll('#seg-order button').forEach(btn => {
+    btn.onclick = () => { state.sortOrder = btn.dataset.order; syncSort(); render(); };
+  });
+}
+function syncSort() {
+  document.querySelectorAll('#seg-key button').forEach(b =>
+    b.classList.toggle('active', b.dataset.key === state.sortKey));
+  document.querySelectorAll('#seg-order button').forEach(b =>
+    b.classList.toggle('active', b.dataset.order === state.sortOrder));
 }
 
 document.getElementById('search').addEventListener('input', e => {
   state.keyword = e.target.value.trim();
   render();
 });
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL;
+  state.sortKey = 'date'; state.sortOrder = 'desc';
+  document.getElementById('search').value = '';
+  syncSort();
+  render();
+});
+
+document.getElementById('filter-toggle').addEventListener('click', () => {
+  document.getElementById('side').classList.toggle('show');
+});
+
+// ===== 左栏分组折叠（状态记在 localStorage） =====
+const FOLD_KEY = 'ziyuan-fold';
+function loadFold() {
+  try { return JSON.parse(localStorage.getItem(FOLD_KEY) || '{}'); } catch (e) { return {}; }
+}
+function saveFold(obj) {
+  try { localStorage.setItem(FOLD_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+function bindFold() {
+  const folded = loadFold();
+  document.querySelectorAll('.side-title.foldable').forEach(title => {
+    const key = title.dataset.fold;
+    const block = title.closest('.side-block');
+    if (folded[key]) block.classList.add('folded');
+    title.onclick = () => {
+      // 显式判断，不依赖 classList.toggle 的返回值
+      const now = !block.classList.contains('folded');
+      block.classList.toggle('folded', now);
+      const all = loadFold();
+      if (now) all[key] = true; else delete all[key];
+      saveFold(all);
+    };
+  });
+}
+
+// ===== 中栏列表 =====
+function cardHtml(r) {
+  return `
+    <div class="card ${r.id === state.selectedId ? 'selected' : ''}" data-id="${esc(r.id)}">
+      <div class="top">
+        <span class="cat">${esc(r.topic || '')}</span>
+        <span class="form-badge">${esc(r.category || '')}</span>
+        <span class="src">${esc(r.source || '')}</span>
+      </div>
+      <h3>${esc(r.title)}</h3>
+      <div class="desc">${esc(r.description || '')}</div>
+      <div class="foot">
+        <span>${esc(r.added || r.week || '')}</span>
+        ${starHtml(r)}
+        <a class="open" href="${esc(r.url)}" target="_blank" rel="noopener">打开 →</a>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const list = state.all.filter(r => matches(r, null));
+
+  list.sort((a, b) => {
+    if (state.sortKey === 'stars') {
+      return state.sortOrder === 'desc' ? (b.stars || 0) - (a.stars || 0) : (a.stars || 0) - (b.stars || 0);
+    }
+    // 优先按入库日期，缺失时退回周次
+    const wa = a.added || a.week || '', wb = b.added || b.week || '';
+    return state.sortOrder === 'desc' ? wb.localeCompare(wa) : wa.localeCompare(wb);
+  });
+
+  // 选中的条目如果被筛掉了，就自动换成列表第一条
+  if (!list.some(r => r.id === state.selectedId)) {
+    state.selectedId = list.length ? list[0].id : null;
+  }
+
+  const box = document.getElementById('list');
+  const empty = document.getElementById('empty');
+  document.getElementById('result-count').textContent =
+    list.length === state.all.length ? `共 ${list.length} 条` : `筛出 ${list.length} 条 / 共 ${state.all.length} 条`;
+
+  if (!list.length) {
+    box.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
+    const latestWeek = weeks[0] || '';
+    const newest = list.filter(r => (r.week || '') === latestWeek);
+    const older = list.filter(r => (r.week || '') !== latestWeek);
+
+    let html = '';
+    if (newest.length) {
+      html += `<div class="group-title"><span class="dot-mark"></span>本周更新<span class="count">（${esc(latestWeek)} · ${newest.length} 条）</span></div>`;
+      html += newest.map(cardHtml).join('');
+    }
+    if (older.length) {
+      html += `<div class="group-title"><span class="dot-mark"></span>往期资源<span class="count">（${older.length} 条）</span></div>`;
+      html += older.map(cardHtml).join('');
+    }
+    box.innerHTML = html;
+
+    box.querySelectorAll('.card').forEach(el => {
+      el.onclick = (e) => {
+        if (e.target.closest('.open')) return;   // 点「打开 →」直接跳走，不选中
+        select(el.dataset.id);
+      };
+    });
+  }
+
+  buildFilters();
+  renderDetail();
+}
+
+function select(id) {
+  state.selectedId = id;
+  document.querySelectorAll('#list .card').forEach(c =>
+    c.classList.toggle('selected', c.dataset.id === id));
+  renderDetail();
+  if (isNarrow()) openSheet();
+}
+
+// ===== 右栏详情 =====
+function renderDetail() {
+  const box = document.getElementById('detail');
+  const r = state.all.find(x => x.id === state.selectedId);
+
+  if (!r) {
+    box.innerHTML = `<div class="detail-empty">在中间点一个项目<br/>这里会显示它的详细信息</div>`;
+    return;
+  }
+
+  const tags = (r.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  box.innerHTML = `
+    <button class="detail-close" id="detail-close">✕ 关闭</button>
+    <div class="d-badges">
+      <span class="cat">${esc(r.topic || '')}</span>
+      <span class="form-badge">${esc(r.category || '')}</span>
+      <span class="src">${esc(r.source || '')}</span>
+    </div>
+    <h2>${esc(r.title)}</h2>
+    <div class="d-meta">
+      <span>入库：${esc(r.added || r.week || '—')}</span>
+      ${starHtml(r)}
+    </div>
+
+    <div class="d-sec">摘要</div>
+    <div class="d-desc">${esc(r.description || '（暂无摘要）')}</div>
+
+    <div class="d-sec">标签</div>
+    <div class="d-tags">${tags || '<span class="tag">无</span>'}</div>
+
+    <div class="d-sec">原链接</div>
+    <a class="d-link" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>
+
+    <div class="d-actions">
+      <a class="jump-btn" href="${esc(r.url)}" target="_blank" rel="noopener">打开原链接 →</a>
+      <button class="copy-btn" id="copy-btn">复制链接</button>
+    </div>
+  `;
+
+  const closeBtn = document.getElementById('detail-close');
+  if (closeBtn) closeBtn.onclick = closeSheet;
+  document.getElementById('copy-btn').onclick = function () { copyLink(r.url, this); };
+}
+
+function copyLink(url, btn) {
+  const orig = btn.textContent;
+  const done = () => { btn.textContent = '已复制'; setTimeout(() => { btn.textContent = orig; }, 1400); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+// 窄屏：详情变成底部抽屉
+function isNarrow() {
+  return !!(window.matchMedia && window.matchMedia('(max-width: 1120px)').matches);
+}
+function openSheet() {
+  document.getElementById('detail').classList.add('show');
+  document.getElementById('sheet-mask').classList.add('show');
+}
+function closeSheet() {
+  document.getElementById('detail').classList.remove('show');
+  document.getElementById('sheet-mask').classList.remove('show');
+}
+document.getElementById('sheet-mask').addEventListener('click', closeSheet);
+
+// ===== 使用教程弹窗 =====
+const helpMask = document.getElementById('help-mask');
+function openHelp() {
+  helpMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeHelp() {
+  helpMask.classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('help-btn').addEventListener('click', openHelp);
+document.getElementById('help-close').addEventListener('click', closeHelp);
+helpMask.addEventListener('click', (e) => { if (e.target === helpMask) closeHelp(); });
+
+// ===== 更新日志（近 7 天） =====
+const logMask = document.getElementById('log-mask');
+const logBody = document.getElementById('log-body');
+const logTitle = document.getElementById('log-title');
+const WEEKDAY = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+// 把 'YYYY-MM-DD' 解析成本地日期（不能直接 new Date('2026-12-06')，那会被当 UTC）
+function parseYmd(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]);
+}
+function fmtYmd(d) {
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function mdLabel(s) {
+  const d = parseYmd(s);
+  return d ? (d.getMonth() + 1) + '月' + d.getDate() + '日' : s;
+}
+
+// 按入库日期分组，日期从新到旧
+function groupByAdded() {
+  const map = new Map();
+  state.all.forEach(r => {
+    const d = r.added || '';
+    if (!d) return;
+    if (!map.has(d)) map.set(d, []);
+    map.get(d).push(r);
+  });
+  return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+}
+
+// 取近 7 天（含今天），即使某天没有新增也列出来，显示 0
+function recentDays(n) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const groups = new Map(groupByAdded());
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = fmtYmd(d);
+    out.push({ date: key, weekday: WEEKDAY[d.getDay()], items: groups.get(key) || [] });
+  }
+  return out;
+}
+
+// 第一级：近 7 天概览，每行一天
+function openLogOverview(focusDate) {
+  const days = recentDays(7);
+  const max = Math.max(1, ...days.map(d => d.items.length));
+  const total = days.reduce((s, d) => s + d.items.length, 0);
+
+  logTitle.textContent = '更新日志 · 近 7 天';
+  logBody.innerHTML = days.map(d => {
+    const n = d.items.length;
+    const pct = Math.round(n / max * 100);
+    return `
+      <div class="log-row ${n ? '' : 'zero'}" data-date="${d.date}">
+        <div class="ld">${mdLabel(d.date)}<small>${d.weekday}${d.date === focusDate ? ' · 今天' : ''}</small></div>
+        <div class="lbar"><i style="width:${n ? Math.max(pct, 4) : 0}%"></i></div>
+        <div class="ln">${n ? '+' + n + ' 条' : '无新增'}</div>
+        <div class="lgo">${n ? '看内容 →' : ''}</div>
+      </div>
+    `;
+  }).join('') + `
+    <div class="log-note">
+      近 7 天共新增 <b>${total}</b> 条。点击上面任意一天，查看当天具体收录了哪些内容。
+    </div>
+  `;
+
+  logBody.querySelectorAll('.log-row').forEach(el => {
+    el.onclick = () => openLogDay(el.dataset.date);
+  });
+
+  showLog();
+}
+
+// 第二级：某一天的具体内容
+function openLogDay(date) {
+  const items = state.all.filter(r => (r.added || '') === date);
+  const d = parseYmd(date);
+  const wd = d ? WEEKDAY[d.getDay()] : '';
+
+  logTitle.textContent = mdLabel(date) + ' 更新明细';
+
+  const head = `
+    <div class="log-back" id="log-back">← 返回近 7 天概览</div>
+    <div class="log-day-title">${mdLabel(date)} ${wd} <span>· 新增 ${items.length} 条</span></div>
+  `;
+
+  if (!items.length) {
+    logBody.innerHTML = head + '<div class="log-empty">这一天没有新增内容</div>';
+  } else {
+    logBody.innerHTML = head + '<div class="log-items">' + items.map(r => {
+      const star = r.starsReal
+        ? `<span class="mt">★ ${r.stars}</span>`
+        : (r.stars > 0 ? `<span class="mt" style="color:var(--accent2)">荐 ${'★'.repeat(recStars(r.stars))}</span>` : '');
+      return `
+        <a class="log-item" href="${esc(r.url)}" target="_blank" rel="noopener">
+          <div class="top">
+            <span class="cat">${esc(r.topic || '')}</span>
+            <span class="form-badge">${esc(r.category || '')}</span>
+            <span class="src">${esc(r.source || '')}</span>
+          </div>
+          <div class="t">${esc(r.title)}</div>
+          <div class="ds">${esc(r.description || '')}</div>
+          ${star}
+        </a>
+      `;
+    }).join('') + '</div>';
+  }
+
+  document.getElementById('log-back').onclick = () => openLogOverview(date);
+  logBody.scrollTop = 0;
+  showLog();
+}
+
+function showLog() {
+  logMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLog() {
+  logMask.classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('log-close').addEventListener('click', closeLog);
+logMask.addEventListener('click', (e) => { if (e.target === logMask) closeLog(); });
+document.getElementById('stat-updated-box').addEventListener('click', () => openLogOverview(fmtYmd(new Date())));
+
+// 按 Esc 关闭
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (logMask.classList.contains('show')) closeLog();
+  else if (helpMask.classList.contains('show')) closeHelp();
+  else if (document.getElementById('detail').classList.contains('show')) closeSheet();
+});
+
+// ===== 加载 =====
+async function load() {
+  try {
+    const res = await fetch('resources.json');
+    const data = await res.json();
+    state.all = data.resources || [];
+
+    document.getElementById('stat-total').textContent = state.all.length;
+    document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;
+    document.getElementById('stat-source').textContent = new Set(state.all.map(r => r.source).filter(Boolean)).size;
+    document.getElementById('stat-updated').textContent = data.lastUpdated || '—';
+
+    bindSort();
+    bindFold();
+    syncSort();
+    render();
+  } catch (e) {
+    document.getElementById('list').innerHTML = '<div class="empty">加载资源失败，请刷新重试</div>';
+  }
+}
 
 initTheme();
 load();

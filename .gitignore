@@ -1,0 +1,5 @@
+# 本地工作日志与缓存，不进仓库
+.workbuddy/
+__pycache__/
+*.pyc
+*.bak

@@ -15,7 +15,8 @@
       "stars": 283,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "草地/植被"
+      "topic": "草地/植被",
+      "added": "2026-12-06"
     },
     {
       "id": "bramreth-grass",
@@ -30,7 +31,8 @@
       "stars": 61,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "草地/植被"
+      "topic": "草地/植被",
+      "added": "2026-12-06"
     },
     {
       "id": "franos-grass-demo",
@@ -46,7 +48,8 @@
       "stars": 5,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "草地/植被"
+      "topic": "草地/植被",
+      "added": "2026-12-06"
     },
     {
       "id": "stylized-grass-shader",
@@ -62,7 +65,8 @@
       "stars": 120,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "草地/植被"
+      "topic": "草地/植被",
+      "added": "2026-12-06"
     },
     {
       "id": "proton-scatter",
@@ -77,7 +81,8 @@
       "stars": 3050,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "地形/散布"
+      "topic": "地形/散布",
+      "added": "2026-12-06"
     },
     {
       "id": "kb173-water",
@@ -92,7 +97,8 @@
       "stars": 21,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "水体"
+      "topic": "水体",
+      "added": "2026-12-06"
     },
     {
       "id": "absorption-water",
@@ -108,7 +114,8 @@
       "stars": 150,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "水体"
+      "topic": "水体",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-realistic-water",
@@ -124,7 +131,8 @@
       "stars": 95,
       "starsReal": false,
       "source": "GitCode",
-      "topic": "水体"
+      "topic": "水体",
+      "added": "2026-12-06"
     },
     {
       "id": "gdquest-tps",
@@ -139,7 +147,8 @@
       "stars": 1053,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "角色控制"
+      "topic": "角色控制",
+      "added": "2026-12-06"
     },
     {
       "id": "jeheno-tpc",
@@ -154,7 +163,8 @@
       "stars": 121,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "角色控制"
+      "topic": "角色控制",
+      "added": "2026-12-06"
     },
     {
       "id": "expressobits-cc",
@@ -171,7 +181,8 @@
       "stars": 440,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "角色控制"
+      "topic": "角色控制",
+      "added": "2026-12-06"
     },
     {
       "id": "phantom-camera",
@@ -186,7 +197,8 @@
       "stars": 3695,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "摄像机"
+      "topic": "摄像机",
+      "added": "2026-12-06"
     },
     {
       "id": "simplest-godray",
@@ -201,7 +213,8 @@
       "stars": 15,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "光照"
+      "topic": "光照",
+      "added": "2026-12-06"
     },
     {
       "id": "godrays-screen-space",
@@ -217,7 +230,8 @@
       "stars": 110,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "光照"
+      "topic": "光照",
+      "added": "2026-12-06"
     },
     {
       "id": "volumetric-fog-guide",
@@ -233,7 +247,8 @@
       "stars": 60,
       "starsReal": false,
       "source": "教程博客",
-      "topic": "光照"
+      "topic": "光照",
+      "added": "2026-12-06"
     },
     {
       "id": "toon-shading-tutorial",
@@ -248,7 +263,8 @@
       "stars": 90,
       "starsReal": false,
       "source": "教程博客",
-      "topic": "光照"
+      "topic": "光照",
+      "added": "2026-12-06"
     },
     {
       "id": "mahamaya-sky",
@@ -263,7 +279,8 @@
       "stars": 3,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "天空/云"
+      "topic": "天空/云",
+      "added": "2026-12-06"
     },
     {
       "id": "sunshine-clouds",
@@ -280,7 +297,8 @@
       "stars": 646,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "天空/云"
+      "topic": "天空/云",
+      "added": "2026-12-06"
     },
     {
       "id": "nishita-sky",
@@ -296,7 +314,8 @@
       "stars": 135,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "天空/云"
+      "topic": "天空/云",
+      "added": "2026-12-06"
     },
     {
       "id": "sky-shaders-demo",
@@ -311,7 +330,8 @@
       "stars": 200,
       "starsReal": false,
       "source": "GitHub",
-      "topic": "天空/云"
+      "topic": "天空/云",
+      "added": "2026-12-06"
     },
     {
       "id": "particles-guide",
@@ -327,7 +347,8 @@
       "stars": 75,
       "starsReal": false,
       "source": "教程博客",
-      "topic": "粒子/特效"
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
     },
     {
       "id": "particles-docs",
@@ -342,7 +363,8 @@
       "stars": 100,
       "starsReal": false,
       "source": "官方文档",
-      "topic": "粒子/特效"
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
     },
     {
       "id": "bloom-viewport",
@@ -357,7 +379,8 @@
       "stars": 85,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "后处理"
+      "topic": "后处理",
+      "added": "2026-12-06"
     },
     {
       "id": "custom-postprocess",
@@ -372,7 +395,8 @@
       "stars": 70,
       "starsReal": false,
       "source": "官方文档",
-      "topic": "后处理"
+      "topic": "后处理",
+      "added": "2026-12-06"
     },
     {
       "id": "env-postprocess",
@@ -388,7 +412,8 @@
       "stars": 80,
       "starsReal": false,
       "source": "官方文档",
-      "topic": "后处理"
+      "topic": "后处理",
+      "added": "2026-12-06"
     },
     {
       "id": "gdquest-procgen",
@@ -405,7 +430,8 @@
       "stars": 1965,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "地形/散布"
+      "topic": "地形/散布",
+      "added": "2026-12-06"
     },
     {
       "id": "gaea",
@@ -420,7 +446,8 @@
       "stars": 1671,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "地形/散布"
+      "topic": "地形/散布",
+      "added": "2026-12-06"
     },
     {
       "id": "terrain3d",
@@ -435,7 +462,8 @@
       "stars": 5040,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "地形/散布"
+      "topic": "地形/散布",
+      "added": "2026-12-06"
     },
     {
       "id": "terrain-generator",
@@ -451,7 +479,8 @@
       "stars": 25,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "地形/散布"
+      "topic": "地形/散布",
+      "added": "2026-12-06"
     },
     {
       "id": "n64-shader-demo",
@@ -466,7 +495,8 @@
       "stars": 257,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "复古/像素"
+      "topic": "复古/像素",
+      "added": "2026-12-06"
     },
     {
       "id": "psx-retro-shader",
@@ -481,7 +511,8 @@
       "stars": 55,
       "starsReal": false,
       "source": "教程博客",
-      "topic": "复古/像素"
+      "topic": "复古/像素",
+      "added": "2026-12-06"
     },
     {
       "id": "pixel-art-outline",
@@ -497,7 +528,8 @@
       "stars": 95,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "复古/像素"
+      "topic": "复古/像素",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-demo-projects",
@@ -512,7 +544,8 @@
       "stars": 9876,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "入门/综合"
+      "topic": "入门/综合",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-4-new-features",
@@ -527,7 +560,8 @@
       "stars": 532,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "入门/综合"
+      "topic": "入门/综合",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-official",
@@ -544,7 +578,8 @@
       "stars": 800,
       "starsReal": false,
       "source": "官方文档",
-      "topic": "入门/综合"
+      "topic": "入门/综合",
+      "added": "2026-12-06"
     },
     {
       "id": "awesome-godot",
@@ -561,7 +596,8 @@
       "stars": 11061,
       "starsReal": true,
       "source": "GitHub",
-      "topic": "入门/综合"
+      "topic": "入门/综合",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-asset-library",
@@ -578,7 +614,8 @@
       "stars": 700,
       "starsReal": false,
       "source": "官方",
-      "topic": "入门/综合"
+      "topic": "入门/综合",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-shaders",
@@ -595,7 +632,8 @@
       "stars": 900,
       "starsReal": false,
       "source": "GodotShaders",
-      "topic": "渲染/Shader"
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
     },
     {
       "id": "godot-forum-plugins",
@@ -610,7 +648,8 @@
       "stars": 300,
       "starsReal": false,
       "source": "官方",
-      "topic": "插件/工具"
+      "topic": "插件/工具",
+      "added": "2026-12-06"
     },
     {
       "id": "bili-devlog-001",
@@ -626,7 +665,8 @@
       "stars": 45,
       "starsReal": false,
       "source": "B站",
-      "topic": "草地/植被"
+      "topic": "草地/植被",
+      "added": "2026-12-06"
     },
     {
       "id": "bili-devlog-004",
@@ -643,7 +683,8 @@
       "stars": 45,
       "starsReal": false,
       "source": "B站",
-      "topic": "水体"
+      "topic": "水体",
+      "added": "2026-12-06"
     },
     {
       "id": "news-4.8-rc2",
@@ -660,7 +701,8 @@
       "week": "2026-W49",
       "source": "官方",
       "stars": 0,
-      "starsReal": false
+      "starsReal": false,
+      "added": "2026-12-06"
     },
     {
       "id": "news-w4-console",
@@ -677,7 +719,8 @@
       "week": "2026-W49",
       "source": "官方",
       "stars": 0,
-      "starsReal": false
+      "starsReal": false,
+      "added": "2026-12-06"
     },
     {
       "id": "news-vision-pro",
@@ -693,7 +736,8 @@
       "week": "2026-W49",
       "source": "官方",
       "stars": 0,
-      "starsReal": false
+      "starsReal": false,
+      "added": "2026-12-06"
     },
     {
       "id": "news-showreel-2026",
@@ -710,7 +754,8 @@
       "week": "2026-W49",
       "source": "官方",
       "stars": 0,
-      "starsReal": false
+      "starsReal": false,
+      "added": "2026-12-06"
     },
     {
       "id": "news-manus-sponsor",
@@ -727,7 +772,2175 @@
       "week": "2026-W49",
       "source": "官方",
       "stars": 0,
-      "starsReal": false
+      "starsReal": false,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-sound-manager",
+      "title": "Godot Sound Manager 音频管理插件",
+      "category": "插件与编辑器工具",
+      "topic": "音频",
+      "tags": [
+        "音频池",
+        "音乐淡入淡出",
+        "总线自动识别"
+      ],
+      "url": "https://github.com/nathanhoad/godot_sound_manager",
+      "description": "音频管理插件：音频池复用、音乐交叉淡入淡出、自动识别音频总线、区分 UI 音效和场景音效，同时支持 GDScript 和 C#。适用于 Godot 4.6+（Godot 3 用 v1.x 分支）。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 841,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-ik",
+      "title": "GodotIK 3D 反向动力学",
+      "category": "插件与编辑器工具",
+      "topic": "动画/IK",
+      "tags": [
+        "FABRIK",
+        "骨骼约束",
+        "程序化动画"
+      ],
+      "url": "https://github.com/monxa/GodotIK",
+      "description": "3D 反向动力学（IK）插件，用 FABRIK 算法让骨骼链去够目标点，支持可脚本化的约束（极向量、伸直、平滑、最大旋转）。做脚步贴地、手够物体这类程序化动画很实用。适用于 Godot 4.3+，提供预编译二进制。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 262,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "osik",
+      "title": "OSIK 轻量反向动力学节点",
+      "category": "插件与编辑器工具",
+      "topic": "动画/IK",
+      "tags": [
+        "IK节点",
+        "轻量",
+        "Skeleton3D"
+      ],
+      "url": "https://github.com/okaysalmon/ISOK",
+      "description": "一个自定义的轻量 IK 节点，挂到 Skeleton3D 下就能用，目标可以是场景里任意节点。上手简单，适合不想研究复杂 IK 系统的场景。适用于 Godot 4.5+，仍在开发中。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 50,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "ui-design-tool",
+      "title": "UI Design Tool 界面设计插件",
+      "category": "插件与编辑器工具",
+      "topic": "UI",
+      "tags": [
+        "字体管理",
+        "批量改样式",
+        "编辑器内设计"
+      ],
+      "url": "https://github.com/imjp94/UIDesignTool",
+      "description": "在编辑器视口里直接设计 UI：导入管理 TrueType 字体、双击节点就能改文字、工具栏批量改字体/字号/颜色/对齐。适合做界面时不想来回切面板的人。适用于 Godot 4.x，但 2023 年后基本没更新，Godot 新版本可能需要自行适配。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 447,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-open-world-db",
+      "title": "Open World Database 开放世界流式加载",
+      "category": "插件与编辑器工具",
+      "topic": "网络/联机",
+      "tags": [
+        "区块流式加载",
+        "大世界",
+        "可选联机"
+      ],
+      "url": "https://github.com/DigitallyTailored/Godot-Open-World-Database",
+      "description": "给独立游戏用的开放世界插件：按区块智能流式加载，只加载玩家附近的物品，做大地图不卡。附带可选的联机层，只同步玩家看得见的实体。适用于 Godot 4.4+，仍在活跃开发（作者提示可能意外删节点，注意备份）。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 421,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "eos-godot",
+      "title": "Epic Online Services Godot 接入",
+      "category": "插件与编辑器工具",
+      "topic": "网络/联机",
+      "tags": [
+        "Epic",
+        "账号/匹配",
+        "含示例项目"
+      ],
+      "url": "https://github.com/3ddelano/epic-online-services-godot",
+      "description": "在 Godot 里用 Epic Online Services（EOS）最省事的接入方式，含示例项目。想用 Epic 的账号、匹配、成就、排行榜体系做联机，这是现成的桥。适用于 Godot 4.2+。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 330,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "monke-net",
+      "title": "Monke-Net 权威服务器联机框架",
+      "category": "插件与编辑器工具",
+      "topic": "网络/联机",
+      "tags": [
+        "客户端预测",
+        "延迟补偿",
+        "C#"
+      ],
+      "url": "https://github.com/grazianobolla/godot-monke-net",
+      "description": "客户端/服务器权威架构的联机框架，含客户端预测与和解、快照插值、时钟同步、延迟补偿这些做竞技联机必需的机制。注意：它要用自己 fork 的 Godot 版本（为了网络物理），且要求 .NET 8 + ImGui。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 251,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gd-sync",
+      "title": "GD-Sync 一站式联机后端",
+      "category": "插件与编辑器工具",
+      "topic": "网络/联机",
+      "tags": [
+        "大厅匹配",
+        "属性同步",
+        "托管中继"
+      ],
+      "url": "https://github.com/GD-Sync/GD-Sync",
+      "description": "全托管的联机后端：全球大厅与匹配、属性/变换同步（带插值）、Steam 好友加入、云存档、排行榜、语音聊天，不用自己搭服务器和搞端口转发。适用于 Godot 4.5+，有免费额度。",
+      "week": "2026-W49",
+      "source": "GitHub",
+      "stars": 169,
+      "starsReal": true,
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-resonate",
+      "title": "Resonate 音效与音乐管理",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "音效池",
+        "音乐分轨"
+      ],
+      "url": "https://github.com/hugemenace/resonate",
+      "description": "一体式音效/音乐管理插件。核心是 SoundManager（自动池化 AudioStreamPlayer、自动识别 2D/3D 空间、多音复播）和 MusicManager（用 stems 分轨合成音乐，支持曲目与分轨的淡入淡出）。MIT 许可，个人与商业使用免费。状态变化：2026 年 1 月起由 Widgit Gaming 接手维护，后续更新、issue 与讨论迁至 GitLab（gitlab.com/widgitgaming/godot/resonate）。",
+      "week": "2026-W49",
+      "stars": 241,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-steam-audio",
+      "title": "godot-steam-audio（SteamAudio 空间音频）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "空间音频",
+        "遮挡与混响"
+      ],
+      "url": "https://github.com/stechyo/godot-steam-audio",
+      "description": "把 Valve 的 SteamAudio 库接入 Godot 4.4 的 GDExtension，为引擎带来遮挡、混响等空间音频效果。功能状态：处于 alpha 阶段，会有 bug、缺少打磨，可能崩溃。平台：Linux 与 Windows 目前可用，macOS 可能可用但未验证。作者自述近一年精力不足，维护节奏放缓，欢迎 fork。许可：本项目 MIT，SteamAudio 为 Apache。",
+      "week": "2026-W49",
+      "stars": 687,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "raytraced-audio",
+      "title": "raytraced-audio（光线追踪音频）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "回声",
+        "环境声"
+      ],
+      "url": "https://github.com/WhoStoleMyCoffee/raytraced-audio",
+      "description": "给 Godot 加程序化音频效果：回声、室外环境声、闷音。不需要手工划分区域做关卡，只要在场景里放一个 RaytracedAudioListener 节点即可；把 AudioPlayer3D 换成 RaytracedAudioPlayer3D，声音在墙后会自动变闷。插件会自动创建 Reverb 与 Ambient 两条音频总线，名称可在 Project Settings > Raytraced Audio 里改。",
+      "week": "2026-W49",
+      "stars": 529,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "wwise-godot-integration",
+      "title": "Wwise Godot 集成",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Wwise",
+        "音频中间件"
+      ],
+      "url": "https://github.com/alessandrofama/wwise-godot-integration",
+      "description": "把 Audiokinetic Wwise 音频中间件接入 Godot 的 GDExtension。平台：Windows、macOS、Linux、Android、iOS，Web 为实验性。提供 AkEvent3D/2D、AkBank、AkListener、AkState、AkSwitch、AkRoom、AkPortal 等自定义节点，内置 Wwise Browser 可在编辑器内查询工程并生成 SoundBank。前置条件：Wwise 对独立开发者有免费许可，具体以 audiokinetic.com 定价页为准。",
+      "week": "2026-W49",
+      "stars": 455,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "fmod-gdextension",
+      "title": "FMOD Studio GDExtension",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "FMOD",
+        "音频中间件"
+      ],
+      "url": "https://github.com/utopia-rise/fmod-gdextension",
+      "description": "Godot 4 的 GDExtension，对接 FMOD Studio API。用 FMOD Studio 制作的 bank 文件会被自动加载所有事件，支持实时更新；提供 FmodEventEmitter2D/3D、FmodEventListener2D/3D 等节点。已测试版本：Godot 4.6 及之后的 4.x，FMOD 2.04.00。安装：下载最新 release，把 addons/fmod 解压到项目的 addons 目录，在 Project > Project Settings > Plugins 里启用。",
+      "week": "2026-W49",
+      "stars": 962,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gdsion",
+      "title": "GDSiON 软件合成器",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "合成器",
+        "程序化声音"
+      ],
+      "url": "https://github.com/YuriSizov/gdsion",
+      "description": "以 GDExtension 形式实现的软件合成器库，前身是 Flash/AIR 平台的 SiON，可用 MML（音乐宏语言）或直接调 API 动态生成声音。功能状态：beta 阶段，功能已齐但仍需修 bug 与测试，使用预发布库请先备份。兼容 Godot 4.3，当前版本 0.7-beta8，提供 Linux/macOS/Windows/Android 预编译包，Web 版需要 4.3-beta1 及以上。",
+      "week": "2026-W49",
+      "stars": 187,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-midi",
+      "title": "godot-midi（MIDI 解析与回放）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "MIDI",
+        "音游"
+      ],
+      "url": "https://github.com/nlaha/godot-midi",
+      "description": "面向节奏游戏与音乐同步的 GDExtension：像导入普通资源一样导入 midi 文件，配合 MidiPlayer 节点在每次 midi 事件触发时发出信号。兼容性：官方支持 Godot 4.2.2 及以上，更早的 4.x 可能可用但不受支持。平台：Windows/macOS/Linux 的 x86_64、ARM64、RISC-V 64 位；Android 可用但尚未接入 CI。状态：工作进行中，功能尚不完整。",
+      "week": "2026-W49",
+      "stars": 152,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-material-footsteps",
+      "title": "Godot Material Footsteps（材质脚步声）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "脚步声",
+        "地表材质"
+      ],
+      "url": "https://github.com/COOKIE-POLICE/godot-material-footsteps",
+      "description": "Godot 4 插件：根据角色脚下的地表材质自动播放对应脚步声。检测方式有多种：metadata、GridMap 图块、HTerrain Classic4 着色器、Terrain3D，以及直接检测表面材质。MIT 许可。状态：完整文档网站尚未完成。",
+      "week": "2026-W49",
+      "stars": 65,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-minimal-theme",
+      "title": "Godot Minimal Theme（极简编辑器主题）",
+      "category": "素材与模板",
+      "tags": [
+        "编辑器主题",
+        "已并入引擎"
+      ],
+      "url": "https://github.com/passivestar/godot-minimal-theme",
+      "description": "极简风格的 Godot 编辑器主题。重要状态：该主题已被移植进引擎本体，从 Godot 4.6 起就是新的默认主题，不再需要安装，后续 UI 改进都在 Godot 主仓库进行。仍适用于 Godot 4.3/4.4/4.5（已测试）。安装方式：下载 minimal_theme.tres，在 Editor Settings > Interface > Theme 的 Custom Theme 里选中（需先打开 Advanced Settings），然后 Save & Restart。",
+      "week": "2026-W49",
+      "stars": 3759,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-ui-components",
+      "title": "Godot UI Components（UI 设计合集）",
+      "category": "项目与作品展示",
+      "tags": [
+        "界面范例",
+        "可直接拆用"
+      ],
+      "url": "https://github.com/MrEliptik/godot_ui_components",
+      "description": "用 Godot 4 实现的一批 UI 设计稿合集，包含电竞赛事页、升级奖励卡、答题界面等组件，可以直接打开工程看实现或拆出来用。各组件的视觉设计来自 Dribbble 上 Sok Studio、Koncepted、RH 等设计师的稿件。",
+      "week": "2026-W49",
+      "stars": 788,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "expresso-inventory-system",
+      "title": "Expresso Inventory System（模块化库存）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "库存",
+        "多人兼容"
+      ],
+      "url": "https://github.com/expressobits/inventory-system",
+      "description": "Godot 4 的模块化库存系统。特性：物品堆叠、库存逻辑与 UI 分离、物品定义为可扩展 Resource、带第一人称开箱演示、掉落与拾取演示、兼容多人联机（含示例）。分支说明：main 是 C++ 插件源码，addon 是编译好的版本（带演示，发布在 AssetLib），csharp 是社区移植的 C# 版。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 745,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gloot",
+      "title": "GLoot（通用库存系统）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "库存",
+        "有破坏性变更"
+      ],
+      "url": "https://github.com/peter-kish/gloot",
+      "description": "Godot 的通用库存系统，面向 Godot 4.4 及以上。包含物品类、物品原型与原型树、库存类、库存约束、物品槽位与 UI 控件。破坏性变更：3.0 已并入 master，与 2.x 不向后兼容，官方提供了 2→3 迁移指南；想继续用旧版请切到 v2.x 分支。",
+      "week": "2026-W49",
+      "stars": 998,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "pandora",
+      "title": "Pandora（RPG 数据管理）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "RPG数据",
+        "仍在alpha"
+      ],
+      "url": "https://github.com/bitbrain/pandora",
+      "description": "Godot 4 插件，统一管理 RPG 数据：物品、法术、技能、角色、怪物、掉落表。提供专用编辑器界面（属性会自动向子分类与实体传播）和通过 Pandora 单例访问的 API，运行时与 tool 脚本都能用。功能状态：仍在 alpha，未达到生产可用，README 明确标注。",
+      "week": "2026-W49",
+      "stars": 1143,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gmui",
+      "title": "GMUI（MVVM UI 框架）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "MVVM",
+        "数据绑定"
+      ],
+      "url": "https://github.com/godothub/gmui",
+      "description": "Godot 的 MVVM UI 框架。当前 GMUI 版本 1.3.x，面向 Godot 4.x。v1.3 新增监听属性、计算属性、条件编译（可按平台区分界面）。注意：虚拟节点虽然对应真实节点，但最好通过 exec_func 或绑定响应式数据来操作，不要直接改真实节点状态。C# 语言支持尚未完成。",
+      "week": "2026-W49",
+      "stars": 147,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-flexbox",
+      "title": "Godot Flexbox Layout（Flexbox 布局）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Flexbox",
+        "进行中"
+      ],
+      "url": "https://github.com/citizenll/godot-flexbox",
+      "description": "用 Yoga 实现的 Flexbox 布局，让 Godot 界面能像网页一样排版。2.0 版本面向 Godot 4.1（另有 4.0 分支与 3.5 分支）。功能状态：work in progress，基础功能可用，仅在 Windows 与 Android 上测试过。",
+      "week": "2026-W49",
+      "stars": 197,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "proton-control-animation",
+      "title": "ProtonControlAnimation（界面动画）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "界面动画",
+        "零改造"
+      ],
+      "url": "https://github.com/HungryProton/proton_control_animation",
+      "description": "让 Control 节点动起来的插件。目标是完全不用改现有场景、不写代码、不用着色器或自定义容器，只要在想做动画的 Control 下挂几个 ProtonControlAnimation 节点即可。安装与普通插件相同，详细步骤见其文档站。",
+      "week": "2026-W49",
+      "stars": 152,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "simple-gui-transitions",
+      "title": "Simple GUI Transitions（界面切换）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "菜单切换",
+        "过渡动画"
+      ],
+      "url": "https://github.com/murikistudio/simple-gui-transitions",
+      "description": "提供 GuiTransition 节点，用来在多套界面布局之间优雅切换。面向 Godot 4.x，Godot 3.x 版本在 godot-3 分支。可从 AssetLib 安装，或直接把 addons 目录拷进项目后到 Project > Project Settings > Plugins 启用。注意：必须设置主布局节点（应为当前布局的最上层节点），不设置 Controls 时会直接动画化 Layout 本身。",
+      "week": "2026-W49",
+      "stars": 206,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "themegen",
+      "title": "ThemeGen（用代码生成主题）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "主题",
+        "代码生成"
+      ],
+      "url": "https://github.com/Inspiaaa/ThemeGen",
+      "description": "用 GDScript 代码创建 Godot 主题的工具。相比界面里的主题编辑器，它可以复用样式、重新组合样式、在组件之间共享颜色，还能用语义色并生成多套主题变体（如深色与浅色）。支持实时预览：改脚本后主题自动重建并立即反映到编辑器预览。可从 AssetLib 搜索 ThemeGen 安装，或从 Releases 下载。",
+      "week": "2026-W49",
+      "stars": 271,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-ui-animation-library",
+      "title": "Godot UI Animation Library",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "界面动画",
+        "调用即用"
+      ],
+      "url": "https://github.com/rockgem/godot-ui-animation-library",
+      "description": "常用 UI 动画合集。在 Control 节点的 _ready() 里调用 UIAnimation.animate_slide_from_left() 之类的函数即可，例如 UIAnimation.animate_pop($Panel) 让面板在屏幕中央弹出。安装推荐走 AssetLib，或把 godot_ui_animations 文件夹拷到 addons。注意：所有函数都需要传入一个 Control 引用；插件仍在开发中，后续会继续更新。",
+      "week": "2026-W49",
+      "stars": 143,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gtml",
+      "title": "GTML（用 HTML/CSS 写 Godot 界面）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "HTML/CSS",
+        "响应式"
+      ],
+      "url": "https://github.com/Niekvdm/godot-plugins-gtml",
+      "description": "Godot Text Markup Language：用 HTML、CSS 加一层类 Vue 的响应式机制写 Godot 4 界面，声明式描述界面、由游戏状态驱动，GTML 负责把 Control 树保持同步，适合做菜单、HUD、背包、排行榜与对话树。覆盖 20 多种 HTML 元素、80 多种 CSS 属性，支持 flexbox。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 95,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-liquid-ui",
+      "title": "Liquid UI Kit（纯代码绘制界面）",
+      "category": "素材与模板",
+      "tags": [
+        "纯代码",
+        "Godot4.7"
+      ],
+      "url": "https://github.com/Miisan-png/godot-liquid-ui",
+      "description": "Godot 4 的 UI 套件，全部用代码绘制：不用贴图、不用 StyleBox、不用主题文件，每个控件在 _draw() 里用多边形和文字自绘，任意分辨率都清晰，整套配色来自一个调色板文件。这样做的原因是每个属性都是可以 tween 的 float，而 StyleBox 无法做动画。环境要求：用 Godot 4.7 制作，不是插件，直接把文件夹放进工程即可。字体 Bungee 为 SIL OFL 许可。",
+      "week": "2026-W49",
+      "stars": 108,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-dialogue-manager",
+      "title": "Dialogue Manager 4（非线性对话系统）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "对话",
+        "分支叙事"
+      ],
+      "url": "https://github.com/nathanhoad/godot_dialogue_manager",
+      "description": "无状态分支对话编辑器加运行时，用类脚本的写法写对话再接入游戏。版本对应：Dialogue Manager 4 面向 Godot 4.6 及以上；v3.10 对应 Godot 4.4/4.5；v3.3 对应 Godot 4.3。可从 Asset Store 安装或直接从 GitHub 下载。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 4025,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "dialogic",
+      "title": "Dialogic 2（对话与视觉小说）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "视觉小说",
+        "角色管理"
+      ],
+      "url": "https://github.com/dialogic-godot/dialogic",
+      "description": "用来做对话、视觉小说、RPG 并管理角色的插件。版本要求：Dialogic 2 至少需要 Godot 4.5；Godot 3.x 用 Dialogic 1.x（独立仓库）。状态提示：README 注明在 Alpha 与 Beta 阶段，代码可能随每个 Dialogic 版本变动以便调整设计。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 6211,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "dialogue-nodes",
+      "title": "Dialogue Nodes（对话树编辑器）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "对话树",
+        "已知问题"
+      ],
+      "url": "https://github.com/nagidev/DialogueNodes",
+      "description": "在 Godot 编辑器内创建、编辑并导出对话树的插件，可在 AssetLib 搜索安装。已知问题：Godot 4.2 引入的引擎 bug 会导致图中节点的选项溢出到边界之外（godotengine/godot#85558）。",
+      "week": "2026-W49",
+      "stars": 544,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "dialogue-engine",
+      "title": "Dialogue Engine（极简对话引擎）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "分支对话",
+        "条件判断"
+      ],
+      "url": "https://github.com/Rubonnek/dialogue-engine",
+      "description": "功能强但极简的对话引擎：用分支 ID 构建带多选项、条件与分支路径的对话树；支持用自定义 callable 做动态条件判断；玩家选项通过 goto ID 指向具体对话条目；支持用 callable、数组、字典做动态文本格式化。前置条件：Godot 4.2.1 及以上；仓库自带 demo。",
+      "week": "2026-W49",
+      "stars": 356,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "yarn-spinner-godot-gdscript",
+      "title": "Yarn Spinner for Godot（GDScript）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Yarn",
+        "官方集成"
+      ],
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript",
+      "description": "Yarn Spinner 对话工具的官方 Godot 纯 GDScript 实现，运行编译后的 Yarn 程序。版本要求：需要 Godot 4.6 及以上，标准版与 .NET 版 Godot 都可用。功能状态：Early Access 3.3。付费版 YarnSpinner+ 另售，预置 Classic RPG 与 Snaaake 对话模板。",
+      "week": "2026-W49",
+      "stars": 109,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "konado",
+      "title": "Konado（视觉小说框架）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "视觉小说",
+        "多许可"
+      ],
+      "url": "https://github.com/godothub/konado",
+      "description": "对话创作工具包，带模板与对话管理器，用来快速搭建视觉小说、Galgame、RPG 等叙事游戏。当前文档版本 2.4。许可：多许可模型，可按需选择 MIT（最宽松，适合商业集成）或 BSD 3-Clause（禁止用原作者名义做产品背书）等。",
+      "week": "2026-W49",
+      "stars": 149,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "tweenfx",
+      "title": "TweenFX（补间动画库）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "补间",
+        "手感"
+      ],
+      "url": "https://github.com/EvilBunnyMan/TweenFX",
+      "description": "面向 Godot 4 的补间动画库，主打\"有手感\"的动画效果。安装：从 Godot Asset Library 下载，或把 addons/TweenFX 拷进项目，再到 Project Settings > Plugins 启用。",
+      "week": "2026-W49",
+      "stars": 187,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-tween-suite",
+      "title": "Godot Tween Suite（补间扩展）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "补间",
+        "可视化编辑"
+      ],
+      "url": "https://github.com/KoBeWi/Godot-Tween-Suite",
+      "description": "扩展 Godot 内置 Tween 的插件，新增三样东西：TweenNode（放到场景里、在检查器里编辑动画参数，用法类似 AnimationPlayer，有 play/pause/stop）、TweenAnimation 以及对应的编辑器。所有参数都有文档并对应 Tween 的设置方法。注意：Tween 动画进行中不要修改这些属性。",
+      "week": "2026-W49",
+      "stars": 136,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "tween-composer-godot",
+      "title": "Tween Composer（可复用补间）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "补间",
+        "可复用资源"
+      ],
+      "url": "https://github.com/gurbsgurbs/tween-composer-godot",
+      "description": "在检查器面板里制作补间动画的工具，2D、3D 和 UI 对象都能用。补间可以存成 Resource 在不同实体间复用；内置 position、rotation、scale、color/opacity 等常用属性下拉，另有一个 Other 字段可用属性路径修改任意属性（例如 position:x）。环境要求：Godot 4.4 及以上。",
+      "week": "2026-W49",
+      "stars": 43,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "moon-interval",
+      "title": "moon-interval（动画序列与事件）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "动画序列",
+        "可视化脚本"
+      ],
+      "url": "https://github.com/dog-on-moon/moon-interval",
+      "description": "为 Godot 4.5 设计的动画插件，补充 Tween 与 AnimationPlayer 的不足，包含三个库：Intervals（在 GDScript 里写复杂动画序列）、Interval Nodes（在场景树里编排序列）、Events（动态、可阻塞、可分支的可视化脚本）。注意事项：需要 Godot 4.2.2 时请用 vabrador 的 fork 分支；seek 的修复需要自行改引擎构建（godotengine/godot#109588）。",
+      "week": "2026-W49",
+      "stars": 48,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-vat-plugin",
+      "title": "Vertex Animation Textures 插件（VAT）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "顶点动画贴图",
+        "MultiMesh"
+      ],
+      "url": "https://github.com/antzGames/Godot_Vertex_Animation_Textures_Plugin",
+      "description": "扩展 MultiMeshInstance3D 节点，让它支持实例化的顶点动画贴图（VAT）：顶点数据由配套的 Blender 插件生成，再由 Godot 内的顶点着色器驱动，用来简化用 VAT 动画化网格的流程。兼容所有 Godot 渲染器与 HTML 构建。限制：配套 Blender 工具不支持布料模拟；注意与另一个 OpenVAT 插件生成的 VAT 不兼容。",
+      "week": "2026-W49",
+      "stars": 133,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-vrm",
+      "title": "VRM addon for Godot（VRM 头像与 MToon）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "VRM",
+        "MToon着色器"
+      ],
+      "url": "https://github.com/V-Sekai/godot-vrm",
+      "description": "完整实现 VRM 规范的导入与导出，并附带独立的 MToon 着色器实现。兼容 Godot 4.0 stable 及以上；支持 VRM 1.0 的导入导出。注意：在 Godot 4.3 及以上，update_secondary_fixed 不再受支持，SkeletonModifier3D 的行为有变化（由 Skeleton 节点决定用物理还是空闲处理）；独立 .gltf 导出中不支持 VRMC_springBone。",
+      "week": "2026-W49",
+      "stars": 490,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "brackeys-proto-controller",
+      "title": "Brackeys Proto Controller（第一人称原型）",
+      "category": "项目与作品展示",
+      "tags": [
+        "第一人称",
+        "CC0"
+      ],
+      "url": "https://github.com/Brackeys/brackeys-proto-controller",
+      "description": "Brackeys 做的极简第一人称角色控制器，用来快速搭原型。提供跳跃、冲刺、自由飞行等选项。许可：CC0，可自由使用。",
+      "week": "2026-W49",
+      "stars": 464,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "improved-kcc",
+      "title": "Improved Kinematic Character Controller",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "运动学控制器",
+        "台阶处理"
+      ],
+      "url": "https://github.com/DinkeyKing/Improved-KCC",
+      "description": "用 GDScript 实现的通用 3D 运动学/虚拟刚体 IKCC，作为内置 CharacterBody3D 的替代品，带台阶功能，思路来自 Jolt Physics 的 CharacterVirtual。演示工程包含用 IKCC 实现的角色控制器、几个平台跳跃关卡和沙盒环境。迁移提示：原先为 CharacterBody3D 写的部分逻辑不能直接照搬，官方有迁移说明。强烈建议搭配 Godot Jolt 作为物理服务端。",
+      "week": "2026-W49",
+      "stars": 95,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "modular-character-controller",
+      "title": "Modular Character Controller for Godot",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "模块化",
+        "第一/第三人称"
+      ],
+      "url": "https://github.com/PantheraDigital/Modular-Character-Controller-for-Godot",
+      "description": "模块化角色控制器，可用于第一人称、第三人称以及 NPC。当前版本 3.0.1，兼容 Godot 4.4、4.5、4.6.1。可在 itch.io 试玩演示、Godot Asset Library 安装，或看演示视频。",
+      "week": "2026-W49",
+      "stars": 53,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-open-kcc",
+      "title": "OpenKCC Godot（开源运动学角色控制器）",
+      "category": "项目与作品展示",
+      "tags": [
+        "运动学控制器",
+        "需自行编译"
+      ],
+      "url": "https://github.com/nicholas-maltbie/Godot-OpenKCC",
+      "description": "开源运动学角色控制器（KCC）的 Godot 示例工程，角色以运动学对象方式与环境交互。前置条件：安装 Godot 4.4 stable，并按平台配置好编译工具链，然后为你的开发平台构建 openkcc 库；Windows 下创建符号链接可能需要管理员权限。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 40,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "platformer-controller-2d",
+      "title": "PlatformerController2D（2D 平台跳跃）",
+      "category": "素材与模板",
+      "tags": [
+        "平台跳跃",
+        "土狼时间"
+      ],
+      "url": "https://github.com/Ev01/PlatformerController2D",
+      "description": "Godot 的 2D 平台跳跃类。当前版本 2.0.2，修复了掉崖后多一次跳跃、以及 coyote_time 或 jump_buffer 设为 0 时报错的问题，并新增 ground_jump 与 double_jump 函数。版本对应：2.0 起支持 Godot 4.0，1.x 对应 Godot 3.4。用法：把 platformer_controller.gd 放进项目，脚本顶部写 extends PlatformerController2D。",
+      "week": "2026-W49",
+      "stars": 71,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-2d-platformer-kit",
+      "title": "Godot 2D Platformer Starter Kit",
+      "category": "素材与模板",
+      "tags": [
+        "起步模板",
+        "CC0"
+      ],
+      "url": "https://github.com/brettchalupa/godot_2d_platformer",
+      "description": "用 Godot 4 做的完整 2D 平台跳跃模板，含三个关卡、音乐、音效和主菜单，可以直接拿去改成自己的游戏。许可：模板代码为 CC0（公有领域），精灵素材来自 Kenney 的 1-Bit Platformer Pack（CC0）。有可试玩 demo 与配套视频教程。",
+      "week": "2026-W49",
+      "stars": 55,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "2d-platformer-starter-kit",
+      "title": "Platformer 2D Starter（2D 平台起步包）",
+      "category": "素材与模板",
+      "tags": [
+        "起步模板",
+        "手感控制器"
+      ],
+      "url": "https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit",
+      "description": "面向 Godot 4.x 的 2D 平台跳跃起步包，包含做 2D 平台游戏所需的基础机制：带手感处理的平台跳跃控制器、带动画的玩家等。也可在 Godot Asset Store 或 Asset Library 获取。",
+      "week": "2026-W49",
+      "stars": 41,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "角色控制",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "little-camera-preview",
+      "title": "Little Camera Preview（画中画预览）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "编辑器插件",
+        "画中画"
+      ],
+      "url": "https://github.com/anthonyec/godot_little_camera_preview",
+      "description": "编辑器插件：选中 2D 或 3D 摄像机时显示画中画风格预览。版本说明：因为 Godot 4.8 有重大改动，插件分为 1 和 2 两条开发线并行维护，目前两条线都支持，功能与修复会尽量回移。可从 Asset Store 或 Asset Library 安装。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 784,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-third-person-camera",
+      "title": "Godot Third Person Camera",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "第三人称",
+        "跟随相机"
+      ],
+      "url": "https://github.com/JeanKouss/godot-third-person-camera",
+      "description": "面向 Godot 4 的第三人称摄像机插件，仓库含使用说明。",
+      "week": "2026-W49",
+      "stars": 186,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-camera-shake",
+      "title": "Godot Camera Shake（真实录制震屏预设）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "震屏",
+        "预设"
+      ],
+      "url": "https://github.com/MrMinimal/godot-camera-shake",
+      "description": "提供一组在真实世界录制出来的电影感震屏预设。用法：克隆或下载仓库，把 addons 文件夹放进项目，再把 shaky_camera.tscn 场景拖进你的场景。",
+      "week": "2026-W49",
+      "stars": 47,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "procam2d",
+      "title": "ProCam2D（2D 摄像机）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "2D相机",
+        "可扩展"
+      ],
+      "url": "https://github.com/daz-b-like/ProCam2D_Godot4.x",
+      "description": "独立的 2D 摄像机节点，开箱带高级功能。自带鼠标跟随、震屏、网格移动三个附加组件，也可自己写附加组件扩展；由名为 procam 的 autoload 统一控制，任何脚本都能访问其属性与方法；另有 6 个行为节点处理过场、磁吸或排斥、缩放控制、房间约束等。网格对齐是否平滑由相机的 smooth_drag 属性决定。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 58,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-trackball-camera",
+      "title": "Trackball Camera for Godot（无万向锁）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "轨迹球相机",
+        "多输入设备"
+      ],
+      "url": "https://github.com/Goutte/godot-trackball-camera",
+      "description": "Godot 4.x 插件，新增一个没有万向锁的 TrackballCamera 节点，可响应鼠标、键盘、手柄和触摸输入，绕父节点旋转并始终面向它，父节点移动时也能跟随。Godot 3.x 与 2.x 另有对应版本。待验证项：Android 与 HTML5 上的触摸支持尚未测试。",
+      "week": "2026-W49",
+      "stars": 55,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "摄像机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-visual-effects",
+      "title": "Godot Visual Effects（GDQuest 特效集）",
+      "category": "项目与作品展示",
+      "tags": [
+        "2D特效",
+        "开源"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-visual-effects",
+      "description": "GDQuest《Godot VFX Secrets》课程配套的开源特效集，目前全部特效仅 2D：爆炸、跟在玩家身后的幽灵拖尾、激光等。每个特效都在独立目录里并自带依赖，下载工程后可直接单独取用。",
+      "week": "2026-W49",
+      "stars": 1353,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-vfx-library",
+      "title": "Godot VFX Library（动作游戏特效库）",
+      "category": "素材与模板",
+      "tags": [
+        "粒子特效",
+        "着色器"
+      ],
+      "url": "https://github.com/haowg/GODOT-VFX-LIBRARY",
+      "description": "面向 Godot 4 的特效合集：35 个以上粒子特效与 17 个以上着色器，专为类银河恶魔城和平台跳跃这类动作游戏设计，含战斗特效（血液飞溅、能量爆发、护盾破碎、火花、连击环）等。环境要求：为 Godot 4.5 及以上打造。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 361,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "brackeys-particle-controls",
+      "title": "Brackeys Particle Controls（粒子预览面板）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "编辑器插件",
+        "粒子预览"
+      ],
+      "url": "https://github.com/Brackeys/brackeys-particle-controls",
+      "description": "编辑器插件，在场景视图里加一个控制面板来预览粒子：可以播放、暂停、拖动时间轴；不用再去检查器里改属性，也不必再为了预览去开 one-shot；还能同时预览相邻或子级的粒子节点，方便组合多套粒子系统。最后测试版本：Godot 4.4.1。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 294,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "vfx-sketchbook-4",
+      "title": "VFX Sketchbook（Godot 4.x 特效草图集）",
+      "category": "项目与作品展示",
+      "tags": [
+        "特效灵感",
+        "MIT"
+      ],
+      "url": "https://github.com/gtibo/VFX-sketchbook-Godot-4.x",
+      "description": "用 Godot 4.x 做的特效合集，用来探索引擎的画面表现能力。作者说明这里收集的是快速的视觉想法、代码与着色器。可以用于自己的项目，MIT 许可，欢迎注明出处（\"特效名\" from VFX sketchbook by Thibaud Goiffon）。天空着色器来自 GDQuest 的 Stylized Sky。",
+      "week": "2026-W49",
+      "stars": 561,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "juicee",
+      "title": "Juicee（游戏手感特效）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "打击感",
+        "可视化编辑"
+      ],
+      "url": "https://github.com/Kelpekk/Juicee",
+      "description": "Godot 4 的游戏手感特效插件：震屏、顿帧、挤压拉伸、粒子爆发、伤害数字等，可以一行代码触发，也能串成序列；带可视化图编辑器。环境要求：Godot 4.3 及以上（测试覆盖 4.3、4.4、4.6、4.7），三种渲染器（Forward+、Mobile、Compatibility）都可用；Godot 4.4 及以上可在场景面板右键添加 JuiceePlayer。免费且 MIT。",
+      "week": "2026-W49",
+      "stars": 204,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "particle-vfx-textures",
+      "title": "粒子/光效/镜头光晕贴图集",
+      "category": "素材与模板",
+      "tags": [
+        "贴图素材",
+        "CC0"
+      ],
+      "url": "https://github.com/RPicster/Godot-particle-and-vfx-textures",
+      "description": "作者自制的一套贴图，用于镜头光晕、灯光、粒子与视觉特效，提供 1024x1024、256x256、64x64 三种尺寸，各有黑白版与 alpha 版，灰阶与渐变质量较高；附带渲染原始贴图用的 Blender 文件，以及一个演示如何实际使用这些贴图的 Godot 工程。许可：整个项目 CC0，无需署名。",
+      "week": "2026-W49",
+      "stars": 381,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "pixel-vfx-codex",
+      "title": "Pixel VFX Codex（像素风特效集）",
+      "category": "素材与模板",
+      "tags": [
+        "像素特效",
+        "MIT"
+      ],
+      "url": "https://github.com/888wing/pixel-vfx-codex",
+      "description": "138 个像素风特效：64 个游戏特效、28 个原创动画风大招、10 个清场群体法术、12 个从 10 到 10000 个敌人的规模阶梯法术等。是 00GameDevs 特效库（MIT）的像素风重绘版本，遵循 pixel-plays 的绘制规则；有在线演示，也可按文档自己写特效。全部 MIT 许可。",
+      "week": "2026-W49",
+      "stars": 146,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-color-correction",
+      "title": "Godot 4 调色与屏幕特效（可视化着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "调色",
+        "可视化着色器"
+      ],
+      "url": "https://github.com/ArseniyMirniy/Godot-4-Color-Correction-and-Screen-Effects",
+      "description": "纯可视化着色器实现的调色图与后处理屏幕特效，用法类似视频剪辑软件。面向 Godot 4.3（其他版本可能也能用，Redot Engine 或许同样可用）。分两个分支：ColorCorrection Mini 只有基础工具但非常轻量，几乎不掉性能；Screen Effects Ultimate 功能更多。安装：把 Materials and Shaders、Textures 两个文件夹放进 Godot 4.3 工程。注意：项目图标里用到的 Godot 图标与 GameUnion.TV 标志采用其他许可条款。",
+      "week": "2026-W49",
+      "stars": 247,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-post-process-plugin",
+      "title": "Post Processing Plugin（后处理插件）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "后处理",
+        "已停止开发"
+      ],
+      "url": "https://github.com/KorinDev/Godot-Post-Process-Plugin",
+      "description": "面向 Godot 4.2 的简单后处理插件，提供自定义 CanvasLayer 节点 PostProcess，支持 2D 与 3D。功能状态：README 顶部明确写明开发已停止，作者正在重写为 PostFX（ItsKorin/PostFX）。",
+      "week": "2026-W49",
+      "stars": 278,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-psx-shaders",
+      "title": "GodotPSX（PS1 观感着色器包）",
+      "category": "素材与模板",
+      "tags": [
+        "PS1风格",
+        "抖动"
+      ],
+      "url": "https://github.com/AnalogFeelings/godot-psx",
+      "description": "复刻老 PS1 观感的小型着色器包，适用于 Godot 4.x。受光与无光着色器基于 Mighty Duke 的 CC0 作品，抖动着色器基于 Duckstation 模拟器团队的实现。需要基本的着色器导入与使用知识。MIT 许可，可用于闭源商业项目，保留许可与版权声明即可。",
+      "week": "2026-W49",
+      "stars": 151,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "universal-transition-shader",
+      "title": "Universal Transition Shader（通用转场）",
+      "category": "素材与模板",
+      "tags": [
+        "转场",
+        "单着色器"
+      ],
+      "url": "https://github.com/cashew-olddew/Universal-Transition-Shader",
+      "description": "把最常见的转场效果集成进一个 Godot 着色器，可灵活定制：方向擦除（左/右/上/下/对角）、角擦除、中心擦除、时钟擦除（径向，支持多扇区）、沙漏擦除、十字形擦除、阶梯擦除等。作者在 YouTube 有简短讲解视频，也发布在 Godot Shaders 上。",
+      "week": "2026-W49",
+      "stars": 532,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "simple-crt-shader",
+      "title": "SimpleGodotCRTShader（CRT 显示器模拟）",
+      "category": "素材与模板",
+      "tags": [
+        "CRT",
+        "扫描线"
+      ],
+      "url": "https://github.com/henriquelalves/SimpleGodotCRTShader",
+      "description": "模拟 CRT 显示器的简单着色器。Godot 4.x 用法：把 CRTShader.shader 拷到任意 ColorRect 上，或直接添加会自动设置部分参数的 CRTScreen 节点；另有 Godot 2.x/3.x 的用法说明。效果包括扫描线等。演示素材为 CC0 公有领域。",
+      "week": "2026-W49",
+      "stars": 400,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-retro",
+      "title": "GodotRetro（复古合成器特效包）",
+      "category": "素材与模板",
+      "tags": [
+        "复古特效",
+        "CC0"
+      ],
+      "url": "https://github.com/ahopness/GodotRetro",
+      "description": "一套复古风格的合成器特效与着色器包；需要 Godot 3.x 版本请用 3.x 分支。许可：所有着色器为 CC0，但 Glitch 与 NTSC Basic 两个着色器为 MIT；地图 4 使用的 shrWind 着色器由 Maujoe 制作，MIT。限制：部分着色器在 Web 导出下不可用，具体看各着色器文件头部的说明。",
+      "week": "2026-W49",
+      "stars": 827,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "pixelorama",
+      "title": "Pixelorama（开源像素画工具）",
+      "category": "项目与作品展示",
+      "tags": [
+        "像素画",
+        "MIT"
+      ],
+      "url": "https://github.com/Orama-Interactive/Pixelorama",
+      "description": "开源像素画多功能工具，可画精灵、图块、动画等。环境要求：项目使用 Godot 4.7.1，必须用该版本才能打开运行，旧版本不行；代码大多是 GDScript，不需要 Mono 版但也兼容。可从 Steam、itch.io、GitHub Releases、Flathub、WinGet 或网页版获取。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 11316,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-pixel-renderer",
+      "title": "Godot Pixel Renderer（3D 转像素画）",
+      "category": "项目与作品展示",
+      "tags": [
+        "3D转像素",
+        "逐帧导出"
+      ],
+      "url": "https://github.com/bukkbeek/GodotPixelRenderer",
+      "description": "用 Godot 做的 3D 转像素画渲染器，可把 3D 模型与动画导出成复古像素画，支持自定义效果与逐帧动画导出。版本记录：v1.3（2026 年 4 月 29 日）把主干更新到 Godot 4.6。MIT 许可；Arch Linux 版本由社区独立维护。",
+      "week": "2026-W49",
+      "stars": 817,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-psx-style-demo",
+      "title": "Godot PSX Style Demo（PS1 风格演示）",
+      "category": "项目与作品展示",
+      "tags": [
+        "PS1风格",
+        "顶点吸附"
+      ],
+      "url": "https://github.com/MenacingMecha/godot-psx-style-demo",
+      "description": "一组着色器与材质的演示工程，用来还原 PS1 美学：顶点吸附、仿射贴图造成的抖动纹理、限制色深、用硬件抖动掩盖色带。版本说明：本版本仅支持 Godot 4.x，Godot 3.x 请看 v1.x 分支；Godot 4.0 改了环境雾的工作方式（去掉了 start distance 与 end distance 属性）。可在浏览器试玩。",
+      "week": "2026-W49",
+      "stars": 745,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "ultimate-retro-shader-collection",
+      "title": "Ultimate Retro Shader Collection",
+      "category": "素材与模板",
+      "tags": [
+        "第五世代主机",
+        "有破坏性变更"
+      ],
+      "url": "https://github.com/Zorochase/ultimate-retro-shader-collection",
+      "description": "为 Godot 4 带来第五世代主机美学的着色器合集：顶点吸附与仿射贴图（PlayStation、Saturn 风格）、三点纹理过滤（Nintendo 64 风格）、按距离的逐顶点纹理 LOD 与雾、金属与高光着色器等。破坏性变更：从 v1.3 升级到 v1.4 以上时要注意，着色器里定义的 uniform 取决于包含 common.gdshaderinc 之前设置的宏。",
+      "week": "2026-W49",
+      "stars": 347,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-3d-pixelart-demo",
+      "title": "Godot 4 3D Pixelart Shader Demo",
+      "category": "项目与作品展示",
+      "tags": [
+        "3D像素",
+        "描边高光"
+      ],
+      "url": "https://github.com/leopeltola/Godot-3d-pixelart-demo",
+      "description": "演示 3D 像素画的描边与高光着色器用法。注意：着色器只有在较低的游戏分辨率下才能按预期工作，想保留高分辨率 UI 需要把游戏画面渲染到 SubViewport 里。着色器既能当后处理也能当物体着色器用，可能与透明材质产生 bug；不支持 SDFGI 与 VoxelGI。",
+      "week": "2026-W49",
+      "stars": 381,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-ocean-waves",
+      "title": "GodotOceanWaves（FFT 海浪渲染）",
+      "category": "项目与作品展示",
+      "tags": [
+        "FFT海浪",
+        "开放海面"
+      ],
+      "url": "https://github.com/2Retr0/GodotOceanWaves",
+      "description": "开放海面渲染实验：用方向波浪谱的逆傅里叶变换生成波浪。相比常见的 Gerstner 波，频域做法更容易调整海面属性（例如表面陡峭度），而 Gerstner 波在这些参数上并不直观。仓库含演示视频。",
+      "week": "2026-W49",
+      "stars": 3372,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot4-oceanfft",
+      "title": "Godot 4 Ocean Addon（Tessendorf FFT + 浮力）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "FFT海浪",
+        "浮力"
+      ],
+      "url": "https://github.com/tessarakkt/godot4-oceanfft",
+      "description": "基于 Jerry Tessendorf 的 FFT 方法生成海浪的 Godot 4 插件，用计算着色器生成位移贴图，并配一套基于四叉树的连续距离相关 LOD（CDLOD）来动态管理多边形密度。前置条件：需要 Godot 4.3 及以上。功能状态：README 标注为早期工作进行中。",
+      "week": "2026-W49",
+      "stars": 619,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "boujie-water-shader",
+      "title": "Boujie Water Shader（水体着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "水体着色器",
+        "无限海面"
+      ],
+      "url": "https://github.com/Chrisknyfe/boujie_water_shader",
+      "description": "Godot 4.1 及以上的水体着色器，另附搭建无限海面的工具。测试环境：Godot_v4.1.1-stable_win64。源自作者多年前为 Godot 3 写的着色器（基于 MrMinimal 的水体着色器，后者又基于一本 NVidia 着色器书），移植到 Godot 4 后加了不少功能。",
+      "week": "2026-W49",
+      "stars": 191,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-water-shader-simple",
+      "title": "Simple Godot Water Shader",
+      "category": "项目与作品展示",
+      "tags": [
+        "水体着色器",
+        "入门"
+      ],
+      "url": "https://github.com/emilje/godot-water-shader",
+      "description": "用 Godot 4 做的简单水体着色器工程。用法：克隆仓库，在 Godot 里按 Import 选中该目录导入，然后运行。",
+      "week": "2026-W49",
+      "stars": 157,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "2d-pixel-water-shader",
+      "title": "2D 像素风水体与水痕着色器",
+      "category": "素材与模板",
+      "tags": [
+        "像素水",
+        "C#"
+      ],
+      "url": "https://github.com/jess-hammer/2d-pixel-water-shader-godot",
+      "description": "作者在 YouTube 视频里做的像素风水体与水痕着色器工程，环境为 Godot mono 4.4。着色器是可视化着色器，水痕部分有几个简单的 C# 脚本。说明：现在的水体着色器改用 Godot 内置 FastNoiseLite 生成的噪声贴图，噪声来自贴图而非运行时生成；工程不包含高度图生成。",
+      "week": "2026-W49",
+      "stars": 128,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-grass-2retro",
+      "title": "GodotGrass（逐叶片草地渲染）",
+      "category": "项目与作品展示",
+      "tags": [
+        "逐叶片",
+        "GPU实例化"
+      ],
+      "url": "https://github.com/2Retr0/GodotGrass",
+      "description": "受《对马岛之魂》技术启发的草地渲染实验：用 GPU 实例化在 Godot 里生成一根根独立的草叶。草色由根色与叶尖色沿模型纵向混合，法线水平弯曲让单根草叶更圆润；垂直于相机的草叶会在视图空间横向拉伸（取自对马岛 GDC 演讲的做法）。演示用模型为 CC BY 4.0，天空贴图为 CC0。",
+      "week": "2026-W49",
+      "stars": 712,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "simple-grass-textured",
+      "title": "Simple Grass Textured（草地插件）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "草地摆放",
+        "AssetLib"
+      ],
+      "url": "https://github.com/IcterusGames/SimpleGrassTextured",
+      "description": "Godot 4 插件，用来简单地给场景加上草和植物。安装：在 Godot 的 AssetLib 标签页搜索 Simple Grass Textured 并安装。",
+      "week": "2026-W49",
+      "stars": 589,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "detail-environment-interactions",
+      "title": "Detail Environment Interactions（环境细节交互）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "地表交互",
+        "有限制"
+      ],
+      "url": "https://github.com/Bonkahe/DetailEnviromentInteractions",
+      "description": "让玩家和 NPC 能与地形、水面等环境资产产生交互的细节系统，为 Godot 4.3 制作。作者提醒：贴花数量太多时性能会差，这种情况下更建议改用粒子系统而不是他这种偏 hack 的实现；示例里的地形形变精度不现实，因为该地形的面数远多于常见地形。另外需要一点着色器基础（会涉及贴花、可视化着色器与 gdshader）。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 93,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-landscaper",
+      "title": "Godot Landscaper（地形与草地笔刷工具）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "笔刷",
+        "版本迁移中"
+      ],
+      "url": "https://github.com/dip000/godot-landscaper",
+      "description": "基于贴图与笔刷的地形构建、地形贴图、实例散布、草地散布与草地着色工具，还带场景实例笔刷，可以刷出石头、树、粒子、角色等任意对象。状态提示：当前版本即将停止支持，开发迁移到 v0.3 分支。渲染器限制：使用多种草地贴图时需要 Forward+ 渲染器。",
+      "week": "2026-W49",
+      "stars": 76,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "草地/植被",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-heightmap-plugin",
+      "title": "HeightMap 地形插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "高度图",
+        "仅修bug"
+      ],
+      "url": "https://github.com/Zylann/godot_heightmap_plugin",
+      "description": "基于高度图的地形插件，面向 Godot 4.6 及以上，支持贴图绘制、着色、挖洞、LOD 与草地。仓库是最新开发版：功能与修复最新，但也可能有 bug；AssetLib 上的版本更稳，若更新日志里有你需要的修复可以改用 master。维护状态：作者说明已不再开发新功能，只做 bug 修复。支持 Godot 3.x、4.1 的旧分支均已不再维护。",
+      "week": "2026-W49",
+      "stars": 2306,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "smartshape2d",
+      "title": "SmartShape2D（2D 地形工具）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "2D地形",
+        "多边形贴图"
+      ],
+      "url": "https://github.com/SirRamEsq/SmartShape2D",
+      "description": "Godot 4 版的 2D 地形工具：放几个点再创建或指定形状材质，就能得到贴图效果不错的多边形，所用贴图与用 TileMap/TileSet 做地形时类似。版本说明：最新版为 Godot 4.x 开发并支持；Godot 3.x 版本在 Godot3-latest 分支，已不再维护。",
+      "week": "2026-W49",
+      "stars": 1764,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-mterrain",
+      "title": "Godot M Terrain（开放世界地形）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "开放世界",
+        "八叉树LOD"
+      ],
+      "url": "https://github.com/mohsenph69/Godot-MTerrain-plugin",
+      "description": "面向开放世界游戏的高性能地形 GDExtension。特性：基于八叉树的 LOD，地形尺寸可达 16km x 16km；地形着色器支持 splatmapping、bitwise 与 index 映射；与 Godot 导航系统集成；带碰撞的草地系统（树、草、石头等）。",
+      "week": "2026-W49",
+      "stars": 1023,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "better-terrain",
+      "title": "better-terrain（TileMap 地形系统）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "自动图块",
+        "TileMap"
+      ],
+      "url": "https://github.com/Portponky/better-terrain",
+      "description": "给 Godot 4 的 TileMap 用的地形插件，实现带多重连接的自动图块式地形系统，与现有 tilemap、tileset 以及 Godot 4 的功能一起工作。起因是 Godot 4 内置的地形系统有一些别扭行为，且只针对很特定的 tilemap 用法。可从 Asset Library 获取，最新版本在仓库里。",
+      "week": "2026-W49",
+      "stars": 754,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "yugens-terrain-toolkit",
+      "title": "Yūgen's Terrain Authoring Toolkit",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Marching Squares",
+        "渲染器限制"
+      ],
+      "url": "https://github.com/ToumaKamijou/Yugens-Terrain-Authoring-Toolkit",
+      "description": "Marching Squares 地形插件的公开版，目标是在 Godot 内做一个易用又强大的地形创作工具，主要面向 3D 像素画游戏。地形基于高度图，所以地形笔刷只能在 Y 轴正负方向拉伸；提供笔刷工具与平滑工具等。渲染器限制：目前只支持 Forward+，Compatibility 支持有限，Mobile 与 Web 渲染都不支持。",
+      "week": "2026-W49",
+      "stars": 664,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "dungeon-template-library",
+      "title": "DTL 地牢模板库",
+      "category": "素材与模板",
+      "tags": [
+        "地牢生成",
+        "Roguelike"
+      ],
+      "url": "https://github.com/AsPJT/DungeonTemplateLibrary",
+      "description": "地牢与 roguelike 生成资源库，提供地形与地牢生成相关资源。当前版本 0.4.14，基于 C++11/14/17；许可为 BSL-1.0。提供 SDK 下载、Windows/Android 查看器，以及 Web 试用版。",
+      "week": "2026-W49",
+      "stars": 1467,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "sky3d",
+      "title": "Sky3D（大气与昼夜循环）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "昼夜循环",
+        "三渲染器"
+      ],
+      "url": "https://github.com/TokisanGames/Sky3D",
+      "description": "用 GDScript 写的 Godot 4 动态昼夜循环。环境要求：支持 Godot 4.3 及以上，Forward、Mobile、Compatibility 三种渲染器都支持。特性：自动旋转的太阳、月亮与星空并带月相；随时间变化的大气、雾与云；统一控制光照与相机曝光。MIT 许可；若使用星图素材需按其许可署名。",
+      "week": "2026-W49",
+      "stars": 976,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "volumetric-cloud-demo-v2",
+      "title": "Volumetric Clouds 体积云演示 V2",
+      "category": "项目与作品展示",
+      "tags": [
+        "体积云",
+        "计算着色器"
+      ],
+      "url": "https://github.com/clayjohn/godot-volumetric-cloud-demo-v2",
+      "description": "用计算着色器与天空着色器绘制体积云海的演示：通过光线步进 3D 纹理生成动态云，只旋转太阳就能自动适配一天中的时间。前置条件：需要 Godot 4.2 及以上。这是 V2 版本，做法更接近现代做法，与 V1 的主要差异见 README。",
+      "week": "2026-W49",
+      "stars": 252,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-4-stylized-sky",
+      "title": "Stylized Sky（风格化天空着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "风格化天空",
+        "开源着色器"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-4-stylized-sky",
+      "description": "GDQuest 开源的风格化天空着色器，兼容 Godot 4。仓库带白天等不同时段的天空预览图。",
+      "week": "2026-W49",
+      "stars": 311,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-simple-sky-project",
+      "title": "Simple Sky Project（昼夜与季节）",
+      "category": "项目与作品展示",
+      "tags": [
+        "昼夜",
+        "季节系统"
+      ],
+      "url": "https://github.com/krzmig/godot-simple-sky-project",
+      "description": "一个简单的 Godot 4 工程，包含昼夜与季节系统、程序化移动的日月以及风格化天空着色器。特性：基于纬度与地轴倾角的极简昼夜系统；计算太阳位置并用天空着色器绘制；冬天白昼短、夏天白昼长；太阳位置随一年中的日期变化；月相随太阳位置变化。",
+      "week": "2026-W49",
+      "stars": 128,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "tca-weather-system",
+      "title": "TCA Weather System（天气与环境系统）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "天气系统",
+        "Godot4.6+"
+      ],
+      "url": "https://github.com/kS222138/TCA_Weather_System",
+      "description": "完整的天气与环境系统，含体积云、动态天空、水体着色器、风系统等。当前版本 1.4.0，环境要求 Godot 4.6 及以上；v1.4.0 起注册为正式的编辑器插件（plugin.cfg）。版本演进：v1.0 核心水、天空与天气；v1.1 性能、风、过渡、预报；v1.2、v1.3、v1.4 持续追加功能。MIT 许可，个人与商业使用免费。",
+      "week": "2026-W49",
+      "stars": 40,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "天空/云",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "desert-light-demo",
+      "title": "Desert Light（体积雾与间接光照演示）",
+      "category": "项目与作品展示",
+      "tags": [
+        "体积雾",
+        "VoxelGI"
+      ],
+      "url": "https://github.com/RPicster/godot4-demo-desert-light",
+      "description": "Godot 4 的图形演示工程，重点展示全局光照（VoxelGI）与体积雾。操作：按键 1 减慢昼夜速度，2 加快，3 暂停或继续昼夜动画；按 ESC 切到第一人称模式。许可：源码为 MIT。",
+      "week": "2026-W49",
+      "stars": 353,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "光照",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "instant-realistic-light",
+      "title": "Instant Realistic Light（一键写实灯光）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "写实灯光",
+        "一键设置"
+      ],
+      "url": "https://github.com/soykhaler/Instant-Realistic-Light-Godot-Engine",
+      "description": "给 3D 场景快速加上写实灯光的极简插件。用法：把仓库内容保存到 addons/realisticlight，在项目设置的插件页启用，打开 .tscn 场景后点击 Instant Realistic Light 按钮。免费开源，无需署名。",
+      "week": "2026-W49",
+      "stars": 48,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "光照",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-shaders-gdquest",
+      "title": "Godot Shaders（GDQuest 着色器库）",
+      "category": "素材与模板",
+      "tags": [
+        "着色器库",
+        "移植中"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-shaders",
+      "description": "GDQuest 的大型免费开源着色器库，含 2D 与 3D 着色器并带可运行演示，部分来自其《Godot Shader Secrets》课程。状态提示：README 顶部警告该项目正在移植到 Godot 4 的过程中；需要可用的 Godot 3 版本请取最后一次 Godot 3 release。",
+      "week": "2026-W49",
+      "stars": 4259,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "shaderv",
+      "title": "ShaderV（可视化着色器扩展）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "可视化着色器",
+        "预制节点"
+      ],
+      "url": "https://github.com/arkology/ShaderV",
+      "description": "给 Godot 4.x 内置的可视化着色器编辑器加上一大批预制 2D 效果节点（噪声、模糊、浮雕、缩放、自定义形状等），用法示例在 addons/shaderV/examples。安装：把 addons/shaderV 的内容复制到项目的同名目录，无需启用；自定义可视化着色器节点的用法与标准节点一致。Godot 3.x 用 godot-3.x 分支。",
+      "week": "2026-W49",
+      "stars": 1238,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "acerola-compute",
+      "title": "Acerola Compute（计算着色器封装）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "计算着色器",
+        "GLSL"
+      ],
+      "url": "https://github.com/GarrettGunnell/Acerola-Compute",
+      "description": "面向 Godot 的 GLSL 计算着色器封装语言（ACompute），用来让计算着色器的组织与编译更顺手。因为它是自定义着色器语言，需要自带解释器 acerola_shader_compiler.gd，使用时必须在脚本中声明。计划中的功能包括着色器文件 include 等；完整教程尚未发布，可先参考仓库里的示例。",
+      "week": "2026-W49",
+      "stars": 971,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "human-shaders",
+      "title": "HumanShaders（写实人形角色着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "皮肤着色器",
+        "写实角色"
+      ],
+      "url": "https://github.com/matmadness/HumanShaders",
+      "description": "一套用来制作写实人形角色的 Godot 着色器，目前包含皮肤着色器等。环境要求：支持 Godot 4.5 及以上（4.4 可能可用）。仓库是完整工程，含示例模型与简易模型查看器；只想要着色器的话只下载 HumanShaders 文件夹即可。许可：资源为 MIT 与 CC BY 4.0；示例头部扫描模型为 CC BY 3.0，另有模型许可在其来源网站未明确说明。",
+      "week": "2026-W49",
+      "stars": 970,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot4-cel-shader",
+      "title": "Godot 4 Complete Cel Shader（卡通着色器）",
+      "category": "素材与模板",
+      "tags": [
+        "卡通渲染",
+        "需配置全局"
+      ],
+      "url": "https://github.com/eldskald/godot4-cel-shader",
+      "description": "Godot 4 完整卡通（Cel）着色器的演示工程，是旧版完整卡通着色器的续作。使用方法：把 src 文件夹里的所有内容放到项目的同一个文件夹，然后到 Project Settings > Shader Globals 里按说明设置。全代码 MIT 许可。",
+      "week": "2026-W49",
+      "stars": 317,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "3d-game-shaders-for-beginners",
+      "title": "3D Game Shaders For Beginners",
+      "category": "教程与深度文章",
+      "tags": [
+        "着色器入门",
+        "分步教程"
+      ],
+      "url": "https://github.com/lettier/3d-game-shaders-for-beginners",
+      "description": "面向初学者的 3D 游戏着色器分步指南，讲解并实现贴图、光照、阴影、法线贴图、SSAO、景深、发光物体等。许可提示：随附许可只适用于该项目的软件部分，其余部分未被授权使用。",
+      "week": "2026-W49",
+      "stars": 20205,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "netfox",
+      "title": "netfox（响应式联机插件集）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "客户端-服务器",
+        "时间同步"
+      ],
+      "url": "https://github.com/foxssake/netfox",
+      "description": "为 Godot 打造响应式在线游戏的一组插件。特性：多台机器之间的时间保持一致、支持客户端-服务器架构等。环境：支持 Godot 4.x；每个插件的依赖都已打包在发布包里（v1.1.1 之前的发布需要另外下载 with-deps 版本）。注意：Forest Brawl 等示例是按 Godot 4.1 写的，在其他版本上不一定能跑。",
+      "week": "2026-W49",
+      "stars": 1144,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "nakama-godot",
+      "title": "Nakama Godot 客户端",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "游戏后端",
+        "GDScript"
+      ],
+      "url": "https://github.com/heroiclabs/nakama-godot",
+      "description": "开源游戏后端 Nakama 的 Godot 客户端，用 GDScript 写成，完整实现了服务端的 API 与 socket 选项，支持 Godot 4.0 及以上。Nakama 提供账号、聊天、社交、匹配等功能。注意：因为 Godot 不支持异常，通过客户端或 socket 发起的异步请求要用 is_exception() 方法检查是否出错。",
+      "week": "2026-W49",
+      "stars": 792,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "steam-multiplayer-peer",
+      "title": "Steam Multiplayer Peer（Steam 联机对等体）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Steam",
+        "已暂停开发"
+      ],
+      "url": "https://github.com/expressobits/steam-multiplayer-peer",
+      "description": "通过 GDExtension 为 Godot 4 提供基于 Steam Sockets 的联机对等体，不依赖 GodotSteam（演示工程用 GodotSteam 处理大厅连接）。状态提示：2025 年 12 月更新说明作者已暂停该插件开发，建议尽量改用 GodotSteam，也鼓励有需要的人 fork 继续。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 516,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "tetraforce",
+      "title": "TetraForce（联机动作冒险开源游戏）",
+      "category": "项目与作品展示",
+      "tags": [
+        "联机示例",
+        "可直接试玩"
+      ],
+      "url": "https://github.com/loudsmilestudios/TetraForce",
+      "description": "受 GBC 塞尔达等俯视角动作解谜游戏启发的动作冒险游戏，支持在线多人，用 Godot 引擎制作，可在 itch.io 直接试玩。适合当作联机游戏实现的参考工程。",
+      "week": "2026-W49",
+      "stars": 674,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-input-helper",
+      "title": "Input Helper（输入助手）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "设备识别",
+        "按键读写"
+      ],
+      "url": "https://github.com/nathanhoad/godot_input_helper",
+      "description": "Godot 4 的简单输入助手。功能：识别玩家当前在用哪种输入设备、区分几种不同的手柄、读写输入动作的按键与摇杆设置等。版本：面向 Godot 4；Godot 3.x 需要用 Input Helper v2.x。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 1123,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "guide-input",
+      "title": "G.U.I.D.E（统一输入检测引擎）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "多设备统一",
+        "文档待补"
+      ],
+      "url": "https://github.com/godotneers/G.U.I.D.E",
+      "description": "把键盘、鼠标、手柄、触摸等多种输入源统一成一套调用方式的 Godot 扩展。输入在进入游戏代码前可以先做处理（摇杆死区、灵敏度、反转、转成 2D/3D 坐标等）；输入可以绑定到动作，并按点击、长按、按下、松开、连招等条件触发。状态提示：作者说明功能已比较可用，但插件实际使用还不多，可能有些粗糙，文档也需要继续补充。输入提示图标来自 Xelu 的 CC0 素材。",
+      "week": "2026-W49",
+      "stars": 440,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "keychain-input",
+      "title": "Keychain（按键自定义）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "按键重绑定",
+        "无障碍"
+      ],
+      "url": "https://github.com/Orama-Interactive/Keychain",
+      "description": "让玩家完全自定义游戏输入动作的插件。提供易用的快捷键重映射系统，覆盖键盘、鼠标、手柄按键与手柄轴，适合做无障碍支持；可为每个动作添加多个不同类型的输入事件；还能自动删除开发过程中废弃的旧输入动作。版本：面向 Godot 4.0，Godot 3.x 见 3.x 分支。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 215,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-touch-input-manager",
+      "title": "Godot Touch Input Manager（触屏输入）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "触屏手势",
+        "鼠标转触摸"
+      ],
+      "url": "https://github.com/Federico-Ciuffardi/GodotTouchInputManager",
+      "description": "增强 Godot 触屏输入支持的资产，包含多种新手势，并能把鼠标输入转换成触摸输入。目前有两个 PR 试图把部分 GDTIM 手势做成 Godot 原生事件（分别针对 3.x 与 4.x）。",
+      "week": "2026-W49",
+      "stars": 597,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-multiplayer-input",
+      "title": "MultiplayerInput（本地多人输入）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "本地多人",
+        "多手柄"
+      ],
+      "url": "https://github.com/matjlars/godot-multiplayer-input",
+      "description": "本地多人输入插件：提供两个简单的 API，让普通的 Input Action 可以分配给一个键盘玩家和最多 8 个手柄玩家。用法：把 addons/multiplayer_input 目录下载到项目，在 Project Settings > Plugins 里启用，然后把需要支持多设备的代码里的 Input 单例换成 MultiplayerInput。",
+      "week": "2026-W49",
+      "stars": 175,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "beehave",
+      "title": "Beehave（行为树 AI）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "行为树",
+        "运行时调试"
+      ],
+      "url": "https://github.com/bitbrain/beehave",
+      "description": "用行为树构建 AI 系统的 Godot 插件。在场景树里用节点搭建行为树并挂到任意节点上；编辑器内有专门的调试视图，可以在运行时分析行为树正在做什么。官网上有 Godot 4.x 与 Godot 3.5 两版教程。",
+      "week": "2026-W49",
+      "stars": 3339,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "limboai",
+      "title": "LimboAI（行为树 + 状态机）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "C++插件",
+        "需自行编译"
+      ],
+      "url": "https://github.com/limbonaut/limboai",
+      "description": "面向 Godot 4 的开源 C++ 插件，同时提供行为树与状态机，两者可以组合出复杂 AI 行为。当前支持的引擎版本为 Godot 4.6（更早版本见仓库说明）。限制：状态机的搭建与初始化必须写代码，没有 GUI 编辑器；需要用 scons target=editor 自行编译插件库。MIT 风格许可，logo 与演示工程美术素材为 CC BY 4.0。",
+      "week": "2026-W49",
+      "stars": 3169,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "gd-yafsm",
+      "title": "gd-YAFSM（有限状态机）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "状态机",
+        "设计师友好"
+      ],
+      "url": "https://github.com/imjp94/gd-YAFSM",
+      "description": "用\"Godot 风格\"实现的、设计师友好的有限状态机插件：工作流类似 AnimationTree，不需要继承任何自定义类，即插即用。版本：本版本只兼容 Godot 4.x，Godot 3 请用 godot3 分支。",
+      "week": "2026-W49",
+      "stars": 673,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-design-patterns",
+      "title": "Godot Design Patterns（设计模式合集）",
+      "category": "项目与作品展示",
+      "tags": [
+        "设计模式",
+        "状态机"
+      ],
+      "url": "https://github.com/gdquest-demos/godot-design-patterns",
+      "description": "用 Godot 与 GDScript 实现的设计模式合集，包括状态机等。官网另有免费的配套说明文章（Godot 4 有限状态机、Godot 3 实体组件模式等）。",
+      "week": "2026-W49",
+      "stars": 460,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "save-made-easy",
+      "title": "Save Made Easy（存档/读档插件）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "存档",
+        "加密"
+      ],
+      "url": "https://github.com/AdamKormos/SaveMadeEasy",
+      "description": "受 Unity PlayerPrefs 启发的 Godot 4 存档/读档插件，支持嵌套变量、Resource 与加密。存档文件是加密的，并且用玩家操作系统的唯一 ID 编码，因此玩家之间不能交换存档文件；Windows 下存档位于 C:\\Users\\用户名\\AppData\\Roaming\\Godot\\app_userdata。可从 Godot Asset Library 安装。",
+      "week": "2026-W49",
+      "stars": 219,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "locker",
+      "title": "Locker（数据存取框架）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "数据存取",
+        "可自定义策略"
+      ],
+      "url": "https://github.com/locker-godot/locker",
+      "description": "用 Godot 4.3 写的插件框架，简化项目里保存、读取与管理数据的过程。主要目标是开放自定义：可以用用户自定义的策略来访问数据（内置 JSON 等）。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 59,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "forge-json-gd",
+      "title": "ForgeJSONGD（类与 JSON 互转）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "JSON序列化",
+        "支持C#"
+      ],
+      "url": "https://github.com/EiTaNBaRiBoA/ForgeJSONGD",
+      "description": "把 GDScript 或 C# 类与 JSON 互转的插件，每个类一行代码即可：提供 class_to_json、json_to_class 以及字符串版和文件版方法。特性：没赋值的变量保持默认值、未知键会被忽略；存文件时可传密钥加密；支持继承与多态（存在父类型变量、数组或字典里的子类对象读回来仍是子类）。测试脚本基于 Godot 4.8-rc2 mono。",
+      "week": "2026-W49",
+      "stars": 112,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "save-file-builder",
+      "title": "SaveFileBuilder（存档构建库）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "C#",
+        "NuGet"
+      ],
+      "url": "https://github.com/chickensoft-games/SaveFileBuilder",
+      "description": "Chickensoft 的 C# 存档库：在场景树各处定义松耦合的存档分块，再组合成一份存档数据。可以自己实现相应接口来定义序列化格式、压缩算法与 IO 提供者；开箱即用支持常见方案。安装：dotnet add package Chickensoft.SaveFileBuilder。",
+      "week": "2026-W49",
+      "stars": 30,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-game-state-saver",
+      "title": "Godot Game State Saver（游戏状态插件）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "场景状态",
+        "Godot4.7+"
+      ],
+      "url": "https://github.com/jhlothamer/godot_game_state_saver_plugin",
+      "description": "面向 Godot 4.7 及以上的插件，维护游戏对象的属性值状态并在场景切换时保留，同时把状态存到文件。它处理四种情况：场景重载后重新应用属性值（被玩家移动过的物体位置保持不变）；重新实例化运行期动态加入的对象（如敌人掉落的物品）；恢复被释放的对象；通过全局状态区在场景之间共享数值。有特殊状态逻辑时可以通过连接特定信号接入。",
+      "week": "2026-W49",
+      "stars": 42,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "panku-console",
+      "title": "Panku Console（运行时调试工具箱）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "运行时调试",
+        "多窗口"
+      ],
+      "url": "https://github.com/Ark2000/PankuConsole",
+      "description": "功能丰富的 Godot 实时调试工具箱，可在运行时与脚本和对象交互。体积始终保持小于 256KB；采用模块化可扩展设计；多窗口 UI 可以任意缩放、吸附、折叠、拖动，甚至变成独立的系统窗口。版本限制：目前只支持 Godot 4.x，3.x 支持仍在进行中。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 1439,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-debug-draw-3d",
+      "title": "godot_debug_draw_3d（调试绘制）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "调试图形",
+        "3D与2D叠加"
+      ],
+      "url": "https://github.com/DmitriySalnikov/godot_debug_draw_3d",
+      "description": "用来在 3D 场景中绘制调试图形、在 2D 上绘制叠加层的插件。",
+      "week": "2026-W49",
+      "stars": 1091,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-debug-menu",
+      "title": "Debug Menu（游戏内性能面板）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "性能面板",
+        "导出可用"
+      ],
+      "url": "https://github.com/godot-extended-libraries/godot-debug-menu",
+      "description": "Godot 4.x 插件，在游戏运行期间显示性能信息（帧率、性能、硬件指标），灵感来自 id Tech 6/7 的性能叠加层；从编辑器运行和导出的成品都能用，也方便在移动端与 Web 平台上做性能分析。演示工程在另一个仓库（godot-debug-menu-demo）。注意：渲染性能受窗口尺寸影响很大，缩放窗口时数值会变。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 675,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "signal-lens",
+      "title": "Signal Lens（信号可视化调试器）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "信号调试",
+        "Godot4.3+"
+      ],
+      "url": "https://github.com/yannlemos/Signal-Lens",
+      "description": "Godot 信号的可视化调试器，支持 Godot 4.3 及以上。功能：在远程场景树里点击节点即可查看它的全部信号连接；实时查看游戏运行中发出的信号；用图视图检查信号连接并可调整布局；保留信号发射记录以便事后查看。当前限制：暂不支持检查 Object、RefCounted 与 Resource 类型。MIT 许可。",
+      "week": "2026-W49",
+      "stars": 356,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "monitor-overlay",
+      "title": "Monitor Overlay（监视器数据叠加）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "运行时监控",
+        "有性能代价"
+      ],
+      "url": "https://github.com/HungryProton/monitor_overlay",
+      "description": "在游戏窗口里实时显示 Monitor 面板中的数据。可在 Asset Library 搜索 Monitor overlay 安装，或从仓库手动安装，再到 Project > Project Settings > Plugins 启用。注意：绘制曲线需要记录数值历史，会影响性能。",
+      "week": "2026-W49",
+      "stars": 237,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "cyclops-level-builder",
+      "title": "Cyclops Level Builder（关卡搭建）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "关卡搭建",
+        "版本对应"
+      ],
+      "url": "https://github.com/blackears/cyclopsLevelBuilder",
+      "description": "在 Godot 视口里快速搭建环境的插件：点击拖拽即可创建和编辑方块，用材质编辑器指定材质。版本对应：1.5.0 需要 Godot 4.7 及以上；1.0.2 需要 Godot 4.2 及以上；1.0.1 及更早版本另有限制。安装：下载最新 release 解压到临时目录，把 addons/cyclops_level_builder 整个拷进项目的 addons 目录。",
+      "week": "2026-W49",
+      "stars": 1670,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-ci-docker",
+      "title": "godot-ci（导出用 Docker 镜像与 CI 模板）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Docker",
+        "CI/CD"
+      ],
+      "url": "https://github.com/abarichello/godot-ci",
+      "description": "用来导出 Godot 游戏的 Docker 镜像，并提供 GitLab CI 与 GitHub Actions 模板，可把游戏部署到 GitLab Pages、GitHub Pages 与 itch.io。注意事项：不要把 Android 发布密钥库或 Windows 代码签名凭据提交进仓库，这些凭据一旦泄露无法撤销；Android 自带密钥库导出需要先把 keystore 做 base64 编码。",
+      "week": "2026-W49",
+      "stars": 1166,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "构建/发布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-export-action",
+      "title": "Godot Export（自动导出 Action）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "GitHub Actions",
+        "支持Mono"
+      ],
+      "url": "https://github.com/firebelley/godot-export",
+      "description": "自动导出 Godot 游戏的 GitHub Action，标准版与 Mono 版构建都支持。推送 tag 时会导出游戏、打包文件并创建包含这些压缩包的 release；示例里用的是 firebelley/godot-export@v8.0.0，需要配置 Godot 可执行文件与导出模板的下载地址。另有 Android 构建与 Windows 图标设置的说明。",
+      "week": "2026-W49",
+      "stars": 656,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "构建/发布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "godot-blender-exporter",
+      "title": "Godot 官方 Blender 导出插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Blender",
+        "实验性质"
+      ],
+      "url": "https://github.com/godotengine/godot-blender-exporter",
+      "description": "Godot 官方的 Blender 插件，直接导出 Godot 原生场景格式，让 Blender 到 Godot 的导出尽量直接。警告：README 明确说明该导出器仍是实验性质，缺少很多功能；需要完整功能请改用 Blender 内置的 glTF 2.0 导出器。环境：当前 master 分支至少需要 Blender 2.80。",
+      "week": "2026-W49",
+      "stars": 1234,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "构建/发布",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "shipthis-cli",
+      "title": "ShipThis CLI（构建并发布到应用商店）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "iOS/Android",
+        "开放测试"
+      ],
+      "url": "https://github.com/shipth-is/cli",
+      "description": "命令行工具，为 Godot 游戏构建 iOS 与 Android 包（APK、AAB、IPA）并在准备好后发布到 App Store 与 Google Play，不需要 Xcode 或 Android Studio；自动管理证书、密钥库、API key 与描述文件。前置条件：Godot 3.6 或 4.x 工程，Node.js 20.5.0 及以上；发布 Android 需要 Play Console 开发者账号（只构建 APK/AAB 则不需要），发布 iOS 需要 Apple 开发者账号（只构建 IPA 则不需要）。状态：目前处于开放测试阶段，对多数独立开发者免费。",
+      "week": "2026-W49",
+      "stars": 296,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "构建/发布",
+      "added": "2026-12-06"
     }
   ]
 }
