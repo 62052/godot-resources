@@ -24,6 +24,7 @@ jobs:
       - name: 运行 AI 精选脚本
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: python update.py
 
       - name: 提交改动
