@@ -2,8 +2,13 @@ name: 每日 AI 自动精选更新
 
 on:
   schedule:
-    # 每天 UTC 02:00 跑一次（= 北京时间 10:00）
-    - cron: "0 2 * * *"
+    # 一天跑 3 次，每次少量送审（北京时间 10:00 / 15:00 / 20:00）。
+    # 为什么拆开：一次送审太多，中途撞限流或网络抖一下后面全废；
+    # 拆成 3 次、每次 5 条，单次失败只损失一小部分，合计还比原来一次 15 条更稳。
+    # 被拒过的条目记在 seen.json 里，多次运行之间不会重复送审。
+    - cron: "0 2 * * *"    # 北京时间 10:00
+    - cron: "0 7 * * *"    # 北京时间 15:00
+    - cron: "0 12 * * *"   # 北京时间 20:00
   workflow_dispatch: {}   # 允许手动触发
 
 jobs:
@@ -38,18 +43,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # fresh.json（今日新鲜）和 archived.json（已归档）是第二、三个库，
+          # fresh.json（今日新鲜）、archived.json（已归档）、seen.json（送审记录）是后加的文件，
           # 脚本第一次跑出内容之前不存在。
           # 直接 git add 一个不存在的文件会让整步失败、连 resources.json 都不提交，
           # 所以用 git add -A（不存在的路径自动忽略）+ 容错。
-          git add -A resources.json fresh.json archived.json || git add -A resources.json
+          git add -A resources.json fresh.json archived.json seen.json || git add -A resources.json
           if git diff --cached --quiet; then
             echo "没有新内容，跳过提交"
           else
             if [ "${{ steps.update.outcome }}" = "success" ]; then
-              msg="auto: AI 精选更新 $(date +%Y-%m-%d)"
+              # 带小时：一天跑 3 次，只写日期的话三次提交看起来一样，分不清哪次是哪次
+              msg="auto: AI 精选更新 $(date -u +%Y-%m-%d) $(date -u +%H:00) UTC"
             else
-              msg="auto: 刷新 star 与死链巡检（AI 精选未成功） $(date +%Y-%m-%d)"
+              msg="auto: 刷新 star 与死链巡检（AI 精选未成功） $(date -u +%Y-%m-%d) $(date -u +%H:00) UTC"
             fi
             git commit -m "$msg"
             git push

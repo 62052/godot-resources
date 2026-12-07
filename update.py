@@ -123,14 +123,17 @@ GAME_RE = re.compile(
 BUCKET_CAPS = {"ai": 2, "game": 2}
 
 # ---------------- 每日限额（防止撞 AI 额度、也防止站里刷屏） ----------------
-MAX_NEW_PER_RUN = 15   # 一次运行最多新增几条
+MAX_NEW_PER_RUN = 5    # 一次运行最多新增几条
 # 一次运行最多送审几条给 AI。
 # 2026-12-06 实测：送审 15 条时全部撞限流，跑了 76 分钟后一条没收到、任务失败。
 # 当时降到 5 条。2026-12-07 查明那次失败的真凶其实不是限流，而是模型把 600 token
 # 全用在思考上、正式回答为空（已修，见 ai_curate 的 thinking 参数）。关掉思考后
 # 单次调用从 15~25 秒降到几秒，#10 送审 5 条 11 分钟跑完并全部正常返回。
-# 所以这里加量：送审 15 条、新增 15 条。撞限流时有自适应退避，撑得住。
-MAX_AI_CALLS = 15
+#
+# 2026-12-07 改成一天跑 3 次、每次送审 5 条（合计 15 条/天）：
+# 一次送审太多，中途撞限流或网络抖一下后面全废；拆成 3 次，单次失败只损失一小部分。
+# 被拒过的条目记在 seen.json 里，多次运行之间不重复送审。
+MAX_AI_CALLS = 5
 
 # ---------------- 第二个库：「今日新鲜」 ----------------
 # 新鲜库是「新项目的观察期」：存在不到 FRESH_YOUNG_DAYS 天的项目，不管 star 多少都收进来。
@@ -148,8 +151,22 @@ FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」（�
 FRESH_YOUNG_DAYS = 30          # 存在不到这么多天算「新项目」，进新鲜库观察
 FRESH_KEEP_DAYS = 7            # 新鲜库只留这么多天，到期分流
 FRESH_ACTIVE_DAYS = 30         # 到期时「还在更新」的判定窗口
-FRESH_MAX_PER_RUN = 12         # 第二个库每次最多收几条
+FRESH_MAX_PER_RUN = 5          # 第二个库每次最多收几条
 ARCHIVED_KEEP_DAYS = 90        # 归档库只留这么多天，再往后真删掉
+
+# ---------------- 一天多次运行 ----------------
+# 一天跑 3 次（北京时间 10:00 / 15:00 / 20:00），每次少量送审。
+# 为什么拆开：一次送审 15 条时，但凡中途撞上限流或网络抖一下，后面全废；
+# 拆成 3 次、每次 5 条，单次失败只损失一小部分，而且总量还比原来多。
+#
+# 多次运行必须解决两件事，否则拆开反而更糟：
+#   1. 被 AI 拒过的条目不能重复送审——不然每次都白烧额度在同一批垃圾上。
+#      所以把送审过的链接记进 seen.json，多次运行之间共享。
+#   2. star 刷新要挨个查 200 多个仓库，一天跑 3 次就是 3 倍 API 额度。
+#      所以改成每天只在第一次运行时刷新（靠 seen.json 里记的日期判断）。
+SEEN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json")
+SEEN_KEEP_DAYS = 14            # 送审记录留这么多天，旧的自动清掉
+REFRESH_ONCE_PER_DAY = True    # star 刷新每天只做一次
 
 # 精选库的硬门槛（不看 AI 怎么判，脚本自己卡）：
 #   star 少于 MAIN_MIN_STARS，或者项目存在还不到 MAIN_MIN_AGE_DAYS 天，一律降为「尚可」。
@@ -1046,6 +1063,22 @@ def main():
     existing_urls = {r.get("url", "").rstrip("/").lower() for r in resources}
     existing_ids = {r.get("id") for r in resources}
 
+    # 送审记录：一天跑多次时，靠它避免把同一批条目反复送审（白烧 AI 额度）。
+    # 结构：{"urls": {链接: 日期}, "lastStarRefresh": "YYYY-MM-DD"}
+    seen_data = {"urls": {}, "lastStarRefresh": ""}
+    if os.path.exists(SEEN_PATH):
+        try:
+            with open(SEEN_PATH, "r", encoding="utf-8") as f:
+                seen_data = json.load(f)
+        except Exception as e:
+            print(f"seen.json 读取失败，按空记录处理：{type(e).__name__}: {e}", flush=True)
+    seen_urls = seen_data.get("urls") or {}
+    # 清掉太久以前的记录，免得文件无限膨胀
+    seen_cutoff = (datetime.now(CN_TZ) - timedelta(days=SEEN_KEEP_DAYS)).strftime("%Y-%m-%d")
+    seen_urls = {k: v for k, v in seen_urls.items() if (v or "") >= seen_cutoff}
+    if seen_urls:
+        print(f"已有送审记录 {len(seen_urls)} 条（{SEEN_KEEP_DAYS} 天内），本次不再重复送审", flush=True)
+
     # 第二个库「今日新鲜」：读进来，到期的分流掉（转精选 / 归档 / 删）
     fresh_data = {"resources": [], "lastUpdated": ""}
     if os.path.exists(FRESH_PATH):
@@ -1154,10 +1187,16 @@ def main():
     categories = sorted({r.get("category") for r in resources if r.get("category")})
 
     # ---- 0. 刷新 star ----
+    # 一天跑多次时，star 刷新每天只做一次：它要挨个查 200 多个仓库，
+    # 跑 3 次就是 3 倍 API 额度，而且 star 一天之内也不会变。
     print("== 刷新已有条目的 star ==", flush=True)
     fresh_dead_changed = 0
+    today = today_cn()
+    already_refreshed = (seen_data.get("lastStarRefresh") or "") == today
     if dry_run:
         print("试跑模式：跳过 star 刷新（它要挨个查 200 多个仓库，很慢且和排查无关）", flush=True)
+    elif REFRESH_ONCE_PER_DAY and already_refreshed:
+        print(f"今天（{today}）已经刷新过 star，跳过——一天多次运行时只在第一次刷新", flush=True)
     else:
         try:
             n = refresh_stars(data)
@@ -1173,6 +1212,7 @@ def main():
                 print(f"「今日新鲜」库 star / 死链 有变化的条目：{fresh_dead_changed}", flush=True)
             except Exception as e:
                 print(f"「今日新鲜」巡检失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
+        seen_data["lastStarRefresh"] = today
 
     # ---- 1. 抓候选 ----
     print("== 抓取候选 ==", flush=True)
@@ -1195,6 +1235,25 @@ def main():
     try:
         repos = fetch_github_candidates(existing_urls | fresh_urls)
         print(f"GitHub 检索：{len(repos)} 条", flush=True)
+        # GitHub 候选是按 star 从高到低排的。直接按这个顺序送审，前 15 条全是几千 star
+        # 的老项目，star 10~50 的新项目排在百来条的尾巴上，永远轮不到 AI——
+        # 「检索门槛降到 10」和「新鲜库收新项目」就都白改了。
+        # 所以分三桶轮转：年轻新项目 / 成熟项目 / 当天更新的老项目。
+        # 年轻的排最前——它们最需要曝光，也最难进精选库；
+        # 「当天更新的老项目」放最后，它们本来多数也够格进精选库，不急。
+        repos_young = [c for c in repos if is_young(c)]
+        repos_old = [c for c in repos if not is_young(c) and not is_fresh(c)]
+        repos_fresh = [c for c in repos if not is_young(c) and is_fresh(c)]
+        repos = []
+        for i in range(max(len(repos_young), len(repos_old), len(repos_fresh))):
+            if i < len(repos_young):
+                repos.append(repos_young[i])
+            if i < len(repos_old):
+                repos.append(repos_old[i])
+            if i < len(repos_fresh):
+                repos.append(repos_fresh[i])
+        print(f"  其中年轻新项目 {len(repos_young)} 条、成熟项目 {len(repos_old)} 条、"
+              f"当天更新的老项目 {len(repos_fresh)} 条，已按此顺序轮转", flush=True)
         groups.append(repos)
     except Exception as e:
         print(f"GitHub 检索失败：{type(e).__name__}: {e}", flush=True)
@@ -1254,6 +1313,10 @@ def main():
         key = cand["url"].rstrip("/").lower()
         if key in existing_urls or key in fresh_urls:
             continue
+        # 一天跑多次：前几天送审过的（不管当时收没收）不再重复送审，
+        # 否则每次运行都从同一批候选开头，被拒的那批会一遍遍白烧 AI 额度。
+        if key in seen_urls:
+            continue
 
         # 同类内容限额：AI 工具、游戏复刻这类容易刷屏的，每次最多收几条
         b = cand.get("bucket", "other")
@@ -1287,9 +1350,11 @@ def main():
         # 通用工具挡在送审之前：仓库里找不到任何 Godot 专有痕迹，就不浪费 AI 额度了
         if cand["kind"] == "repo" and not is_godot_project(cand):
             print(f"  - 不收(仓库里没有 Godot 专有痕迹，疑似通用工具): {cand['title']}", flush=True)
+            seen_urls[key] = today_cn()   # 记下来，下次运行不再查它
             continue
 
         ai_calls += 1
+        seen_urls[key] = today_cn()       # 送审前就记：即使这次调用失败，也不重复送
         result = ai_curate(cand, topics, categories)
         if result == "ERROR":
             # 拥堵/超时不算接口坏：只记次数，不触发「连续失败就整轮放弃」。
@@ -1421,6 +1486,7 @@ def main():
         print("【试跑模式】以下内容本该写进 fresh.json，但没有写：", flush=True)
         for e in fresh_items[len(fresh_items) - fresh_added:]:
             print(f"  · {e['title']}  [{e['freshType']} / 评分 {e['score']}]  {e['url']}", flush=True)
+        print(f"【试跑模式】本次送审过 {len(seen_urls)} 条记录本该写进 seen.json，但没有写", flush=True)
     else:
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
@@ -1431,6 +1497,10 @@ def main():
         if archived_new or archived_pruned or not os.path.exists(ARCHIVED_PATH):
             with open(ARCHIVED_PATH, "w", encoding="utf-8") as f:
                 json.dump(archived_data, f, ensure_ascii=False, indent=2)
+        # 送审记录每次都要写：它就是多次运行之间「谁已经送过了」的唯一依据
+        seen_data["urls"] = seen_urls
+        with open(SEEN_PATH, "w", encoding="utf-8") as f:
+            json.dump(seen_data, f, ensure_ascii=False, indent=2)
 
     print(f"完成：主库新增 {added} 条（另有 {promoted} 条从新鲜库升上来），"
           f"「今日新鲜」新增 {fresh_added} 条（库内 {len(fresh_items)} 条），"
