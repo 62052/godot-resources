@@ -1167,19 +1167,16 @@ function render() {
         html += group.map(cardHtml).join('');
       });
     } else {
-      const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
-      const latestWeek = weeks[0] || '';
-      const newest = visible.filter(r => (r.week || '') === latestWeek);
-      const older = visible.filter(r => (r.week || '') !== latestWeek);
-
-      if (newest.length) {
-        html += `<div class="group-title"><span class="dot-mark"></span>本周更新<span class="count">（${esc(latestWeek)} · ${newest.length} 条）</span></div>`;
-        html += newest.map(cardHtml).join('');
-      }
-      if (older.length) {
-        html += `<div class="group-title"><span class="dot-mark"></span>往期资源<span class="count">（${older.length} 条）</span></div>`;
-        html += older.map(cardHtml).join('');
-      }
+      // 精选库按【入库日期】分组，一天一组，日期从新到旧。
+      // （以前按 week 分，那是「项目自己最后更新的周」，会把今天刚收进来、
+      //   但项目本身几周没更新的条目错归到「往期资源」里。）
+      const dates = [...new Set(visible.map(r => r.added || ''))].sort().reverse();
+      dates.forEach(d => {
+        const group = visible.filter(r => (r.added || '') === d);
+        const label = !d ? '入库日期未知' : (d === todayCN() ? '今日新增' : mdLabel(d) + ' 收录');
+        html += `<div class="group-title"><span class="dot-mark"></span>${esc(label)}<span class="count">（${group.length} 条）</span></div>`;
+        html += group.map(cardHtml).join('');
+      });
     }
     box.innerHTML = html;
 

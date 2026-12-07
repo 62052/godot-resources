@@ -3720,26 +3720,6 @@
       "topic": "插件/工具"
     },
     {
-      "id": "gh-heroiclabs-nakama",
-      "title": "Nakama 游戏后端服务器",
-      "category": "插件与编辑器工具",
-      "tags": [
-        "后端",
-        "联机",
-        "服务器"
-      ],
-      "url": "https://github.com/heroiclabs/nakama",
-      "description": "一款功能全面的开源游戏后端服务，支持多人联机、排行榜、聊天和社交功能。它使用 Go 语言编写，需要 CockroachDB 或兼容 Postgres 的数据库，支持 Docker 快速部署，适合需要复杂后端逻辑的独立游戏开发。",
-      "week": "2026-W49",
-      "added": "2026-12-07",
-      "published": "2017-01-14",
-      "origin": "GitHub检索",
-      "stars": 13824,
-      "starsReal": true,
-      "source": "GitHub",
-      "topic": "网络/联机"
-    },
-    {
       "id": "al-5320",
       "title": "CGHEVEN 资源库（CGHEVEN Asset Library）",
       "category": "插件与编辑器工具",
