@@ -3858,6 +3858,86 @@
       "starsReal": true,
       "source": "GitHub",
       "topic": "复古/像素"
+    },
+    {
+      "id": "gh-focus-creative-games-luban",
+      "title": "Luban 游戏配置解决方案（Luban）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "配置管理",
+        "代码生成",
+        "数据校验"
+      ],
+      "url": "https://github.com/focus-creative-games/luban",
+      "description": "强大的游戏配置解决方案，支持 Excel/CSV 等多种源格式，可生成 Godot、C#、Lua 等多种语言代码。具备 AI 原生能力，适合大型项目规范配置工作流。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2020-10-21",
+      "origin": "GitHub检索",
+      "stars": 4693,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据"
+    },
+    {
+      "id": "gh-mattparkerdev-sharpide",
+      "title": "SharpIDE（SharpIDE）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "IDE",
+        "C#",
+        "开发工具"
+      ],
+      "url": "https://github.com/MattParkerDev/SharpIDE",
+      "description": "基于 Godot 构建的跨平台 .NET IDE，支持 C#、Razor 语法高亮、调试与重构等功能。项目处于开发中（WIP），需自行编译运行。",
+      "week": "2026-W48",
+      "added": "2026-12-07",
+      "published": "2025-11-08",
+      "origin": "GitHub检索",
+      "stars": 3866,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具"
+    },
+    {
+      "id": "gh-gdquest-learn-gdscript",
+      "title": "GDScript零基础教程（Learn GDScript From Zero）",
+      "category": "教程与深度文章",
+      "tags": [
+        "教程",
+        "入门",
+        "编程"
+      ],
+      "url": "https://github.com/GDQuest/learn-gdscript",
+      "description": "免费开源的GDScript编程入门教程，专为Godot初学者设计，可在浏览器或桌面端运行，提供多语言支持。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2021-05-11",
+      "origin": "GitHub检索",
+      "stars": 2836,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合"
+    },
+    {
+      "id": "gh-maaack-godot-game-template",
+      "title": "游戏开发模板（Godot-Game-Template）",
+      "category": "素材与模板",
+      "tags": [
+        "模板",
+        "菜单",
+        "UI"
+      ],
+      "url": "https://github.com/Maaack/Godot-Game-Template",
+      "description": "一个功能完整的 Godot 4 游戏模板，包含主菜单、选项菜单、暂停菜单、制作人员名单、场景加载器和示例游戏场景。支持 2D 或 3D 游戏，适配多种分辨率，适合游戏 jam 和商业项目。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2022-09-05",
+      "origin": "GitHub检索",
+      "stars": 1774,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合"
     }
   ]
 }

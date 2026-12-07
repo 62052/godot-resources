@@ -24,6 +24,80 @@
       "freshType": "今日更新",
       "godotUsage": "在 Godot 4.7+ 项目中，通过 AssetLib 或 GitHub Release 安装插件到 addons/godot_ai/ 目录，在 Project Settings 启用，利用 Godot AI 面板配置 Claude/Cursor 等 MCP 客户端，通过 stdio 或 HTTP 连接实现场景构建、节点编辑、信号连线等自动化操作。",
       "aiReason": "成熟 MCP 服务器，连接 AI 与 Godot 编辑器，功能丰富。"
+    },
+    {
+      "id": "gh-mewpurpur-godsvg",
+      "title": "矢量图形编辑器（GodSVG）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "矢量",
+        "编辑器",
+        "SVG"
+      ],
+      "url": "https://github.com/MewPurPur/GodSVG",
+      "description": "GodSVG 是一个结构化 SVG 编辑器，可在所有主流桌面平台和网页上使用。它提供交互式 SVG 编辑功能，实时生成干净、优化的 SVG 代码，目前处于后期 alpha 阶段。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2023-06-17",
+      "origin": "GitHub检索",
+      "stars": 2822,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 5,
+      "tier": "精选",
+      "freshType": "今日更新",
+      "godotUsage": "GodSVG 是一个独立的应用程序，不是 Godot 插件。Godot 开发者可以使用它来创建和编辑 SVG 资源，然后将这些资源导入到 Godot 项目中使用。",
+      "aiReason": "成熟的矢量图形编辑工具"
+    },
+    {
+      "id": "gh-el4cteo-godot-skills",
+      "title": "Godot AI编程助手技能库（godot-skills）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "编程",
+        "助手"
+      ],
+      "url": "https://github.com/EL4CTEO/godot-skills",
+      "description": "为AI编程助手提供的27个Godot 4.7技能，支持GDScript和C#/.NET，可精确查找API，安全编辑场景，并进行编译检查。适用于Claude Code、Codex、OpenCode、Gemini CLI、Copilot、Cursor等AI助手。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2026-11-19",
+      "origin": "GitHub检索",
+      "stars": 72,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 3,
+      "tier": "尚可",
+      "freshType": "新项目·观察中",
+      "godotUsage": "通过插件市场安装：/plugin marketplace add EL4CTEO/godot-skills，或通过npm安装：npx @el4cteo/godot-skills",
+      "aiReason": "AI编程助手技能库"
+    },
+    {
+      "id": "gh-youichi-uda-godot-mcp-pro",
+      "title": "Godot MCP Pro（godot-mcp-pro）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "开发工具"
+      ],
+      "url": "https://github.com/youichi-uda/godot-mcp-pro",
+      "description": "一个付费的 MCP 服务器，连接 AI 助手与 Godot 编辑器，提供 193 个强大工具支持 AI 驱动的游戏开发。包含场景、动画、3D、物理、粒子、音频、着色器等多种工具。",
+      "week": "2026-W50",
+      "added": "2026-12-07",
+      "published": "2026-02-24",
+      "origin": "GitHub检索",
+      "stars": 652,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 3,
+      "tier": "尚可",
+      "freshType": "今日更新",
+      "godotUsage": "将 addons/godot_mcp 文件夹复制到项目 addons 目录，在项目设置中启用插件，然后安装并运行 Node.js 服务器",
+      "aiReason": "付费工具，非开源"
     }
   ],
   "lastUpdated": "2026-12-07"
