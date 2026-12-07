@@ -10,9 +10,10 @@
 
 ## 数据来源与版权
 
-- 官方资讯来自 [Godot 官方 RSS](https://godotengine.org/rss.xml)
 - 插件来自 [Godot Asset Library 官方接口](https://godotengine.org/asset-library/api/asset)
 - 开源项目来自 GitHub 检索接口，star 数为接口实时值
+- 着色器来自 [GodotShaders](https://godotshaders.com/)（WordPress feed，需带 `?post_type=shader`）
+- 社区推荐的新项目来自 [Reddit r/godot](https://www.reddit.com/r/godot/)（只收贴了外链资源的帖子）
 - 本站为内容聚合与导航站，只收录标题、简短摘要与来源链接，不缓存原文全文
 - 所有内容版权归原作者所有，摘要仅供预览，点击跳转原始来源
 
@@ -28,10 +29,16 @@
    - 多次运行靠 `seen.json` 共享「谁已经送审过」，被拒过的不会一遍遍白烧额度。
    - star 刷新每天只在第一次运行时做（它要挨个查 200 多个仓库）。
 2. **刷新 star 与发布时间**：把站内已有 GitHub 条目的 star 更新为最新值，顺带补齐缺失的 `published`
-3. **抓候选**，三个来源：
-   - Godot 官方 RSS（近 30 天）
-   - Godot Asset Library（近 30 天有更新的插件，只取 Godot 4.4+）
+3. **抓候选**，四个来源：
+   - Godot Asset Library（近 90 天有更新的插件，只取 Godot 4.4+）
    - GitHub 检索（star ≥ 10、一年内有推送）
+   - GodotShaders（近 30 天，每个作者每次最多 3 条——那站常一人连发好几个）
+   - Reddit r/godot（近 7 天的 new 列表，只收贴了 GitHub / itch.io 等外链的帖子；
+     纯讨论帖、图片视频帖、置顶帖都不收）
+
+   > 官方 RSS 已于 2026-12-07 停用：实测零产出——抓到的全是
+   > `Dev snapshot: Godot 4.8 beta 5` 这类测试版公告，被噪音过滤挡掉。
+   > 函数和常量还留着，`main()` 里不再调用。
 4. **前置过滤**：跳过引擎/文档本体、awesome 清单、归档仓库、fork、与 Godot 无关的项目；
    AI 工具类（MCP / Agent Skill）和游戏复刻/Mod 类每次各最多收 2 条，避免同质内容刷屏
 5. 调智谱 GLM，让 AI 判断「值不值得收」并写中文标题与介绍
@@ -60,10 +67,27 @@
 
 | 到期时的情况 | 去向 |
 |---|---|
-| star ≥ `MAIN_MIN_STARS` 且最近 `FRESH_ACTIVE_DAYS` 天还在更新 | **转精选库**，标 `promotedFrom: fresh` |
+| star ≥ `MAIN_MIN_STARS`，且项目已存在 ≥ `FRESH_MATURE_AGE_DAYS`（默认 1 年） | **转精选库**，标 `promotedFrom: fresh`。**不要求它还在更新** |
+| star ≥ `MAIN_MIN_STARS`，是新项目，且最近 `FRESH_ACTIVE_DAYS` 天还在更新 | **转精选库**，标 `promotedFrom: fresh` |
+| star ≥ `MAIN_MIN_STARS`，是新项目，但已经停更 | **进「已归档」**，原因写明「观察期就是看它活不活得下来」 |
+| star < `MAIN_MIN_STARS` | **进「已归档」**，原因只写 star 停在多少 |
 | 仓库返回 404（已删或改名） | **直接删**，不留归档垃圾 |
-| 其余 | **进「已归档」**，标上具体原因（star 停在多少 / 多久没更新） |
 | 查仓库失败（网络等） | 先留着，下次再看 |
+| 不是 GitHub 仓库（插件库条目等） | **进「已归档」**，原因写明无从判断 |
+
+**为什么成熟项目不要求活跃**（2026-12-07 改）：原来的规则是
+「star ≥ 100 **且** 最近 30 天有推送」，一个「与」条件。结果一个 3000 star、三年没更新的
+成熟插件会被归档，而归档库只留 90 天就真删——很多 Godot 项目本来就该停更：
+功能做完了、作者弃坑了、或者被官方接手了，它躺在那里依然好用。**停更不是缺点。**
+
+但活跃度不能完全不看，否则新鲜库这个「新项目观察期」就失去意义——新项目 star 停在 30、
+作者跑了，照样该归档。所以分界是**项目年龄**，不是活跃度本身：
+
+- 成熟项目（存在 ≥ 1 年）：star 够就转精选，停更不影响
+- 新项目（存在 < 1 年）：star 够**且**还在更新才转精选，停更就归档
+
+着色器站和 Reddit 的条目**不进新鲜库**：着色器是网页不是仓库，到期只会得到
+「不是 GitHub 仓库，无从判断」然后被归档——收进来 7 天就扔。AI 判「精选」就直接进精选库。
 
 **为什么不让 AI 直接打 1~5 分？** 2026-12-07 实测：让它打分时它几乎全给 5 分
 （15 条送审里 8 条 5 分、1 条 4 分、0 条 3 分）；改成判「精选 / 尚可」后它仍然偏宽，
@@ -124,16 +148,16 @@ GitHub 仓库看 `created_at`（新建）或 `pushed_at`（更新），插件库
 ### 来源渠道（origin）
 
 `source` 记的是「链接在哪个站点」，`origin` 记的是「我们从哪条渠道收进来的」：
-`官方RSS` / `AssetLib` / `GitHub检索` / `人工整理`。
+`AssetLib` / `GitHub检索` / `GodotShaders` / `Reddit` / `人工整理`（`官方RSS` 已停用）。
 
 这两者经常不一样：插件库（Asset Library）接口返回的 `browse_url` 是插件的 GitHub 仓库地址，
 拿到后能查到 star，`source` 就成了 `GitHub`。只看 `source` 会误以为插件库这条线没产出。
 
-### 三个来源轮流送审，GitHub 内部再分三桶
+### 各来源轮流送审，GitHub 内部再分三桶
 
-AI 额度有限（`MAX_AI_CALLS`），所以候选是**三个来源轮流各取一条**送审，
+AI 额度有限（`MAX_AI_CALLS`），所以候选是**各来源轮流各取一条**送审，
 而不是一个来源取完再轮到下一个。顺序取的话 GitHub 检索的几十条会把额度吃光，
-官方资讯和插件库永远轮不上——站内来源单一就是这么来的。
+插件库和着色器站永远轮不上——站内来源单一就是这么来的。
 
 GitHub 候选内部还要再分三桶轮转（年轻新项目 / 成熟项目 / 当天更新的老项目），
 年轻的最优先。原因：GitHub 候选是按 star 从高到低排的，直接按这个顺序送审，
@@ -196,9 +220,14 @@ GitHub 候选内部还要再分三桶轮转（年轻新项目 / 成熟项目 / �
 | `FRESH_WITHIN_HOURS` | 24 | 多久内新建/更新算「今日新鲜」 |
 | `FRESH_YOUNG_DAYS` | 30 | 存在不到这么多天算新项目，进新鲜库观察（不管 star） |
 | `FRESH_KEEP_DAYS` | 7 | 新鲜库观察多少天后到期分流 |
-| `FRESH_ACTIVE_DAYS` | 30 | 到期时「还在更新」的判定窗口 |
+| `FRESH_ACTIVE_DAYS` | 30 | 到期时「还在更新」的判定窗口（**只对年轻项目生效**） |
+| `FRESH_MATURE_AGE_DAYS` | 365 | 存在超过这么多天算成熟项目，到期时**不再要求它还在更新** |
 | `FRESH_MAX_PER_RUN` | 10 | 新鲜库每次最多收几条（一天 3 次，合计 30） |
 | `ARCHIVED_KEEP_DAYS` | 90 | 归档库保留多少天，再往后真删掉 |
+| `SHADER_LOOKBACK_DAYS` | 30 | GodotShaders 抓多久内的着色器 |
+| `SHADER_MAX_PER_RUN` | 3 | 着色器站每个作者每次最多几条（那站常一人连发好几个） |
+| `REDDIT_LOOKBACK_DAYS` | 7 | Reddit r/godot 抓多久内的帖子 |
+| `REDDIT_MAX_PER_RUN` | 4 | Reddit 每次最多送审几条 |
 | `MAIN_MIN_STARS` | 100 | 精选库的 star 门槛，低于它降为「尚可」 |
 | `MAIN_MIN_AGE_DAYS` | 30 | 精选库要求项目已存在多少天，低于它降为「尚可」 |
 | `AI_MIN_INTERVAL` / `AI_MAX_INTERVAL` | 20 / 300 秒 | AI 调用间隔，遇限流自动翻倍退避 |

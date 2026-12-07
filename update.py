@@ -6,14 +6,18 @@ Godot 资源库 · AI 自动精选脚本（可离开 WorkBuddy 独立运行）
 定位：这是一个「精选资源库」，每条进站的内容都要精挑细选、有来源、有中文介绍。
 本脚本用智谱 GLM（免费档 AI）自动完成「候选 → 精选 → 进站」全流程。
 
-三个来源：
-  1. Godot 官方 RSS           —— 官方博客与版本资讯
-  2. Godot Asset Library 接口 —— 官方插件库（带版本号、许可、适用 Godot 版本）
-  3. GitHub 检索接口          —— 新出现/活跃的 Godot 开源项目（带真实 star）
+四个来源：
+  1. Godot Asset Library 接口 —— 官方插件库（带版本号、许可、适用 Godot 版本）
+  2. GitHub 检索接口          —— 新出现/活跃的 Godot 开源项目（带真实 star）
+  3. GodotShaders             —— 社区着色器站（WordPress feed，要带 ?post_type=shader）
+  4. Reddit r/godot           —— 社区推荐的新项目（只收贴了外链资源的帖子）
+
+  官方 RSS 已于 2026-12-07 停用：实测零产出（抓到的全是 beta/dev snapshot 公告，
+  被噪音过滤挡掉）。函数和常量还留着，main() 里不再调用。
 
 流程：
   0. 刷新站内已有 GitHub 条目的 star、补发布时间、巡检死链
-  1. 从三个来源抓候选（三个来源轮流送审，避免某一个把 AI 额度吃光）
+  1. 从各来源抓候选（轮流送审，避免某一个把 AI 额度吃光）
   2. 去重（和已进站资源比对）
   3. 调智谱 GLM，让 AI 判断「值不值得收」并写中文标题与介绍
   4. 把 AI 判定值得收的写进 resources.json
@@ -87,7 +91,10 @@ AI_RUN_BUDGET_SEC = 3600
 # 输出 token 上限。思考模式已关（见 ai_curate），这个值只用来容纳 JSON 正文。
 AI_MAX_TOKENS = 900
 
-# ---------------- 来源 1：官方 RSS ----------------
+# ---------------- 来源 1：官方 RSS（已停用）----------------
+# 2026-12-07 停用：实测零产出。#13 抓到 10 条全是「Dev snapshot: Godot 4.8 beta 5」
+# 这类测试版公告，被 should_skip_news() 挡掉；剩一条 JetBrains 赞助新闻被 AI 判「尚可」丢弃。
+# 常量和函数都留着，以后想收官方发布公告可以打开，main() 里已不再调用。
 RSS_URL = "https://godotengine.org/rss.xml"
 RSS_LOOKBACK_DAYS = 30
 
@@ -104,6 +111,58 @@ GH_API = "https://api.github.com"
 GH_MIN_STARS = 10            # 检索门槛：star 太少的小仓库不进站
 GH_PUSHED_WITHIN_DAYS = 365  # 一年内必须有推送
 GH_NEW_REPO_DAYS = 90        # 「新建仓库」检索窗口
+
+# ---------------- 来源 4：GodotShaders（着色器站）----------------
+# 2026-12-07 实测接入。注意 URL 必须是 `?post_type=shader`：
+# 站是 WordPress，着色器是自定义文章类型，不走默认 feed——
+# `/feed/` 能返回 200 但里面 0 条（1064 字节的空壳），别被 HTTP 200 骗了。
+# 实测 `feed/?post_type=shader` 返回 39 条，字段有 title / link / pubDate / creator / description。
+SHADER_FEED = "https://godotshaders.com/feed/?post_type=shader"
+SHADER_LOOKBACK_DAYS = 30
+# 着色器站一次提交常是「一个作者连发好几个」（实测 12-06 那天一个人连发 4 个），
+# 不限额的话同一天全是同一个人的东西。跟 BUCKET_CAPS 一样按类限额。
+SHADER_MAX_PER_RUN = 3
+
+# AI 没给出有效 topic / category / tags 时，按来源类型兜底。
+# 2026-12-07 加 GodotShaders 时发现原来这三处是写死的字典硬取（`{...}[cand["kind"]]`），
+# 新加一种 kind 就会 KeyError 把整轮炸掉。改成查表 + 默认值，以后加来源不用再动这里。
+#
+# 注意 topics / categories 不是固定列表，是 main() 里从现有条目**动态提取**的
+# （`sorted({r.get("topic") for r in resources ...})`），AI 只能在里面选。
+# 所以这里的兜底值必须是站内**已经存在**的值，否则 `if topic not in topics` 会把它丢掉、
+# 落回默认的「插件/工具」——着色器就会被错归成插件。
+# 查了 28 条存量着色器条目：topic 多为「渲染/Shader」「后处理」「水体」等，
+# category 绝大多数是「素材与模板」。所以兜底取这两个。
+KIND_TOPIC = {"news": "版本动态", "asset": "插件/工具", "repo": "插件/工具",
+              "shader": "渲染/Shader", "reddit": "入门/综合"}
+KIND_CATEGORY = {"news": "资讯与版本动态", "asset": "插件与编辑器工具",
+                 "repo": "插件与编辑器工具", "shader": "素材与模板",
+                 "reddit": "项目与作品展示"}
+KIND_TAG = {"news": "官方资讯", "asset": "官方插件库", "repo": "开源项目",
+            "shader": "社区着色器", "reddit": "社区推荐"}
+
+# ---------------- 来源 5：Reddit r/godot ----------------
+# 2026-12-07 加入。**注意：本机网络封锁 Reddit**（www/old/api.reddit.com 全部
+# 连接被重置 exit 56，而同一时刻 api.github.com 正常），所以这个来源在本地跑不了，
+# 只能在 GitHub Actions（美国数据中心）里验证。代码按 Reddit 公开的 JSON 结构写，
+# 但「实际能不能抓到、字段对不对」必须看第一次 Actions 日志。
+#
+# 用 /new.json 而不是 /top.json：要的是新项目，不是上周的热门帖。
+REDDIT_URL = "https://www.reddit.com/r/godot/new.json?limit=50"
+REDDIT_LOOKBACK_DAYS = 7
+# Reddit 对无 UA 的请求直接 429/403，必须带一个能说明身份的 UA。
+REDDIT_UA = "godot-resource-bot/1.0 (Godot 资源精选站自动收录)"
+# 只收「指向站外资源的帖子」。r/godot 大量帖子是纯讨论（"how do I do X"）、
+# 求助帖、或者只贴了截图/视频（reddit.com/.../comments/... 或 i.redd.it），
+# 这些都不是可收录的资源。真正的资源帖会贴 GitHub / itch.io / 自己的站点。
+REDDIT_LINK_HOSTS_ALLOW = (
+    "github.com", "gitlab.com", "codeberg.org", "itch.io", "godotengine.org",
+)
+REDDIT_LINK_HOSTS_DENY = (
+    "reddit.com", "redd.it", "i.redd.it", "v.redd.it", "imgur.com", "youtube.com",
+    "youtu.be", "twitter.com", "x.com", "discord.com",
+)
+REDDIT_MAX_PER_RUN = 4
 
 # 检索结果里混进来的「不是资源」的东西，直接挡掉，别浪费 AI 额度
 EXCLUDE_REPOS = {
@@ -162,15 +221,23 @@ MAX_AI_CALLS = 10
 # tweens.gd、TressFX-Godot、pixelfx-godot 这种完全够格进精选库的。
 #
 # 留存 FRESH_KEEP_DAYS 天，到期后分流（见 promote_or_archive）：
-#   star ≥ MAIN_MIN_STARS 且最近 FRESH_ACTIVE_DAYS 天还在更新 → 转精选库
+#   star 不够 → 进「已归档」archived.json，标上原因
+#   star 够 且 是成熟项目（存在 ≥ FRESH_MATURE_AGE_DAYS 天）→ 转精选库，**不要求还在更新**
+#   star 够 且 是新项目 且 最近 FRESH_ACTIVE_DAYS 天还在更新 → 转精选库
+#   star 够 但 是新项目 且 停更 → 归档（观察期就是看它活不活得下来）
 #   仓库已 404 → 直接删
-#   其余 → 进「已归档」archived.json，标上原因
 FRESH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fresh.json")
 ARCHIVED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "archived.json")
 FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」（标题里那句「今日新建/更新」用）
 FRESH_YOUNG_DAYS = 30          # 存在不到这么多天算「新项目」，进新鲜库观察
 FRESH_KEEP_DAYS = 7            # 新鲜库只留这么多天，到期分流
-FRESH_ACTIVE_DAYS = 30         # 到期时「还在更新」的判定窗口
+FRESH_ACTIVE_DAYS = 30         # 到期时「还在更新」的判定窗口（只对年轻项目生效）
+# 项目存在超过这么多天就算「成熟项目」，到期分流时**不再要求它还在更新**。
+# 2026-12-07 用户指出：原来「star 够 且 最近 30 天有推送」是个「与」条件，
+# 3000 star 的成熟插件只要三年没更新就被归档，而归档库 90 天后真删——
+# 很多项目本来就该停更（功能做完、作者弃坑、被官方接手），停更不是缺点。
+# 但活跃度不能完全不看，否则新项目观察期失去意义，所以按项目年龄分界。
+FRESH_MATURE_AGE_DAYS = 365
 FRESH_MAX_PER_RUN = 10         # 第二个库每次最多收几条（3 次 × 10 = 30 条/天）
 ARCHIVED_KEEP_DAYS = 90        # 归档库只留这么多天，再往后真删掉
 
@@ -618,13 +685,24 @@ def is_young(cand, days=FRESH_YOUNG_DAYS):
 def promote_or_archive(entry, info, now=None):
     """新鲜库条目到期了，判断该转精选、该删、还是该归档。
 
-    info 是仓库接口返回的实时数据（star / pushed_at / 是否 404）；None 表示查不到。
+    info 是仓库接口返回的实时数据（star / pushed_at / created_at / 是否 404）；None 表示查不到。
     返回 ("promote" | "archive" | "delete", 原因)。
 
     规则：
       - 仓库 404（已删除或改名）→ delete，不留归档垃圾
-      - star ≥ MAIN_MIN_STARS 且最近 FRESH_ACTIVE_DAYS 天还在更新 → promote
-      - 其余 → archive，带上具体原因（star 停在多少 / 多久没更新）
+      - star < MAIN_MIN_STARS → archive（star 不够，这条不因「停更」而变）
+      - star 够 且 项目已存在 ≥ FRESH_MATURE_AGE_DAYS 天 → promote，**不要求它还在更新**
+      - star 够 且 是新项目 且 最近 FRESH_ACTIVE_DAYS 天还在更新 → promote
+      - star 够 但 是新项目 且 停更 → archive
+
+    为什么成熟项目不要求活跃（2026-12-07 用户指出）：
+    原来的规则是「star ≥ 100 **且** 最近 30 天有推送」，一个「与」条件。
+    结果一个 3000 star、三年没更新的成熟插件会被归档，而归档库只留 90 天就真删——
+    很多 Godot 项目本来就该停更：功能做完了、作者弃坑了、或者被官方接手了，
+    它躺在那里依然好用。停更不是缺点。
+
+    但活跃度不能完全不看，否则新鲜库这个「新项目观察期」就失去意义：
+    新项目 star 停在 30、作者跑了，照样该归档。所以分界是**项目年龄**，不是活跃度本身。
     """
     now = now or datetime.now(timezone.utc)
     if info is None:
@@ -633,17 +711,27 @@ def promote_or_archive(entry, info, now=None):
     stars = int(info.get("stargazers_count") or 0)
     pushed = parse_date(info.get("pushed_at", ""))
     idle_days = (now - pushed).days if pushed else None
-
     active = pushed is not None and idle_days is not None and idle_days <= FRESH_ACTIVE_DAYS
-    if stars >= MAIN_MIN_STARS and active:
+
+    # 项目年龄：优先用接口返回的 created_at（实时、权威），退回条目里记的 published。
+    # 查不到就当新项目处理（要求活跃）——宁可多观察一轮，也不能把成熟项目误归档。
+    created = parse_date(info.get("created_at", "")) or parse_date(entry.get("published", ""))
+    age_days = (now - created).days if created else None
+    mature = age_days is not None and age_days >= FRESH_MATURE_AGE_DAYS
+
+    if stars < MAIN_MIN_STARS:
+        return "archive", f"star 停在 {stars}（精选库要 {MAIN_MIN_STARS}）"
+
+    if mature:
+        return "promote", f"star {stars}，项目已存在 {age_days} 天（成熟项目，不要求仍在更新）"
+
+    if active:
         return "promote", f"star {stars}，最近 {idle_days} 天还在更新"
 
-    why = []
-    if stars < MAIN_MIN_STARS:
-        why.append(f"star 停在 {stars}（精选库要 {MAIN_MIN_STARS}）")
-    if not active:
-        why.append(f"已 {idle_days} 天没更新" if idle_days is not None else "最后更新时间查不到")
-    return "archive", "、".join(why)
+    if idle_days is None:
+        return "archive", f"star {stars} 够，但最后更新时间查不到，无法确认是否还活着"
+    return "archive", (f"star {stars} 够，但新项目已 {idle_days} 天没更新"
+                       f"（观察期就是看它活不活得下来）")
 
 
 def is_godot_project(cand):
@@ -764,8 +852,158 @@ def fetch_github_candidates(existing_urls):
 
 
 # ============================================================
-# AI 精选
+# 来源 4：GodotShaders（着色器站）
 # ============================================================
+
+def fetch_shader_candidates(existing_urls):
+    """从 GodotShaders 的 WordPress feed 抓着色器。
+
+    三个坑（都是实测踩到的）：
+      1. URL 必须带 `?post_type=shader`。`/feed/` 也返回 200，但里面 0 条——
+         着色器是自定义文章类型，不走 WordPress 默认 feed。别被 200 骗了。
+      2. 同一个人常连发好几个（实测 12-06 那天一人连发 4 个）。不限额的话
+         一天收进来的全是同一个人的东西，所以按作者限额 SHADER_MAX_PER_RUN。
+      3. 着色器没有 GitHub 仓库：没有 star、没有「项目年龄」。所以它不能走
+         新鲜库（7 天后会因「不是 GitHub 仓库，无从判断」被归档，等于白收），
+         AI 判「精选」就直接进精选库。这点在 main() 的分流里处理。
+    """
+    body = http_get(SHADER_FEED, timeout=45).decode("utf-8", "ignore")
+    root = ET.fromstring(body)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=SHADER_LOOKBACK_DAYS)
+
+    # creator 和 encoded 带 XML 命名空间，`findtext("creator")` 找不到它们
+    # （实测会返回 None，作者全变「未知作者」、按作者限额直接失效；encoded 同理拿不到全文）。
+    # ElementTree 的 findtext 要写完整 `{命名空间}标签名`。
+    NS_DC = "{http://purl.org/dc/elements/1.1/}"
+    NS_CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
+
+    out = []
+    per_author = {}
+    seen = set()
+    for it in root.findall(".//item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        if not title or not link:
+            continue
+        key = link.rstrip("/").lower()
+        if key in seen or key in existing_urls:
+            continue
+
+        dt = parse_date(it.findtext("pubDate") or "")
+        if dt is None or dt < cutoff:
+            continue
+
+        author = (it.findtext(f"{NS_DC}creator") or "").strip() or "未知作者"
+        if per_author.get(author, 0) >= SHADER_MAX_PER_RUN:
+            continue
+
+        seen.add(key)
+        per_author[author] = per_author.get(author, 0) + 1
+        out.append({
+            "kind": "shader",
+            "origin": "GodotShaders",
+            "title": title,
+            "url": link,
+            "date": dt,
+            "created": None,        # 没有「项目创建时间」这个概念
+            "author": author,
+            # description 是带 HTML 的摘要，encoded 是全文。都给 AI 当事实依据。
+            "desc": strip_html(it.findtext("description") or "")[:600],
+            "content": strip_html(it.findtext(f"{NS_CONTENT}encoded") or "")[:1500],
+            "stars": 0,
+            "readme": "",
+            "bucket": "shader",
+        })
+
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
+
+
+# ============================================================
+# 来源 5：Reddit r/godot
+# ============================================================
+
+def _reddit_link_ok(url):
+    """这个外链值不值得当资源收。
+
+    r/godot 的帖子分三类：
+      1. 贴了 GitHub / itch.io 等外链的「Show off my project」→ 要收
+      2. 纯讨论 / 求助（self post，url 指向 reddit 自己的帖子页）→ 不收，没有可收录的东西
+      3. 只贴了截图或视频（i.redd.it / v.redd.it / imgur / youtube）→ 不收，
+         那是个图或一段视频，不是能用的资源
+    """
+    if not url:
+        return False
+    try:
+        host = urllib.parse.urlparse(url).netloc.lower()
+    except Exception:
+        return False
+    if host.startswith("www."):
+        host = host[4:]
+    if any(host == d or host.endswith("." + d) for d in REDDIT_LINK_HOSTS_DENY):
+        return False
+    return any(host == a or host.endswith("." + a) for a in REDDIT_LINK_HOSTS_ALLOW)
+
+
+def fetch_reddit_candidates(existing_urls):
+    """从 r/godot 的 new 列表里挑「贴了外链资源」的帖子。
+
+    **本机跑不了**（2026-12-07 实测：Reddit 全部域名连接被重置，exit 56；
+    同一时刻 api.github.com 正常，说明是网络封锁而不是脚本问题）。
+    只能在 GitHub Actions 里验证。第一次跑要看日志确认：
+      - 能不能拿到 200（Reddit 对 UA 很挑，403/429 就是 UA 或限流问题）
+      - data.children 的结构跟下面写的一致
+      - 外链白名单有没有漏掉常见站点
+    """
+    body = http_get(REDDIT_URL, timeout=45, headers={"User-Agent": REDDIT_UA})
+    data = json.loads(body.decode("utf-8", "ignore"))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=REDDIT_LOOKBACK_DAYS)
+
+    out = []
+    seen = set()
+    for child in (data.get("data") or {}).get("children") or []:
+        d = child.get("data") or {}
+        if d.get("over_18") or d.get("stickied"):
+            continue
+        # 置顶帖是版规 / 每周讨论串，不是资源
+        url = (d.get("url_overridden_by_dest") or d.get("url") or "").strip()
+        if not _reddit_link_ok(url):
+            continue
+        key = url.rstrip("/").lower()
+        if key in seen or key in existing_urls:
+            continue
+
+        dt = datetime.fromtimestamp(d.get("created_utc") or 0, tz=timezone.utc)
+        if dt < cutoff:
+            continue
+
+        title = (d.get("title") or "").strip()
+        if not title:
+            continue
+
+        seen.add(key)
+        # 帖子的正文（selftext）常带项目说明，是 AI 写介绍的重要依据
+        out.append({
+            "kind": "reddit",
+            "origin": "Reddit",
+            "title": title,
+            "url": url,
+            "date": dt,
+            "created": None,
+            "author": (d.get("author") or "").strip(),
+            "desc": title[:600],
+            "content": (d.get("selftext") or "")[:1500],
+            "stars": 0,
+            "readme": "",
+            "bucket": "reddit",
+            # 留着分数让 AI 参考热度： upvotes 高的项目通常更值得收
+            "ups": int(d.get("ups") or 0),
+        })
+        if len(out) >= REDDIT_MAX_PER_RUN:
+            break
+
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
 
 def ai_curate(cand, topics, categories):
     """
@@ -995,18 +1233,17 @@ def ai_curate(cand, topics, categories):
     title = (obj.get("title") or "").strip() or cand["title"]
     topic = (obj.get("topic") or "").strip()
     if topic not in topics:
-        topic = {"news": "版本动态", "asset": "插件/工具", "repo": "插件/工具"}[cand["kind"]]
+        topic = KIND_TOPIC.get(cand["kind"], "插件/工具")
     category = (obj.get("category") or "").strip()
     if category not in categories:
-        category = {"news": "资讯与版本动态", "asset": "插件与编辑器工具",
-                    "repo": "插件与编辑器工具"}[cand["kind"]]
+        category = KIND_CATEGORY.get(cand["kind"], "插件与编辑器工具")
 
     tags = []
     for tg in (obj.get("tags") or [])[:3]:
         if isinstance(tg, str) and tg.strip():
             tags.append(tg.strip()[:12])
     if not tags:
-        tags = [{"news": "官方资讯", "asset": "官方插件库", "repo": "开源项目"}[cand["kind"]]]
+        tags = [KIND_TAG.get(cand["kind"], "开源项目")]
 
     return {"title": title, "description": desc, "topic": topic, "category": category,
             "tags": tags, "score": score, "tier": tier, "godotUsage": usage}
@@ -1254,12 +1491,11 @@ def main():
     print("== 抓取候选 ==", flush=True)
     groups = []     # 每个来源一组，后面轮流送审
 
-    try:
-        news = fetch_rss_candidates()
-        print(f"官方 RSS：{len(news)} 条", flush=True)
-        groups.append(news)
-    except Exception as e:
-        print(f"官方 RSS 抓取失败：{type(e).__name__}: {e}", flush=True)
+    # 官方 RSS 已停用（2026-12-07）：实测零产出。#13 抓到 10 条，全是
+    # 「Dev snapshot: Godot 4.8 beta 5」这类测试版公告，被 should_skip_news() 挡掉；
+    # 剩下一条 JetBrains 赞助新闻被 AI 判「尚可」丢弃。跑一次请求换不来任何收录。
+    # 函数本体留着（以后想收官方发布公告可以打开），只是不再调用。
+    # RSS_ENABLED = False
 
     try:
         assets = fetch_asset_candidates(existing_urls | fresh_urls)
@@ -1293,6 +1529,21 @@ def main():
         groups.append(repos)
     except Exception as e:
         print(f"GitHub 检索失败：{type(e).__name__}: {e}", flush=True)
+
+    try:
+        shaders = fetch_shader_candidates(existing_urls | fresh_urls)
+        print(f"GodotShaders：{len(shaders)} 条", flush=True)
+        groups.append(shaders)
+    except Exception as e:
+        print(f"GodotShaders 抓取失败：{type(e).__name__}: {e}", flush=True)
+
+    try:
+        reds = fetch_reddit_candidates(existing_urls | fresh_urls)
+        print(f"Reddit r/godot：{len(reds)} 条", flush=True)
+        groups.append(reds)
+    except Exception as e:
+        # 本机网络封锁 Reddit，这里必然失败；Actions 里才看得到真实结果。
+        print(f"Reddit 抓取失败：{type(e).__name__}: {e}", flush=True)
 
     # 三个来源轮流送审（各取一条交替），而不是「一个来源取完再轮到下一个」。
     # AI 额度有限，顺序取的话 GitHub 检索的几十条会把额度吃光，
@@ -1383,11 +1634,21 @@ def main():
             owner, repo = cand["full_name"].split("/", 1)
             cand["readme"] = fetch_readme(owner, repo)
 
-        # 通用工具挡在送审之前：仓库里找不到任何 Godot 专有痕迹，就不浪费 AI 额度了
-        if cand["kind"] == "repo" and not is_godot_project(cand):
-            print(f"  - 不收(仓库里没有 Godot 专有痕迹，疑似通用工具): {cand['title']}", flush=True)
-            seen_urls[key] = today_cn()   # 记下来，下次运行不再查它
-            continue
+        # 通用工具挡在送审之前：仓库里找不到任何 Godot 专有痕迹，就不浪费 AI 额度了。
+        # Reddit 帖子指向 GitHub 仓库时同样要过这道闸门——r/godot 里也会贴通用工具
+        # （"我做了个支持 Godot 的 XX 工具"）。着色器站不用查：它整站都是 Godot 着色器。
+        _rr = github_repo_from_url(cand.get("url", "")) if cand["kind"] == "reddit" else None
+        if cand["kind"] == "repo" or _rr:
+            if cand["kind"] == "reddit":
+                # 借用仓库信息让 is_godot_project 有东西可查
+                cand["full_name"] = f"{_rr[0]}/{_rr[1]}"
+                cand["readme"] = fetch_readme(_rr[0], _rr[1])
+                cand["language"] = ""
+                cand["topics"] = []
+            if not is_godot_project(cand):
+                print(f"  - 不收(仓库里没有 Godot 专有痕迹，疑似通用工具): {cand['title']}", flush=True)
+                seen_urls[key] = today_cn()   # 记下来，下次运行不再查它
+                continue
 
         ai_calls += 1
         seen_urls[key] = today_cn()       # 送审前就记：即使这次调用失败，也不重复送
@@ -1420,6 +1681,28 @@ def main():
         elif cand["kind"] == "asset":
             new_id = f"al-{cand['asset_id']}"
             stars, stars_real, source = 0, False, "AssetLib"
+            rr = github_repo_from_url(cand["url"])
+            if rr:
+                try:
+                    info = gh_get_json(f"/repos/{rr[0]}/{rr[1]}")
+                    stars = int(info.get("stargazers_count") or 0)
+                    stars_real = True
+                    source = "GitHub"
+                    published = cn_date(parse_date(info.get("created_at", "")))
+                except Exception:
+                    pass
+        elif cand["kind"] == "shader":
+            # 着色器站是网页不是仓库：没有 star、没有创建时间。
+            # stars_real=False 让 apply_main_gate 跳过 star 门槛（它只对真实 star 生效）。
+            new_id = "sh-" + hashlib.md5(cand["url"].encode("utf-8")).hexdigest()[:10]
+            stars, stars_real, source = 0, False, "GodotShaders"
+            published = cn_date(cand.get("date"))   # 着色器的提交日期
+        elif cand["kind"] == "reddit":
+            # Reddit 帖子指向的外链多半是 GitHub 仓库：能查到就补上真实 star 和创建时间，
+            # 查不到（itch.io、个人站点）就当普通网页处理，不走 star 门槛。
+            new_id = "rd-" + hashlib.md5(cand["url"].encode("utf-8")).hexdigest()[:10]
+            stars, stars_real, source = 0, False, "Reddit"
+            published = cn_date(cand.get("date"))   # 帖子的发布时间
             rr = github_repo_from_url(cand["url"])
             if rr:
                 try:
@@ -1472,8 +1755,13 @@ def main():
         # FRESH_YOUNG_DAYS 天的新项目（不管 star 多少——新项目 star 天然少，用 star 卡
         # 是循环论证）。评估通过（AI 说要收、说得出怎么用）就收。
         # 不是新的：只有「精选」且过了硬门槛才进精选库，其余丢掉。
+        #
+        # 例外：着色器**永远不进新鲜库**。新鲜库是「新项目观察期」，到期要查 GitHub 仓库
+        # 判断 star 和活跃度；着色器是网页不是仓库，到期只会得到「不是 GitHub 仓库，
+        # 无从判断是否达标」然后被归档——收进来 7 天就扔，白折腾。
+        # 所以着色器只有两条路：AI 判「精选」→ 直接进精选库；判「尚可」→ 不收。
         young = is_young(cand)
-        if fresh or young:
+        if cand["kind"] != "shader" and (fresh or young):
             if fresh_added >= FRESH_MAX_PER_RUN:
                 print(f"  - 跳过(「今日新鲜」已达上限 {FRESH_MAX_PER_RUN}): {cand['title']}", flush=True)
                 continue
