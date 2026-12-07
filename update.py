@@ -644,11 +644,20 @@ def fresh_reason(cand):
     return "今日更新"
 
 
-def apply_main_gate(cand, tier, score, stars, stars_real, published):
+def apply_main_gate(cand, tier, score, stars, stars_real):
     """精选库硬门槛：star 太少、或项目太新，一律降为「尚可」。
 
     不看 AI 怎么判，脚本自己卡——AI 判档位时偏宽（实测 15 条里 8 条给 5 分、0 条给 3 分），
     光靠它第二个库永远是空的。降档后只有「当天新建或更新」才收，进第二个库。
+
+    两个门槛各自只认自己该认的字段：
+      - star 门槛：只对**真实 star** 生效（`stars_real`）。着色器站、Reddit 帖子没有 star。
+      - 年龄门槛：只认**项目创建时间** `cand["created"]`，不看 `published`。
+        `published` 是展示字段，四个来源填的东西不一样：GitHub 填仓库创建日，
+        着色器填提交日、Reddit 填帖子发布日。2026-12-07 实测发现拿它卡年龄会出事故：
+        着色器抓取窗口正好 30 天，抓到的每一条都被判「才存在 N 天」降档，
+        而着色器又不能进新鲜库（网页不是仓库，到期只会归档），结果一条都收不进来。
+        发布日期跟项目年龄也是两回事：一个着色器 3 天前提交，可能人家早写了两个月。
 
     返回 (档位, 评分, 是否当天新鲜, 降档原因)；没降档时原因为空字符串。
     """
@@ -659,12 +668,13 @@ def apply_main_gate(cand, tier, score, stars, stars_real, published):
     why = []
     if stars_real and stars < MAIN_MIN_STARS:
         why.append(f"star {stars} < {MAIN_MIN_STARS}")
-    if published:
-        pub_dt = parse_date(published)
-        if pub_dt:
-            age_days = (datetime.now(timezone.utc) - pub_dt).days
-            if age_days < MAIN_MIN_AGE_DAYS:
-                why.append(f"项目才存在 {age_days} 天")
+
+    created = cand.get("created")
+    if isinstance(created, datetime):
+        age_days = (datetime.now(timezone.utc) - created).days
+        if age_days < MAIN_MIN_AGE_DAYS:
+            why.append(f"项目才存在 {age_days} 天")
+
     if why:
         return "尚可", min(score, 3), fresh, "、".join(why)
     return tier, score, fresh, ""
@@ -1698,20 +1708,24 @@ def main():
                     stars_real = True
                     source = "GitHub"
                     published = cn_date(parse_date(info.get("created_at", "")))
+                    # 同步 cand["created"]：年龄门槛只认这个字段。
+                    # 不同步的话，查到了仓库真实创建时间却用不上，等于漏卡。
+                    cand["created"] = parse_date(info.get("created_at", ""))
                 except Exception:
                     pass
         elif cand["kind"] == "shader":
-            # 着色器站是网页不是仓库：没有 star、没有创建时间。
-            # stars_real=False 让 apply_main_gate 跳过 star 门槛（它只对真实 star 生效）。
+            # 着色器站是网页不是仓库：没有 star、没有项目创建时间。
+            # 所以 apply_main_gate 两个门槛都不对它生效——stars_real=False 跳过 star 门槛，
+            # cand["created"] 是 None 跳过年龄门槛。AI 判「精选」就进精选库。
             new_id = "sh-" + hashlib.md5(cand["url"].encode("utf-8")).hexdigest()[:10]
             stars, stars_real, source = 0, False, "GodotShaders"
-            published = cn_date(cand.get("date"))   # 着色器的提交日期
+            published = cn_date(cand.get("date"))   # 着色器的提交日期（仅用于展示）
         elif cand["kind"] == "reddit":
             # Reddit 帖子指向的外链多半是 GitHub 仓库：能查到就补上真实 star 和创建时间，
-            # 查不到（itch.io、个人站点）就当普通网页处理，不走 star 门槛。
+            # 查不到（itch.io、个人站点）就当普通网页处理，不走 star 和年龄门槛。
             new_id = "rd-" + hashlib.md5(cand["url"].encode("utf-8")).hexdigest()[:10]
             stars, stars_real, source = 0, False, "Reddit"
-            published = cn_date(cand.get("date"))   # 帖子的发布时间
+            published = cn_date(cand.get("date"))   # 帖子的发布时间（仅用于展示）
             rr = github_repo_from_url(cand["url"])
             if rr:
                 try:
@@ -1720,6 +1734,9 @@ def main():
                     stars_real = True
                     source = "GitHub"
                     published = cn_date(parse_date(info.get("created_at", "")))
+                    # 同步 cand["created"]：查到了仓库真实创建时间就该照常卡年龄门槛，
+                    # 不然「指向新仓库的帖子」会绕过门槛直接进精选库。
+                    cand["created"] = parse_date(info.get("created_at", ""))
                 except Exception:
                     pass
         else:
@@ -1745,7 +1762,7 @@ def main():
         }
 
         # ---- 精选库硬门槛：star 太少、或项目太新，一律降为「尚可」----
-        tier, score, fresh, why = apply_main_gate(cand, tier, score, stars, stars_real, published)
+        tier, score, fresh, why = apply_main_gate(cand, tier, score, stars, stars_real)
         if why:
             print(f"  · 降档({why})，不够精选库门槛: {cand['title']}", flush=True)
 
