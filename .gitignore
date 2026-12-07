@@ -7,3 +7,6 @@ __pycache__/
 # 本地密钥（智谱 key、GitHub 令牌），绝不能提交
 .env.local
 .env.local.*
+
+# 本地试跑日志
+dryrun*.log

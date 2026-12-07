@@ -192,6 +192,31 @@
   .reset-btn:hover, .filter-toggle:hover { border-color: var(--accent); color: var(--accent); }
   .filter-toggle { display: none; }
 
+  /* ---- 两个库的切换标签 ---- */
+  .lib-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--tag-bg); }
+  .lib-tab {
+    padding: 5px 12px; border-radius: 7px; cursor: pointer; font-size: 13px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    transition: all .12s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .lib-tab:hover { color: var(--text); }
+  .lib-tab.active { background: var(--card); color: var(--accent); border-color: var(--border); font-weight: 600; }
+  .lib-badge {
+    min-width: 18px; padding: 0 5px; height: 18px; line-height: 18px; border-radius: 9px;
+    font-size: 11px; font-weight: 600; text-align: center;
+    background: var(--gold); color: #1a1a1a;
+  }
+  /* 今日新鲜条目的「新建 / 更新」标记 */
+  .fresh-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px;
+    border: 1px solid var(--gold); color: var(--gold); margin-right: 6px;
+  }
+  .fresh-tag.new { border-color: var(--accent); color: var(--accent); }
+  .score-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+
   /* ---- 收藏 ---- */
   .fav-btn {
     border: 1px solid var(--border); background: transparent; color: var(--muted);
@@ -546,6 +571,10 @@
     <section class="mid">
       <div class="mid-head">
         <button class="filter-toggle" id="filter-toggle">☰ 筛选</button>
+        <div class="lib-tabs" id="lib-tabs">
+          <button class="lib-tab active" data-lib="main" title="AI 判为「精选」的内容">精选库</button>
+          <button class="lib-tab" data-lib="fresh" title="当天（24 小时内）新建或更新、AI 评估通过的内容">今日新鲜<span class="lib-badge" id="fresh-badge" style="display:none;"></span></button>
+        </div>
         <span class="result-count" id="result-count"></span>
         <button class="reset-btn" id="reset-btn">重置筛选</button>
       </div>
@@ -610,6 +639,10 @@
     <div class="help-item">
       <div class="ico">⏳</div>
       <div class="txt"><h4>按项目新旧挑</h4><p>「项目新旧」按项目本身的发布时间分三档：1 年内（新）、1～3 年、3 年以上（成熟）。想找新东西看前两档；想找经过时间检验、坑基本被踩完的看最后一档。显示「未记录发布时间」的是查不到可靠日期的内容（着色器站、博客、视频等），这类不参与分档。</p></div>
+    </div>
+    <div class="help-item">
+      <div class="ico">🌱</div>
+      <div class="txt"><h4>两个库：精选库 / 今日新鲜</h4><p>列表上方有两个标签。<b>精选库</b>收的是已经成熟、经过时间检验的项目：要有真实用户群（GitHub 100 star 以上）、已经存在 30 天以上，并且 AI 判它够得上「精选」。<b>今日新鲜</b>是另一个库，收「当天（24 小时内）新建或更新」、并且 AI 评估通过的项目——这些是今天的动态，可能还很小、还没人验证过，所以不占精选库的名额，也不淹没它。今日新鲜只保留最近 30 天，超期自动清掉。标签上的数字是今天新进了几条。切换库时左边的筛选会重置。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">▤</div>
@@ -711,7 +744,14 @@
 
 <script>
 const state = {
-  all: [],
+  // 两个库：mainAll 是精选库（成熟、过了硬门槛），freshAll 是「今日新鲜」（当天新建/更新、AI 评估通过）。
+  // all 是个 getter，跟着 lib 走，这样下面所有用 state.all 的筛选、排序、渲染代码
+  // 不用改一行就能在两个库上都工作。
+  mainAll: [],
+  freshAll: [],
+  lib: 'main',         // 当前看哪个库：main 精选库 | fresh 今日新鲜
+  get all() { return this.lib === 'fresh' ? this.freshAll : this.mainAll; },
+  set all(v) { this.mainAll = v; },
   keyword: '',
   form: '全部',       // 形态
   topic: '全部',      // 主题
@@ -836,6 +876,25 @@ function starHtml(r) {
   if (r.starsReal) return `<span class="stars" title="GitHub 真实 star 数">★ ${r.stars}</span>`;
   if (r.stars > 0) return `<span class="rec" title="AI 推荐度（最高 5 星）">荐 ${'★'.repeat(recStars(r.stars))}</span>`;
   return '';
+}
+
+// 「今日新鲜」库条目的详情补充：AI 评分、怎么用、为什么没进精选库
+function freshDetailHtml(r) {
+  if (state.lib !== 'fresh') return '';
+  const parts = [];
+  if (r.score) {
+    parts.push(`<div class="d-sec">AI 评估</div>
+    <div class="d-desc">评分 ${esc(r.score)} / 5${r.freshType ? ` · ${esc(r.freshType)}` : ''}</div>`);
+  }
+  if (r.godotUsage) {
+    parts.push(`<div class="d-sec">怎么用</div>
+    <div class="d-desc">${esc(r.godotUsage)}</div>`);
+  }
+  if (r.aiReason) {
+    parts.push(`<div class="d-sec">AI 的判断</div>
+    <div class="d-desc">${esc(r.aiReason)}</div>`);
+  }
+  return parts.join('\n');
 }
 
 // 把 YYYY-MM-DD 换算成「多久以前」，比如「3 个月前」「2 年前」
@@ -1013,12 +1072,21 @@ function bindFold() {
 
 // ===== 中栏列表 =====
 function cardHtml(r) {
+  // 「今日新鲜」库的条目多两个标记：新建/更新、AI 评分
+  const isFreshLib = state.lib === 'fresh';
+  const freshBadge = isFreshLib && r.freshType
+    ? `<span class="fresh-tag ${r.freshType === '今日新建' ? 'new' : ''}">${esc(r.freshType)}</span>`
+    : '';
+  const scoreBadge = isFreshLib && r.score
+    ? `<span class="score-tag" title="AI 评分（1~5）。这个库收的是当天新建或更新的项目，还没经过时间检验">AI ${esc(r.score)} 分</span>`
+    : '';
   return `
     <div class="card ${r.id === state.selectedId ? 'selected' : ''}" data-id="${esc(r.id)}">
       <div class="top">
         <span class="cat">${esc(r.topic || '')}</span>
         <span class="form-badge">${esc(r.category || '')}</span>
         <span class="src">${esc(r.source || '')}</span>
+        ${freshBadge}${scoreBadge}
       </div>
       <h3>${esc(r.title)}</h3>
       <div class="desc">${esc(r.description || '')}</div>
@@ -1078,6 +1146,10 @@ function render() {
 
   if (!total) {
     box.innerHTML = '';
+    // 空列表要说清是「筛选没命中」还是「这个库本来就还没内容」，否则会以为站坏了
+    empty.textContent = state.lib === 'fresh' && !state.freshAll.length
+      ? '「今日新鲜」库里还没有内容。收录脚本每天北京时间 10 点跑一次，跑完这里就有当天新建或更新的项目了。'
+      : '没有找到匹配的资源';
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
@@ -1085,6 +1157,15 @@ function render() {
     if (random) {
       html += `<div class="group-title"><span class="dot-mark"></span>随机推荐<span class="count">（${total} 条 · 再点一次「随机」换一批）</span></div>`;
       html += visible.map(cardHtml).join('');
+    } else if (state.lib === 'fresh') {
+      // 「今日新鲜」按入库日期分组，一天一组
+      const dates = [...new Set(visible.map(r => r.added || ''))].sort().reverse();
+      dates.forEach(d => {
+        const group = visible.filter(r => (r.added || '') === d);
+        const label = d === todayCN() ? '今天' : d;
+        html += `<div class="group-title"><span class="dot-mark"></span>${esc(label)}<span class="count">（${group.length} 条）</span></div>`;
+        html += group.map(cardHtml).join('');
+      });
     } else {
       const weeks = [...new Set(state.all.map(r => r.week).filter(Boolean))].sort().reverse();
       const latestWeek = weeks[0] || '';
@@ -1252,6 +1333,7 @@ function renderDetail() {
     <div class="d-sec">摘要</div>
     <div class="d-desc">${esc(r.description || '（暂无摘要）')}</div>
 
+    ${freshDetailHtml(r)}
     <div class="d-sec">标签</div>
     <div class="d-tags">${tags || '<span class="tag">无</span>'}</div>
 
@@ -1676,23 +1758,69 @@ async function load() {
   try {
     const res = await fetch('resources.json');
     const data = await res.json();
-    state.all = (data.resources || []).filter(r => !r.dead);   // 死链（仓库已删）不显示
+    state.mainAll = (data.resources || []).filter(r => !r.dead);   // 死链（仓库已删）不显示
+
+    // 第二个库「今日新鲜」：可能还没有（脚本第一次跑出内容之前不存在），缺了不算错
+    try {
+      const fres = await fetch('fresh.json');
+      if (fres.ok) {
+        const fdata = await fres.json();
+        state.freshAll = (fdata.resources || []).filter(r => !r.dead);
+      }
+    } catch (e) { /* 没有 fresh.json 就当空库 */ }
+
     loadFav();
 
-    document.getElementById('stat-total').textContent = state.all.length;
-    document.getElementById('stat-topic').textContent = new Set(state.all.map(r => r.topic).filter(Boolean)).size;
-    document.getElementById('stat-source').textContent = new Set(state.all.map(r => r.source).filter(Boolean)).size;
+    document.getElementById('stat-total').textContent = state.mainAll.length;
+    document.getElementById('stat-topic').textContent = new Set(state.mainAll.map(r => r.topic).filter(Boolean)).size;
+    document.getElementById('stat-source').textContent = new Set(state.mainAll.map(r => r.source).filter(Boolean)).size;
     document.getElementById('stat-updated').textContent = data.lastUpdated || '—';
+
+    // 「今日新鲜」标签上的数字：只标今天新进的，太多就只显示个角标
+    const badge = document.getElementById('fresh-badge');
+    const today = todayCN();
+    const todayCount = state.freshAll.filter(r => (r.added || '') === today).length;
+    if (todayCount > 0) { badge.textContent = todayCount; badge.style.display = 'inline-block'; }
+    else { badge.style.display = 'none'; }
 
     loadSettings();
     bindSort();
     bindFold();
     bindSettings();
+    bindLibTabs();
     syncSort();
     render();
   } catch (e) {
     document.getElementById('list').innerHTML = '<div class="empty">加载资源失败，请刷新重试</div>';
   }
+}
+
+// 北京时间的今天，格式 YYYY-MM-DD（和脚本写入的 added 一致）
+function todayCN() {
+  const d = new Date(Date.now() + 8 * 3600 * 1000);
+  return d.toISOString().slice(0, 10);
+}
+
+// 切换两个库
+function bindLibTabs() {
+  const tabs = document.querySelectorAll('#lib-tabs .lib-tab');
+  tabs.forEach(tab => {
+    tab.onclick = () => {
+      const lib = tab.dataset.lib;
+      if (lib === state.lib) return;
+      state.lib = lib;
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.lib === lib));
+      // 换库后筛选、随机、收藏视图都失效，回到干净状态
+      state.keyword = ''; state.form = ALL; state.topic = ALL; state.source = ALL; state.age = ALL;
+      state.favOnly = false;
+      exitRandom();
+      resetPaging();
+      const kw = document.getElementById('search');
+      if (kw) kw.value = '';
+      syncFavCount();
+      render();
+    };
+  });
 }
 
 initTheme();

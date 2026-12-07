@@ -55,10 +55,15 @@ AI_ENDPOINT = AI_BASE.rstrip("/") + "/chat/completions"
 AI_KEY_ENV = "AI_API_KEY"          # 仓库 Settings → Secrets 里加这个名字
 # 智谱免费档并发只有 1，且单次约 15~25 秒，必须串行、不能并发。
 AI_MIN_INTERVAL = 20.0             # 两次调用之间的间隔下限（秒）
-AI_MAX_INTERVAL = 120.0            # 撞限流后间隔上限（秒）
+AI_MAX_INTERVAL = 300.0            # 撞限流后间隔上限（秒）
 AI_TIMEOUT = 90                    # 单次调用超时（秒），免费档慢
-AI_MAX_RETRY = 2                   # 失败后重试次数（撞 429 限流时有用）
+AI_MAX_RETRY = 2                   # 一般失败后的重试次数（超时等）
+AI_MAX_RETRY_429 = 4               # 撞 429 拥堵时的重试次数。免费档的 429 是「大家都在用这个模型」，
+                                   # 属于共享拥堵而不是我们超额，等几分钟就好，所以多给几次机会
 AI_RETRY_BACKOFF = 30              # 重试前额外等待（秒）
+# 送审阶段的总时间预算（秒）。超了就停手，已经收进来的照样写进库。
+# 2026-12-07 实测拥堵时一轮要跑 40 分钟以上，不设上限可能白跑一整天。
+AI_RUN_BUDGET_SEC = 3600
 # 输出 token 上限。思考模式已关（见 ai_curate），这个值只用来容纳 JSON 正文。
 AI_MAX_TOKENS = 900
 
@@ -88,8 +93,25 @@ EXCLUDE_REPOS = {
     "godotengine/godot-demo-projects",
     "godotengine/godot-builds",
     "redot-engine/redot-engine",      # 引擎分支
+    # 通用游戏后端本体：不是 Godot 资源，只是「Godot 也能连」。
+    # 它配套的 Godot 客户端已经单独收录（heroiclabs/nakama-godot），收本体等于重复又跑题。
+    "heroiclabs/nakama",
 }
 EXCLUDE_NAME_RE = re.compile(r"^awesome-|^godot$", re.I)
+
+# 通用后端 / 服务器本体：这类项目是给所有引擎用的，Godot 只是它支持的一环。
+# 判定用「仓库名或描述自称是通用服务」+「主要语言不是 GDScript / C#」两个条件一起看，
+# 单看任一条都会误伤——比如 Monke-Net 名字里有 server，但它就是给 Godot 写的（C#）。
+GENERIC_BACKEND_RE = re.compile(
+    r"\bgame (server|backend)\b|\bbackend (server|service)\b|\bauthoritative server\b|"
+    r"\bmultiplayer (server|backend)\b|\bgame backend\b", re.I)
+GODOT_LANGS = {"gdscript", "c#", "csharp"}
+
+# Godot 专有痕迹：只有真的给 Godot 做过东西的仓库，README/描述里才会出现这些。
+# 通用工具（通用后端、通用 AI 编程工具）哪怕支持 Godot，也只会提一句「支持 Godot」，
+# 不会有插件目录、场景文件、GDScript 这些。
+GODOT_MARK_RE = re.compile(
+    r"addons/|plugin\.cfg|gdscript|\.gd\b|\.tscn\b|\.tres\b|gdextension|\.godot\b", re.I)
 
 # 同质内容太多会刷屏，按类别限额（每次运行）
 AI_TOOL_RE = re.compile(
@@ -101,11 +123,30 @@ GAME_RE = re.compile(
 BUCKET_CAPS = {"ai": 2, "game": 2}
 
 # ---------------- 每日限额（防止撞 AI 额度、也防止站里刷屏） ----------------
-MAX_NEW_PER_RUN = 10   # 一次运行最多新增几条
+MAX_NEW_PER_RUN = 15   # 一次运行最多新增几条
 # 一次运行最多送审几条给 AI。
 # 2026-12-06 实测：送审 15 条时全部撞限流，跑了 76 分钟后一条没收到、任务失败。
-# 免费档撑不住这个量，所以降到 5 条——宁可每天少收几条，也别把时间耗在限流重试上。
-MAX_AI_CALLS = 5
+# 当时降到 5 条。2026-12-07 查明那次失败的真凶其实不是限流，而是模型把 600 token
+# 全用在思考上、正式回答为空（已修，见 ai_curate 的 thinking 参数）。关掉思考后
+# 单次调用从 15~25 秒降到几秒，#10 送审 5 条 11 分钟跑完并全部正常返回。
+# 所以这里加量：送审 15 条、新增 15 条。撞限流时有自适应退避，撑得住。
+MAX_AI_CALLS = 15
+
+# ---------------- 第二个库：「今日新鲜」 ----------------
+# 主库（精选库）只收 AI 判为「精选」的内容；第二个库收「当天新建或更新、且 AI 判为尚可」
+# 的内容——够格但没到精选标准，不占主库名额，也不让它们淹没主库。
+# 另外有条硬规则：今天才新建的项目一律先进第二个库，不看 AI 打分（见 main 里的降档逻辑）。
+FRESH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fresh.json")
+FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」
+FRESH_MAX_PER_RUN = 12         # 第二个库每次最多收几条
+FRESH_KEEP_DAYS = 30           # 第二个库只保留最近多少天，旧的自动清掉
+
+# 精选库的硬门槛（不看 AI 怎么判，脚本自己卡）：
+#   star 少于 MAIN_MIN_STARS，或者项目存在还不到 MAIN_MIN_AGE_DAYS 天，一律降为「尚可」。
+# 理由：AI 判档位时偏宽，实测 15 条里 8 条给 5 分、0 条给 3 分，光靠它第二个库永远是空的。
+# star 门槛和「今天才新建」这两条是确定性的，所以第二个库一定收得到东西。
+MAIN_MIN_STARS = 100
+MAIN_MIN_AGE_DAYS = 30
 
 README_NAMES = ["README.md", "readme.md", "README.MD", "Readme.md", "README"]
 
@@ -160,20 +201,48 @@ _ai_interval = AI_MIN_INTERVAL
 # 最近一次 AI 给的判定理由（不收时打印出来，否则日志里只有「不收」两个字，没法排查）
 _ai_note = ""
 
+# 最近一次 AI 调用失败属于哪一类：
+#   congestion = 429 拥堵（共享免费额度被别人占满，等一会儿就好，不算接口坏）
+#   fatal      = 密钥错、端点没了、额度耗尽这类等也没用的错
+_ai_error_kind = ""
+
+
+def _set_ai_error_kind(kind):
+    global _ai_error_kind
+    _ai_error_kind = kind or ""
+
 
 def _set_ai_note(note):
     global _ai_note
     _ai_note = (note or "").strip()
 
 
-def http_get(url, timeout=30, headers=None):
+def http_get(url, timeout=30, headers=None, retries=2):
+    """带重试的 GET。
+
+    只重试网络层的错（握手失败、连接被中途掐断、读超时）。HTTP 错误码原样抛出去不重试——
+    死链巡检就是靠 404 的 HTTPError 判断「仓库没了」，重试没有意义。
+
+    2026-12-07 两次试跑都各有一条 GitHub 检索因为 SSL 连接被掐而整个失败，
+    那一条查询的候选就全丢了，所以这里补上重试。
+    """
     ctx = ssl.create_default_context()
     h = {"User-Agent": USER_AGENT}
     if headers:
         h.update(headers)
-    req = urllib.request.Request(url, headers=h)
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-        return resp.read()
+    last = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                return resp.read()
+        except urllib.error.HTTPError:
+            raise
+        except Exception as e:
+            last = e
+            if attempt < retries:
+                time.sleep(2 * (attempt + 1))
+    raise last
 
 
 def http_post_json(url, payload, timeout=60, headers=None):
@@ -434,6 +503,92 @@ def bucket_of(cand):
     return "other"
 
 
+def is_fresh(cand, hours=FRESH_WITHIN_HOURS):
+    """是不是「当天上传/更新」的内容。
+
+    三种来源的判定方式不同：
+      - GitHub 仓库：今天新建（created）或今天有推送（date = pushed_at）
+      - 插件库条目：插件库的 modify_date 在窗口内
+      - 官方资讯：RSS 的发布时间在窗口内
+    用「最近 N 小时」而不是「自然日」，避免跨时区把昨天的东西算进来。
+    """
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=hours)
+    for field in ("created", "date"):
+        dt = cand.get(field)
+        if isinstance(dt, datetime) and dt >= cutoff:
+            return True
+    return False
+
+
+def fresh_reason(cand):
+    """给「今日新鲜」条目标一句是新建还是更新，前端好显示。"""
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=FRESH_WITHIN_HOURS)
+    created = cand.get("created")
+    if isinstance(created, datetime) and created >= cutoff:
+        return "今日新建"
+    return "今日更新"
+
+
+def apply_main_gate(cand, tier, score, stars, stars_real, published):
+    """精选库硬门槛：star 太少、或项目太新，一律降为「尚可」。
+
+    不看 AI 怎么判，脚本自己卡——AI 判档位时偏宽（实测 15 条里 8 条给 5 分、0 条给 3 分），
+    光靠它第二个库永远是空的。降档后只有「当天新建或更新」才收，进第二个库。
+
+    返回 (档位, 评分, 是否当天新鲜, 降档原因)；没降档时原因为空字符串。
+    """
+    fresh = is_fresh(cand)
+    if tier != "精选":
+        return tier, score, fresh, ""
+
+    why = []
+    if stars_real and stars < MAIN_MIN_STARS:
+        why.append(f"star {stars} < {MAIN_MIN_STARS}")
+    if published:
+        pub_dt = parse_date(published)
+        if pub_dt:
+            age_days = (datetime.now(timezone.utc) - pub_dt).days
+            if age_days < MAIN_MIN_AGE_DAYS:
+                why.append(f"项目才存在 {age_days} 天")
+    if why:
+        return "尚可", min(score, 3), fresh, "、".join(why)
+    return tier, score, fresh, ""
+
+
+def is_godot_project(cand):
+    """仓库是不是「真的给 Godot 做过东西」，而不只是支持 Godot 的通用工具。
+
+    靠 AI 判这件事不可靠——它会给通用后端写出「Godot 开发必备」这种话。
+    所以用客观痕迹：主要语言是 GDScript / C#，或者 README、描述、标签里出现
+    addons/、plugin.cfg、.gd、.tscn、GDExtension 这类只有 Godot 项目才有的东西。
+    截断的 README 里找不到时，再抓一次全文找（走 raw 域名，不占 API 额度）。
+
+    这个闸门放在送审之前：挡住误收，也省下 AI 额度。
+    """
+    if (cand.get("language") or "").strip().lower() in GODOT_LANGS:
+        return True
+    blob = " ".join([
+        cand.get("readme") or "",
+        cand.get("desc") or "",
+        " ".join(cand.get("topics") or []),
+    ])
+    if GODOT_MARK_RE.search(blob):
+        return True
+    full_name = cand.get("full_name") or ""
+    if "/" not in full_name:
+        return True
+    owner, repo = full_name.split("/", 1)
+    full = fetch_readme(owner, repo, limit=30000)
+    if not full:
+        # README 抓不到（仓库没有 README，或网络没抓成功）就没有证据。
+        # 没证据就不做判断，交给 AI——宁可多送审一条，也不能把 godot-rust/gdext
+        # 这种 5000 多 star 的核心库因为 README 没抓到而误杀。
+        return True
+    return bool(GODOT_MARK_RE.search(full))
+
+
 def is_godot_related(it):
     """必须和 Godot 明确相关：名字、描述或标签里出现 godot。"""
     blob = " ".join([
@@ -486,6 +641,12 @@ def fetch_github_candidates(existing_urls):
                 continue
             if not is_godot_related(it):
                 continue
+            # 通用后端本体不收：自称是游戏服务器/后端，主要语言又不是 GDScript / C#，
+            # 说明它是给所有引擎用的通用服务，Godot 只是它支持的一环。
+            lang = (it.get("language") or "").strip().lower()
+            if GENERIC_BACKEND_RE.search(f"{it.get('name', '')} {it.get('description') or ''}") \
+                    and lang not in GODOT_LANGS:
+                continue
             pushed = parse_date(it.get("pushed_at", ""))
             if pushed is None or pushed < now - timedelta(days=GH_PUSHED_WITHIN_DAYS):
                 continue
@@ -529,6 +690,13 @@ def ai_curate(cand, topics, categories):
         "收录标准（宁缺毋滥）：只收真正对 Godot 开发者有价值的东西——成熟插件、有参考价值的开源工程、"
         "高质量教程、正式版发布或重大公告。跳过：内容空洞的个人练习、明显未完成且无说明的半成品、"
         "与 Godot 关系很弱的项目、纯广告。\n"
+        "特别提醒：只在仓库标签里挂了个 godot、但本身是通用工具（通用后端服务器、通用 AI 编程工具、"
+        "通用素材库等）的项目，不算 Godot 资源，不要收。\n"
+        "godotUsage 这一栏必须写出**在 Godot 里具体怎么装、怎么调用**——"
+        "用哪个插件 / 节点 / API、放在工程里哪个位置。只写「Godot 开发者必备」「对 Godot 有参考价值」"
+        "这类空话不算数，写空字符串。判断依据只能是原材料里真实出现过的内容，不许推测。\n"
+        "典型的不收：通用游戏后端 / 服务器本体（它是给所有引擎用的，Godot 只是能连上它；"
+        "如果它有专门的 Godot 客户端或插件，该收的是那个，不是本体）。\n"
         "写标题与介绍必须遵守：\n"
         "1. 标题写成「中文名（英文原名）」的形式，中文名要让人一眼看懂它是干什么的。\n"
         "2. 介绍用 2~4 句中文，说人话，别堆术语。\n"
@@ -538,7 +706,16 @@ def ai_curate(cand, topics, categories):
         "5. 介绍里不要出现 star 数量。\n"
         "6. 输出纯文本，不要 Markdown 标题、不要序号。\n"
         "主题必须从给定的主题列表里选最贴切的一个，形态必须从给定的形态列表里选一个，"
-        "tags 给 2~3 个简短中文标签（每个不超过 10 个字）。"
+        "tags 给 2~3 个简短中文标签（每个不超过 10 个字）。\n"
+        "还要给两个判断：\n"
+        "1. tier（档位），只能写「精选」或「尚可」两个字之一：\n"
+        "   精选 = 成熟可用、有真实用户群（GitHub star 150 以上、插件库被广泛使用）、"
+        "说明文档清楚、别人拿到就能上手用，而且已经存在 30 天以上。\n"
+        "   尚可 = 看得出来有价值，但规模小 / 刚起步 / 文档少 / 只对特定场景有用 / 还没人验证过。\n"
+        "   硬规则：GitHub star 少于 150、或者项目存在还不到 30 天，一律写「尚可」，不许写精选。\n"
+        "   判断要严：一天里真正称得上「精选」的只有少数几条。拿不准、证据不足就写「尚可」，"
+        "宁可低估不要高估。\n"
+        "2. score（1~5 的整数），必须和 tier 对上：精选给 4 或 5，尚可给 3。"
     )
 
     material = [f"来源类型：{cand['kind']}", f"原始标题：{cand['title']}", f"链接：{cand['url']}"]
@@ -567,7 +744,9 @@ def ai_curate(cand, topics, categories):
     user += f"\n\n可选主题（必须选其一）：{'、'.join(topics)}"
     user += f"\n可选形态（必须选其一）：{'、'.join(categories)}"
     user += "\n\n严格按下面的 JSON 格式返回，不要输出任何别的东西：\n"
-    user += '{"include": true/false, "reason": "一句话说明为什么收或不收（20 字以内）", '
+    user += '{"include": true/false, "tier": "精选"或"尚可", "score": 1到5的整数, '
+    user += '"godotUsage": "Godot 开发者具体怎么用它（说不出来就写空字符串）", '
+    user += '"reason": "一句话说明为什么收或不收（20 字以内）", '
     user += '"title": "中文名（英文原名）", "description": "中文介绍", '
     user += '"topic": "主题", "category": "形态", "tags": ["标签1", "标签2"]}'
 
@@ -593,7 +772,8 @@ def ai_curate(cand, topics, categories):
         time.sleep(gap)
 
     last_err = None
-    for attempt in range(AI_MAX_RETRY + 1):
+    _set_ai_error_kind("")
+    for attempt in range(AI_MAX_RETRY_429 + 1):
         _ai_last_call = time.time()
         try:
             resp = http_post_json(AI_ENDPOINT, payload, timeout=AI_TIMEOUT, headers={
@@ -618,25 +798,38 @@ def ai_curate(cand, topics, categories):
                 detail = e.read().decode("utf-8", "ignore")[:200]
             except Exception:
                 pass
-            if attempt < AI_MAX_RETRY and e.code in (429, 503):
-                wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
-                # 撞限流说明当前间隔太短，直接加倍
-                _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
-                print(f"  AI 限流(HTTP {e.code})，{wait:.0f} 秒后重试"
-                      f"（{attempt + 1}/{AI_MAX_RETRY}，下次间隔调为 {_ai_interval:.0f}s）"
-                      + (f"：{detail}" if detail else ""), flush=True)
-                time.sleep(wait)
-                continue
+            if e.code in (429, 503):
+                # 智谱免费档的 429 有两种：1305「该模型当前访问量过大」是共享拥堵，
+                # 等几分钟就好；1302/1303 那种是额度真用完了，等也没用。
+                quota_gone = ("1302" in detail) or ("1303" in detail) or ("额度" in detail)
+                if quota_gone:
+                    _set_ai_error_kind("fatal")
+                    print(f"  AI 额度用尽：HTTP {e.code} {detail}", flush=True)
+                    break
+                _set_ai_error_kind("congestion")
+                if attempt < AI_MAX_RETRY_429:
+                    wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
+                    # 撞限流说明当前间隔太短，直接加倍
+                    _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
+                    print(f"  AI 拥堵(HTTP {e.code})，{wait:.0f} 秒后重试"
+                          f"（{attempt + 1}/{AI_MAX_RETRY_429}，下次间隔调为 {_ai_interval:.0f}s）"
+                          + (f"：{detail}" if detail else ""), flush=True)
+                    time.sleep(wait)
+                    continue
+                print(f"  AI 拥堵重试 {AI_MAX_RETRY_429} 次仍失败：HTTP {e.code} {detail}", flush=True)
+                break
             # 400 多半是 thinking 这个参数服务端不认（比如换了别的模型）。
             # 去掉它再试一次，而不是整条候选作废。
             if e.code == 400 and payload.get("thinking"):
                 print("  服务端不接受 thinking 参数，去掉后重试", flush=True)
                 payload.pop("thinking", None)
                 continue
+            _set_ai_error_kind("fatal")
             print(f"  AI 调用失败：HTTP {e.code} {detail}", flush=True)
             break
         except Exception as e:
             last_err = e
+            _set_ai_error_kind("congestion")   # 超时、连接被掐都属于「等一会儿再试」
             if attempt < AI_MAX_RETRY and ("timed out" in str(e).lower() or "timeout" in str(e).lower()):
                 wait = AI_RETRY_BACKOFF * (attempt + 1)
                 print(f"  AI 超时，{wait} 秒后重试（{attempt + 1}/{AI_MAX_RETRY}）", flush=True)
@@ -663,6 +856,30 @@ def ai_curate(cand, topics, categories):
     note = (obj.get("reason") or "").strip()
     _set_ai_note(note)
 
+    # score：AI 给的 1~5 分。缺失或非法时按 3 分（还行）算，避免因格式小错丢条目。
+    try:
+        score = int(obj.get("score"))
+    except (TypeError, ValueError):
+        score = 3
+    score = max(1, min(5, score))
+
+    # tier：档位，决定这条进精选库还是进「今日新鲜」。
+    # 2026-12-07 实测：只让 AI 打 1~5 分时它几乎全给 5 分，第二个库一条都收不到。
+    # 所以改成让 AI 做「精选 / 尚可」二选一，并给了明确的判定标准；
+    # 分和档对不上时以档为准（档位才是分流的依据，分只是给人看的）。
+    tier = (obj.get("tier") or "").strip()
+    if tier not in ("精选", "尚可"):
+        tier = "精选" if score >= 4 else "尚可"
+    score = min(score, 3) if tier == "尚可" else max(score, 4)
+
+    # godotUsage：AI 必须说得出「Godot 开发者具体怎么用它」。
+    # 说不出来说明它只是个挂了 godot 标签的通用工具（通用后端、通用 AI 编程工具等），不收。
+    # 这是挡住 Nakama 那类误收的关键——只靠标签里有没有 godot 挡不住。
+    usage = (obj.get("godotUsage") or "").strip()
+    if not usage:
+        _set_ai_note((note + "；" if note else "") + "AI 说不出 Godot 怎么用它，按通用工具处理")
+        return None
+
     if not obj.get("include"):
         return None
     desc = (obj.get("description") or "").strip()
@@ -686,7 +903,8 @@ def ai_curate(cand, topics, categories):
     if not tags:
         tags = [{"news": "官方资讯", "asset": "官方插件库", "repo": "开源项目"}[cand["kind"]]]
 
-    return {"title": title, "description": desc, "topic": topic, "category": category, "tags": tags}
+    return {"title": title, "description": desc, "topic": topic, "category": category,
+            "tags": tags, "score": score, "tier": tier, "godotUsage": usage}
 
 
 # ============================================================
@@ -776,11 +994,30 @@ def main():
     existing_urls = {r.get("url", "").rstrip("/").lower() for r in resources}
     existing_ids = {r.get("id") for r in resources}
 
+    # 第二个库「今日新鲜」：读进来，顺手清掉超过保留期的旧条目
+    fresh_data = {"resources": [], "lastUpdated": ""}
+    if os.path.exists(FRESH_PATH):
+        try:
+            with open(FRESH_PATH, "r", encoding="utf-8") as f:
+                fresh_data = json.load(f)
+        except Exception as e:
+            print(f"fresh.json 读取失败，按空库处理：{type(e).__name__}: {e}", flush=True)
+    fresh_items = fresh_data.get("resources", [])
+    keep_cutoff = (datetime.now(CN_TZ) - timedelta(days=FRESH_KEEP_DAYS)).strftime("%Y-%m-%d")
+    before_prune = len(fresh_items)
+    fresh_items = [r for r in fresh_items if (r.get("added") or "") >= keep_cutoff]
+    if len(fresh_items) != before_prune:
+        print(f"「今日新鲜」清理过期条目：{before_prune} → {len(fresh_items)}", flush=True)
+    fresh_urls = {r.get("url", "").rstrip("/").lower() for r in fresh_items}
+    fresh_ids = {r.get("id") for r in fresh_items}
+    fresh_added = 0
+
     topics = sorted({r.get("topic") for r in resources if r.get("topic")})
     categories = sorted({r.get("category") for r in resources if r.get("category")})
 
     # ---- 0. 刷新 star ----
     print("== 刷新已有条目的 star ==", flush=True)
+    fresh_dead_changed = 0
     if dry_run:
         print("试跑模式：跳过 star 刷新（它要挨个查 200 多个仓库，很慢且和排查无关）", flush=True)
     else:
@@ -789,6 +1026,15 @@ def main():
             print(f"star / 发布时间 / 死链 有变化的条目：{n}", flush=True)
         except Exception as e:
             print(f"star 刷新整体失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
+        # 「今日新鲜」库同样要巡检：新鲜条目多是刚冒出来的新仓库，
+        # 删得比老项目快得多，不巡检就会在库里留一堆点进去 404 的死链接。
+        # refresh_stars 只查 starsReal 的条目，也就是 GitHub 仓库，插件库和资讯不受影响。
+        if fresh_items:
+            try:
+                fresh_dead_changed = refresh_stars(fresh_data)
+                print(f"「今日新鲜」库 star / 死链 有变化的条目：{fresh_dead_changed}", flush=True)
+            except Exception as e:
+                print(f"「今日新鲜」巡检失败（不影响新增）：{type(e).__name__}: {e}", flush=True)
 
     # ---- 1. 抓候选 ----
     print("== 抓取候选 ==", flush=True)
@@ -802,14 +1048,14 @@ def main():
         print(f"官方 RSS 抓取失败：{type(e).__name__}: {e}", flush=True)
 
     try:
-        assets = fetch_asset_candidates(existing_urls)
+        assets = fetch_asset_candidates(existing_urls | fresh_urls)
         print(f"Asset Library：{len(assets)} 条", flush=True)
         groups.append(assets)
     except Exception as e:
         print(f"Asset Library 抓取失败：{type(e).__name__}: {e}", flush=True)
 
     try:
-        repos = fetch_github_candidates(existing_urls)
+        repos = fetch_github_candidates(existing_urls | fresh_urls)
         print(f"GitHub 检索：{len(repos)} 条", flush=True)
         groups.append(repos)
     except Exception as e:
@@ -833,13 +1079,16 @@ def main():
     print("== AI 精选 ==", flush=True)
     added = 0
     ai_calls = 0
-    ai_errors = 0
+    ai_errors = 0        # 真·失败（密钥错、额度耗尽）连续计数
+    ai_congestion = 0    # 拥堵/超时导致整条候选没送成的次数
     ai_broken = False
     bucket_used = {}
+    ai_started = time.time()
 
     if ai_enabled and candidates:
         print(f"共 {len(candidates)} 条候选，最多送审 {MAX_AI_CALLS} 条、新增 {MAX_NEW_PER_RUN} 条", flush=True)
-        print(f"模型 {AI_MODEL}，免费档限流较严，串行调用，预计耗时 {MAX_AI_CALLS * 60 // 60} 分钟以上", flush=True)
+        print(f"模型 {AI_MODEL}，免费档限流较严，串行调用，预计耗时 {MAX_AI_CALLS * 60 // 60} 分钟以上"
+              f"（总时间预算 {AI_RUN_BUDGET_SEC // 60} 分钟）", flush=True)
 
     for cand in candidates:
         if added >= MAX_NEW_PER_RUN:
@@ -848,15 +1097,24 @@ def main():
         if ai_calls >= MAX_AI_CALLS:
             print(f"已达本次 AI 调用上限 {MAX_AI_CALLS} 次，停止", flush=True)
             break
-        # 单条失败已经重试过 2 次了，连续 3 条都失败才认定接口不可用。
-        # （限流是常态，不能撞一次就整轮放弃。）
+        # 时间预算：拥堵时一轮能跑 40 分钟以上，不设上限可能白跑一整天。
+        if time.time() - ai_started > AI_RUN_BUDGET_SEC:
+            print(f"送审已耗时 {AI_RUN_BUDGET_SEC // 60} 分钟，到时间预算，停止送审"
+                  f"（已收到的内容照常入库）", flush=True)
+            break
+        # 连续 3 条都是「等也没用」的错（密钥错、额度耗尽）才认定接口不可用。
+        # 拥堵和超时不算——那是共享免费额度被占满，等一会儿就好，不能撞一次就整轮放弃。
         if ai_errors >= 3:
-            print("AI 连续 3 条都失败，接口不可用，本次停止送审", flush=True)
+            print("AI 连续 3 条都失败（不是拥堵），接口不可用，本次停止送审", flush=True)
             ai_broken = True
+            break
+        if ai_congestion >= 5:
+            print(f"AI 连续 {ai_congestion} 条都因拥堵/超时没送成，本次停止送审"
+                  f"（已收到的内容照常入库）", flush=True)
             break
 
         key = cand["url"].rstrip("/").lower()
-        if key in existing_urls:
+        if key in existing_urls or key in fresh_urls:
             continue
 
         # 同类内容限额：AI 工具、游戏复刻这类容易刷屏的，每次最多收几条
@@ -888,16 +1146,31 @@ def main():
             owner, repo = cand["full_name"].split("/", 1)
             cand["readme"] = fetch_readme(owner, repo)
 
+        # 通用工具挡在送审之前：仓库里找不到任何 Godot 专有痕迹，就不浪费 AI 额度了
+        if cand["kind"] == "repo" and not is_godot_project(cand):
+            print(f"  - 不收(仓库里没有 Godot 专有痕迹，疑似通用工具): {cand['title']}", flush=True)
+            continue
+
         ai_calls += 1
         result = ai_curate(cand, topics, categories)
         if result == "ERROR":
-            ai_errors += 1
+            # 拥堵/超时不算接口坏：只记次数，不触发「连续失败就整轮放弃」。
+            # 真·失败（密钥错、额度耗尽）才累加 ai_errors。
+            if _ai_error_kind == "fatal":
+                ai_errors += 1
+            else:
+                ai_congestion += 1
             continue
         ai_errors = 0
+        ai_congestion = 0
         if not result:
             note = f" —— {_ai_note}" if _ai_note else ""
             print(f"  - 不收(AI判定): {cand['title']}{note}", flush=True)
             continue
+
+        score = result.get("score", 3)
+        tier = result.get("tier", "尚可")
+        fresh = is_fresh(cand)
 
         # ---- 3. 生成条目 ----
         published = ""   # 项目本身的发布时间（北京时间日期）
@@ -923,9 +1196,6 @@ def main():
             stars, stars_real, source = 0, False, "官方"
             published = cn_date(cand.get("date"))   # RSS 的发布时间
 
-        if new_id in existing_ids:
-            new_id = f"{new_id}-{len(existing_ids)}"
-
         entry = {
             "id": new_id,
             "title": result["title"],
@@ -942,12 +1212,50 @@ def main():
             "source": source,
             "topic": result["topic"],
         }
+
+        # ---- 精选库硬门槛：star 太少、或项目太新，一律降为「尚可」----
+        tier, score, fresh, why = apply_main_gate(cand, tier, score, stars, stars_real, published)
+        if why:
+            print(f"  · 降档({why})，不够精选库门槛: {cand['title']}", flush=True)
+
+        # ---- 分流 ----
+        # 当天新建或更新的：评估通过（AI 说要收、说得出怎么用）就进「今日新鲜」，
+        # 不再要求 AI 判「尚可」——它判档位偏宽，光靠这个第二个库会一直是空的。
+        # 不是当天的：只有「精选」且过了硬门槛才进精选库，其余丢掉。
+        if fresh:
+            if fresh_added >= FRESH_MAX_PER_RUN:
+                print(f"  - 跳过(「今日新鲜」已达上限 {FRESH_MAX_PER_RUN}): {cand['title']}", flush=True)
+                continue
+            fid = new_id if new_id not in fresh_ids else f"{new_id}-{len(fresh_ids)}"
+            fentry = dict(entry)
+            fentry["id"] = fid
+            fentry["score"] = score
+            fentry["tier"] = tier
+            fentry["freshType"] = fresh_reason(cand)   # 今日新建 / 今日更新
+            fentry["godotUsage"] = result.get("godotUsage", "")
+            fentry["aiReason"] = _ai_note or ""
+            fresh_items.append(fentry)
+            fresh_urls.add(key)
+            fresh_ids.add(fid)
+            fresh_added += 1
+            print(f"  + 今日新鲜({fentry['freshType']} / 评分 {score}): {fentry['title']}  [{fentry['topic']}]", flush=True)
+            print(f"     介绍: {fentry['description']}", flush=True)
+            continue
+
+        if tier != "精选":
+            print(f"  - 不收(尚可，且不是当天上传/更新): {cand['title']}", flush=True)
+            continue
+
+        if new_id in existing_ids:
+            new_id = f"{new_id}-{len(existing_ids)}"
+        entry["id"] = new_id
+
         resources.append(entry)
         existing_urls.add(key)
         existing_ids.add(new_id)
         bucket_used[b] = bucket_used.get(b, 0) + 1
         added += 1
-        print(f"  + 收录: {entry['title']}  [{entry['topic']} / {entry['source']}]", flush=True)
+        print(f"  + 收录(精选 / 评分 {score}): {entry['title']}  [{entry['topic']} / {entry['source']}]", flush=True)
         print(f"     介绍: {entry['description']}", flush=True)
         if _ai_note:
             print(f"     理由: {_ai_note}", flush=True)
@@ -955,20 +1263,33 @@ def main():
     data["resources"] = resources
     data["lastUpdated"] = today_cn()
 
+    fresh_data["resources"] = fresh_items
+    fresh_data["lastUpdated"] = today_cn()
+
     if dry_run:
         print("【试跑模式】以下内容本该写进 resources.json，但没有写：", flush=True)
         for e in resources[len(resources) - added:]:
             print(f"  · {e['title']}  [{e['topic']} / {e['source']}]  {e['url']}", flush=True)
+        print("【试跑模式】以下内容本该写进 fresh.json，但没有写：", flush=True)
+        for e in fresh_items[len(fresh_items) - fresh_added:]:
+            print(f"  · {e['title']}  [{e['freshType']} / 评分 {e['score']}]  {e['url']}", flush=True)
     else:
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
+        # 第二个库只在有变动时才写，避免每天产生无意义的空提交
+        if (fresh_added or fresh_dead_changed or len(fresh_items) != before_prune
+                or not os.path.exists(FRESH_PATH)):
+            with open(FRESH_PATH, "w", encoding="utf-8") as f:
+                json.dump(fresh_data, f, ensure_ascii=False, indent=2)
 
-    print(f"完成：新增 {added} 条，AI 调用 {ai_calls} 次，现有 {len(resources)} 条，"
-          f"lastUpdated={data['lastUpdated']}", flush=True)
+    print(f"完成：主库新增 {added} 条，「今日新鲜」新增 {fresh_added} 条（库内 {len(fresh_items)} 条），"
+          f"AI 调用 {ai_calls} 次（其中 {ai_congestion} 次因拥堵/超时没送成），"
+          f"主库现有 {len(resources)} 条，lastUpdated={data['lastUpdated']}", flush=True)
 
     # AI 全程调不通（端点失效、额度耗尽等）时让任务显式失败，
     # 否则 Actions 会显示绿色成功，但你以为收录到了内容，其实一条都没收到。
-    if ai_broken and added == 0:
+    # 纯拥堵不算错：那是免费档被大家占满，今天没收成明天再来。
+    if ai_broken and added == 0 and fresh_added == 0:
         print("错误：AI 接口不可用，本次没有收录任何内容", flush=True)
         sys.exit(1)
 

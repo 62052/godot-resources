@@ -38,7 +38,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add resources.json
+          # fresh.json 是第二个库，脚本第一次跑出内容之前不存在。
+          # 直接 git add 一个不存在的文件会让整步失败、连 resources.json 都不提交，
+          # 所以用 git add -A（不存在的路径自动忽略）+ 容错。
+          git add -A resources.json fresh.json || git add -A resources.json
           if git diff --cached --quiet; then
             echo "没有新内容，跳过提交"
           else
