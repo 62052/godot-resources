@@ -23,7 +23,17 @@
     "https://github.com/el4cteo/godot-skills": "2026-12-07",
     "https://github.com/maaack/godot-game-template": "2026-12-07",
     "https://github.com/youichi-uda/godot-mcp-pro": "2026-12-07",
-    "https://github.com/francosae/maneki-vfx": "2026-12-07"
+    "https://github.com/francosae/maneki-vfx": "2026-12-07",
+    "https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out": "2026-12-08",
+    "https://godotshaders.com/shader/depth_texture-coordinate": "2026-12-08",
+    "https://godotshaders.com/shader/fireflies-shader-blinking-lights-no-particles": "2026-12-08",
+    "https://godotshaders.com/shader/level-up-light-shader-rising-rings-and-sparkles": "2026-12-08",
+    "https://github.com/cratercrash/godot-orchestrator": "2026-12-08",
+    "https://godotshaders.com/shader/smoke-shader-rising-column-on-one-quad": "2026-12-08",
+    "https://godotshaders.com/shader/voxel-terrain": "2026-12-08",
+    "https://godotshaders.com/shader/squiggle-paper-cut-out-shader": "2026-12-08",
+    "https://github.com/viniciusgerevini/godot-aseprite-wizard": "2026-12-08",
+    "https://godotshaders.com/shader/raymarch-terrain": "2026-12-08"
   },
-  "lastStarRefresh": "2026-12-07"
+  "lastStarRefresh": "2026-12-08"
 }
