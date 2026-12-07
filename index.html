@@ -216,6 +216,11 @@
     display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px;
     border: 1px solid var(--border); color: var(--muted);
   }
+  /* NSFW 标记：跟其它标记一样直接摆在卡片上，不藏。打开了开关的人本来就该看到它 */
+  .nsfw-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px;
+    border: 1px solid #e5484d; color: #e5484d; font-weight: 600;
+  }
 
   /* ---- 收藏 ---- */
   .fav-btn {
@@ -276,6 +281,17 @@
   }
   .set-input:focus { border-color: var(--accent); }
   .set-warn { font-size: 12px; color: var(--gold); margin-top: 8px; min-height: 18px; }
+  /* ---- NSFW 开关的确认弹窗 ---- */
+  .nsfw-warn-box {
+    border: 1px solid #e5484d; border-radius: 10px; padding: 14px 16px;
+    background: rgba(229,72,77,.08); font-size: 13px; line-height: 1.8; color: var(--text);
+  }
+  .nsfw-warn-box b { color: #e5484d; }
+  .nsfw-warn-box p + p { margin-top: 10px; }
+  .nsfw-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .nsfw-actions .mini-btn { padding: 10px; font-size: 13px; }
+  .mini-btn.danger { border-color: #e5484d; color: #e5484d; }
+  .mini-btn.danger:hover { background: rgba(229,72,77,.12); color: #e5484d; }
   .mini-btn {
     flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--text);
     font-size: 12px; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: all .12s;
@@ -716,6 +732,32 @@
       <div class="set-warn" id="set-warn"></div>
       <div class="set-hint">最低 4 条。滚动方式下，每滑到底就再加载这么多条；切换方式下，每页显示这么多条。设置会记住，下次打开还是这样。</div>
     </div>
+    <div class="set-item">
+      <div class="set-label">显示 NSFW 内容</div>
+      <div class="seg" id="set-nsfw">
+        <button data-nsfw="off">不显示</button>
+        <button data-nsfw="on">显示</button>
+      </div>
+      <div class="set-hint" id="set-nsfw-hint"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 打开「显示 NSFW」前的确认弹窗：必须先看提醒和免责声明，点「我已成年」才真的打开 -->
+<div class="modal-mask" id="nsfw-mask">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>确认显示 NSFW 内容</h2>
+      <button class="modal-close" id="nsfw-close">✕</button>
+    </div>
+    <div class="nsfw-warn-box">
+      <p><b>提醒：</b>打开后，站内会显示被来源标记为成人内容（NSFW）的资源，其中可能包含血腥、暴力、性暗示或其他不适合未成年人浏览的内容。</p>
+      <p><b>免责声明：</b>本站只是内容聚合与导航站，这些资源来自 Reddit 等第三方社区，NSFW 标记由原作者或社区给出，本站无法逐一核实其真实内容。<b>如果您未满 18 周岁，请不要打开此选项。</b>您自行选择浏览这些内容，由此产生的任何后果本站不承担责任。</p>
+    </div>
+    <div class="nsfw-actions">
+      <button class="mini-btn" id="nsfw-cancel">取消，保持不显示</button>
+      <button class="mini-btn danger" id="nsfw-confirm">我已成年，显示</button>
+    </div>
   </div>
 </div>
 
@@ -768,6 +810,9 @@ const state = {
   randomIds: null,    // 随机模式：抽中的一批 id；null 表示没在随机模式
   mode: 'scroll',     // 滚动（滑到底加载）| pager（底下换页）
   pageSize: 10,       // 单次显示上限，最低 4
+  // NSFW 默认不显示：收不收是内容质量问题，看不看是用户自己的选择。
+  // 打开要过确认弹窗（提醒 + 免责声明），设置会记住。
+  showNsfw: false,
   page: 1,            // 切换方式下当前第几页
   shown: 10,          // 滚动方式下当前已显示多少条
   sortKey: 'date',    // date | stars
@@ -816,13 +861,17 @@ function loadSettings() {
     const o = JSON.parse(localStorage.getItem(SET_KEY) || '{}');
     if (o.mode === 'scroll' || o.mode === 'pager') state.mode = o.mode;
     if (o.pageSize != null) state.pageSize = clampPageSize(o.pageSize);
+    // 只认布尔真：存了别的值（'false' 字符串、1 之类）都当没开
+    state.showNsfw = o.showNsfw === true;
   } catch (e) {}
   state.shown = state.pageSize;
   state.page = 1;
 }
 function saveSettings() {
   try {
-    localStorage.setItem(SET_KEY, JSON.stringify({ mode: state.mode, pageSize: state.pageSize }));
+    localStorage.setItem(SET_KEY, JSON.stringify({
+      mode: state.mode, pageSize: state.pageSize, showNsfw: state.showNsfw,
+    }));
   } catch (e) {}
 }
 
@@ -969,7 +1018,10 @@ function matches(r, except) {
   const q = state.keyword.toLowerCase();
   const hay = (r.title + ' ' + (r.description || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
   const okKw = !q || hay.includes(q);
-  return okForm && okTopic && okSource && okAge && okFav && okKw;
+  // NSFW 这一条不跟 except 走：except 是「算某个筛选项的计数时先忽略它自己这一维」，
+  // NSFW 不是筛选维度而是总开关——关了就是关了，侧栏计数也不该把它算进去。
+  const okNsfw = state.showNsfw || !r.nsfw;
+  return okForm && okTopic && okSource && okAge && okFav && okKw && okNsfw;
 }
 
 // ===== 左栏筛选 =====
@@ -1115,13 +1167,17 @@ function cardHtml(r) {
   const archBadge = isArchLib && r.archiveReason
     ? `<span class="score-tag" title="${esc(r.archiveReason)}">${esc(r.archiveReason)}</span>`
     : '';
+  // NSFW 标记：能出现在列表里说明用户已经打开开关了，直接标出来，不藏
+  const nsfwBadge = r.nsfw
+    ? `<span class="nsfw-tag" title="来源（Reddit 等社区）把这条标成了成人内容">NSFW</span>`
+    : '';
   return `
     <div class="card ${r.id === state.selectedId ? 'selected' : ''}" data-id="${esc(r.id)}">
       <div class="top">
         <span class="cat">${esc(r.topic || '')}</span>
         <span class="form-badge">${esc(r.category || '')}</span>
         <span class="src">${esc(r.source || '')}</span>
-        ${freshBadge}${scoreBadge}${archBadge}
+        ${nsfwBadge}${freshBadge}${scoreBadge}${archBadge}
       </div>
       <h3>${esc(r.title)}</h3>
       <div class="desc">${esc(r.description || '')}</div>
@@ -1139,9 +1195,12 @@ function render() {
   const random = !!state.randomIds;
   let list;
   if (random) {
-    // 随机模式：不管筛选、不管排序，就按抽出来的顺序排
+    // 随机模式：不管筛选、不管排序，就按抽出来的顺序排。
+    // 但 NSFW 开关还是得认：可能先抽了一批、之后又把开关关掉了。
     const byId = new Map(state.all.map(r => [r.id, r]));
-    list = state.randomIds.map(id => byId.get(id)).filter(Boolean);
+    list = state.randomIds
+      .map(id => byId.get(id))
+      .filter(r => r && (state.showNsfw || !r.nsfw));
   } else {
     list = state.all.filter(r => matches(r, null));
     list.sort((a, b) => {
@@ -1175,9 +1234,13 @@ function render() {
 
   const box = document.getElementById('list');
   const empty = document.getElementById('empty');
+  // 「共 N 条」的分母不能直接用 state.all.length：关了 NSFW 开关时那里面还藏着
+  // 几条不该给用户看到的，算进去会显示成「筛出 2 条 / 共 3 条」——用户一个筛选都没设，
+  // 看着就像出了 bug。所以分母也要过一遍 NSFW 闸门。
+  const poolTotal = state.all.filter(r => state.showNsfw || !r.nsfw).length;
   document.getElementById('result-count').textContent = random
-    ? `随机 ${total} 条 / 共 ${state.all.length} 条`
-    : (total === state.all.length ? `共 ${total} 条` : `筛出 ${total} 条 / 共 ${state.all.length} 条`);
+    ? `随机 ${total} 条 / 共 ${poolTotal} 条`
+    : (total === poolTotal ? `共 ${total} 条` : `筛出 ${total} 条 / 共 ${poolTotal} 条`);
 
   if (!total) {
     box.innerHTML = '';
@@ -1636,6 +1699,10 @@ const MODE_HINT = {
   scroll: '滚动：往下滑，滑到底自动加载下一批，不用点任何按钮。适合随便逛。',
   pager: '切换：列表底下有页码和「上一页 / 下一页」，一次只看一页。适合找特定东西。',
 };
+const NSFW_HINT = {
+  off: '默认不显示被来源标为成人内容（NSFW）的资源。打开时会先弹提醒和免责声明，确认后才生效。',
+  on: '正在显示 NSFW 内容，卡片上带红色「NSFW」标记的就是。随时可以关掉。',
+};
 
 function openSet() {
   syncSetUI();
@@ -1653,6 +1720,9 @@ function syncSetUI() {
   document.getElementById('set-mode-hint').textContent = MODE_HINT[state.mode] || '';
   document.getElementById('set-size').value = state.pageSize;
   document.getElementById('set-warn').textContent = '';
+  document.querySelectorAll('#set-nsfw button').forEach(b =>
+    b.classList.toggle('active', (b.dataset.nsfw === 'on') === state.showNsfw));
+  document.getElementById('set-nsfw-hint').textContent = NSFW_HINT[state.showNsfw ? 'on' : 'off'];
 }
 
 function applyPageSize(raw) {
@@ -1706,6 +1776,59 @@ function bindSettings() {
     applyPageSize(state.pageSize + 1);
     syncSetUI();
   });
+
+  bindNsfw();
+}
+
+// ===== NSFW 开关 =====
+// 关 → 开 必须先过确认弹窗（提醒 + 免责声明），点「我已成年」才生效；
+// 开 → 关 直接关，不用再问一遍。
+const nsfwMask = document.getElementById('nsfw-mask');
+
+function openNsfwConfirm() {
+  nsfwMask.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeNsfwConfirm() {
+  nsfwMask.classList.remove('show');
+  // 设置弹窗通常还开着，这时别把页面滚动解锁了
+  if (!setMask.classList.contains('show')) document.body.style.overflow = '';
+  syncSetUI();
+}
+
+function setShowNsfw(v) {
+  if (state.showNsfw === v) return;
+  state.showNsfw = v;
+  saveSettings();
+  // 开关变了：侧栏计数、列表、当前选中项都得重算。
+  // 侧栏计数不跟着 render() 走（render 只管列表），所以这里要单独重建一次。
+  buildFilters();
+  resetPaging();
+  syncSetUI();
+  render();
+}
+
+function bindNsfw() {
+  document.querySelectorAll('#set-nsfw button').forEach(b => {
+    b.addEventListener('click', () => {
+      const want = b.dataset.nsfw === 'on';
+      if (want === state.showNsfw) return;
+      if (want) {
+        openNsfwConfirm();       // 打开要先确认
+      } else {
+        setShowNsfw(false);      // 关闭直接生效
+      }
+    });
+  });
+
+  document.getElementById('nsfw-confirm').addEventListener('click', () => {
+    nsfwMask.classList.remove('show');
+    setShowNsfw(true);
+  });
+  // 取消 / 关弹窗 / 点遮罩：都只是放弃这次打开，开关保持原样
+  document.getElementById('nsfw-cancel').addEventListener('click', closeNsfwConfirm);
+  document.getElementById('nsfw-close').addEventListener('click', closeNsfwConfirm);
+  nsfwMask.addEventListener('click', (e) => { if (e.target === nsfwMask) closeNsfwConfirm(); });
 }
 
 // ===== 随机：不管筛选，从全站换一批 =====
@@ -1718,7 +1841,9 @@ function exitRandom() {
 }
 
 function pickRandomBatch() {
-  const pool = state.all.slice();
+  // 随机模式不走 matches()，所以 NSFW 得在这里单独挡一道，
+  // 否则关了开关还能被随机抽出来。
+  const pool = state.all.filter(r => state.showNsfw || !r.nsfw);
   // Fisher–Yates 洗牌后取前 N 条；不足 N 条就全取
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

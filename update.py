@@ -963,9 +963,12 @@ def fetch_reddit_candidates(existing_urls):
     seen = set()
     for child in (data.get("data") or {}).get("children") or []:
         d = child.get("data") or {}
-        if d.get("over_18") or d.get("stickied"):
+        # 置顶帖是版规 / 每周讨论串，不是资源。
+        # NSFW 不在这里挡：2026-12-07 改成「照收，但默认不显示」——收不收是内容质量问题，
+        # 看不看是用户自己的选择，替用户决定不合适。标记带进条目，由前端设置里的
+        # 「显示 NSFW 内容」开关控制（默认关，打开要过提醒和免责声明）。
+        if d.get("stickied"):
             continue
-        # 置顶帖是版规 / 每周讨论串，不是资源
         url = (d.get("url_overridden_by_dest") or d.get("url") or "").strip()
         if not _reddit_link_ok(url):
             continue
@@ -998,6 +1001,8 @@ def fetch_reddit_candidates(existing_urls):
             "bucket": "reddit",
             # 留着分数让 AI 参考热度： upvotes 高的项目通常更值得收
             "ups": int(d.get("ups") or 0),
+            # Reddit 的成人内容标记。前端默认隐藏，用户在设置里打开才显示。
+            "nsfw": bool(d.get("over_18")),
         })
         if len(out) >= REDDIT_MAX_PER_RUN:
             break
@@ -1032,6 +1037,8 @@ def ai_curate(cand, topics, categories):
         "4. 原材料里没提到的要素，绝对不要编造。不确定就不写。\n"
         "5. 介绍里不要出现 star 数量。\n"
         "6. 输出纯文本，不要 Markdown 标题、不要序号。\n"
+        "7. 如果原材料标了 NSFW（成人内容），介绍只写它是什么、怎么用，"
+        "不写露骨细节、不复述成人内容本身。是否显示由用户在站点设置里自己决定。\n"
         "主题必须从给定的主题列表里选最贴切的一个，形态必须从给定的形态列表里选一个，"
         "tags 给 2~3 个简短中文标签（每个不超过 10 个字）。\n"
         "还要给两个判断：\n"
@@ -1064,6 +1071,8 @@ def ai_curate(cand, topics, categories):
         material.append(f"仓库标签：{', '.join(cand['topics'][:8])}")
     if cand.get("desc"):
         material.append(f"原始描述：{cand['desc']}")
+    if cand.get("nsfw"):
+        material.append("内容标记：NSFW（成人内容）。介绍只描述它是什么、怎么用，不写露骨细节。")
     if cand.get("readme"):
         material.append(f"README 节选：\n{cand['readme']}")
 
@@ -1749,6 +1758,11 @@ def main():
         entry["tier"] = tier
         entry["godotUsage"] = result.get("godotUsage", "")
         entry["aiReason"] = _ai_note or ""
+
+        # NSFW 标记只在为真时才写：存量 216 条没有这个字段，只在真的时候写，
+        # 就不会给它们凭空加上一个「NSFW」标记。
+        if cand.get("nsfw"):
+            entry["nsfw"] = True
 
         # ---- 分流 ----
         # 进「今日新鲜」的条件是「新」：要么 24 小时内新建/更新，要么是存在还不到
