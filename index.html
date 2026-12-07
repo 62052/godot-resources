@@ -885,7 +885,10 @@ function starHtml(r) {
   return '';
 }
 
-// 「今日新鲜」库条目的详情补充：AI 评分、怎么用、为什么没进精选库
+// 条目的详情补充：AI 评分、怎么用、AI 的判断。
+// 三个库都要显示——AI 写好的「怎么用」是它判定该收的依据，以前只有「今日新鲜」显示，
+// 精选库条目虽然也有（从新鲜库晋升上来的）却因为 state.lib 判断被整段跳过，白扔了。
+// 2026-12-07 起写入端对两个库都写这四个字段，老条目没有就靠 if 跳过，不会显示空栏。
 function freshDetailHtml(r) {
   if (state.lib === 'archived') {
     // 归档条目最重要的是「为什么没达标」，让人能回头判断这个决定对不对
@@ -904,11 +907,14 @@ function freshDetailHtml(r) {
     }
     return parts.join('\n');
   }
-  if (state.lib !== 'fresh') return '';
   const parts = [];
   if (r.score) {
+    // 新鲜库的分数要提醒「还没经过时间检验」；精选库是已经过了门槛的，不用这句
+    const note = state.lib === 'fresh'
+      ? '（新项目，还没经过时间检验）'
+      : '';
     parts.push(`<div class="d-sec">AI 评估</div>
-    <div class="d-desc">评分 ${esc(r.score)} / 5${r.freshType ? ` · ${esc(r.freshType)}` : ''}</div>`);
+    <div class="d-desc">评分 ${esc(r.score)} / 5${r.freshType ? ` · ${esc(r.freshType)}` : ''}${note}</div>`);
   }
   if (r.godotUsage) {
     parts.push(`<div class="d-sec">怎么用</div>

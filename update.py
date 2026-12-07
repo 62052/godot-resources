@@ -1457,6 +1457,16 @@ def main():
         if why:
             print(f"  · 降档({why})，不够精选库门槛: {cand['title']}", flush=True)
 
+        # ---- AI 的评估结果写进条目本身（两个库都写）----
+        # 以前只在「今日新鲜」的条目上写 score/tier/godotUsage/aiReason，直接进精选库的条目
+        # 把 AI 写好的「怎么用」和判断理由全扔了；而且从新鲜库晋升上来的条目因为是整条复制
+        # 反而带着这些字段，同一个库里两种规格。2026-12-07 统一成：先写进 entry，
+        # 下面分流时不用再各自补一遍。
+        entry["score"] = score
+        entry["tier"] = tier
+        entry["godotUsage"] = result.get("godotUsage", "")
+        entry["aiReason"] = _ai_note or ""
+
         # ---- 分流 ----
         # 进「今日新鲜」的条件是「新」：要么 24 小时内新建/更新，要么是存在还不到
         # FRESH_YOUNG_DAYS 天的新项目（不管 star 多少——新项目 star 天然少，用 star 卡
@@ -1470,13 +1480,9 @@ def main():
             fid = new_id if new_id not in fresh_ids else f"{new_id}-{len(fresh_ids)}"
             fentry = dict(entry)
             fentry["id"] = fid
-            fentry["score"] = score
-            fentry["tier"] = tier
             # 标题里那句标记：24 小时内新建叫「今日新建」，24 小时内更新叫「今日更新」，
             # 只是「年轻」但今天没动静的叫「新项目·观察中」
             fentry["freshType"] = fresh_reason(cand) if fresh else "新项目·观察中"
-            fentry["godotUsage"] = result.get("godotUsage", "")
-            fentry["aiReason"] = _ai_note or ""
             fresh_items.append(fentry)
             fresh_urls.add(key)
             fresh_ids.add(fid)
