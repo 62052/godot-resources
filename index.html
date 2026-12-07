@@ -573,7 +573,8 @@
         <button class="filter-toggle" id="filter-toggle">☰ 筛选</button>
         <div class="lib-tabs" id="lib-tabs">
           <button class="lib-tab active" data-lib="main" title="AI 判为「精选」的内容">精选库</button>
-          <button class="lib-tab" data-lib="fresh" title="当天（24 小时内）新建或更新、AI 评估通过的内容">今日新鲜<span class="lib-badge" id="fresh-badge" style="display:none;"></span></button>
+          <button class="lib-tab" data-lib="fresh" title="新项目的观察期：存在不到 30 天，或 24 小时内新建/更新的内容">今日新鲜<span class="lib-badge" id="fresh-badge" style="display:none;"></span></button>
+          <button class="lib-tab" data-lib="archived" title="在新鲜库观察 7 天没达标的：star 不够或不再更新">已归档</button>
         </div>
         <span class="result-count" id="result-count"></span>
         <button class="reset-btn" id="reset-btn">重置筛选</button>
@@ -642,7 +643,7 @@
     </div>
     <div class="help-item">
       <div class="ico">🌱</div>
-      <div class="txt"><h4>两个库：精选库 / 今日新鲜</h4><p>列表上方有两个标签。<b>精选库</b>收的是已经成熟、经过时间检验的项目：要有真实用户群（GitHub 100 star 以上）、已经存在 30 天以上，并且 AI 判它够得上「精选」。<b>今日新鲜</b>是另一个库，收「当天（24 小时内）新建或更新」、并且 AI 评估通过的项目——这些是今天的动态，可能还很小、还没人验证过，所以不占精选库的名额，也不淹没它。今日新鲜只保留最近 30 天，超期自动清掉。标签上的数字是今天新进了几条。切换库时左边的筛选会重置。</p></div>
+      <div class="txt"><h4>三个库：精选库 / 今日新鲜 / 已归档</h4><p>列表上方有三个标签。<b>精选库</b>收已经成熟、经过时间检验的项目：要有真实用户群（GitHub 100 star 以上）、已经存在 30 天以上，并且 AI 判它够得上「精选」。<b>今日新鲜</b>是新项目的观察期：存在不到 30 天的项目不管 star 多少都收（刚起步的项目 star 天然少，用 star 卡它们等于不让它们进来），24 小时内新建或更新的也收。<b>已归档</b>是新鲜库里的项目观察 7 天后没达标的——star 涨不到 100、或者不再更新了——移到这里并标上原因，留 90 天，方便你回头看当时为什么没收。观察期满达标（star 够、还在更新）的会直接升进精选库。切换库时左边的筛选会重置。</p></div>
     </div>
     <div class="help-item">
       <div class="ico">▤</div>
@@ -744,13 +745,19 @@
 
 <script>
 const state = {
-  // 两个库：mainAll 是精选库（成熟、过了硬门槛），freshAll 是「今日新鲜」（当天新建/更新、AI 评估通过）。
+  // 三个库：mainAll 精选库（成熟、过了硬门槛）、freshAll「今日新鲜」（新项目观察期）、
+  // archivedAll「已归档」（新鲜库到期没达标的，留着能查为什么没收）。
   // all 是个 getter，跟着 lib 走，这样下面所有用 state.all 的筛选、排序、渲染代码
-  // 不用改一行就能在两个库上都工作。
+  // 不用改一行就能在三个库上都工作。
   mainAll: [],
   freshAll: [],
-  lib: 'main',         // 当前看哪个库：main 精选库 | fresh 今日新鲜
-  get all() { return this.lib === 'fresh' ? this.freshAll : this.mainAll; },
+  archivedAll: [],
+  lib: 'main',         // 当前看哪个库：main 精选库 | fresh 今日新鲜 | archived 已归档
+  get all() {
+    if (this.lib === 'fresh') return this.freshAll;
+    if (this.lib === 'archived') return this.archivedAll;
+    return this.mainAll;
+  },
   set all(v) { this.mainAll = v; },
   keyword: '',
   form: '全部',       // 形态
@@ -880,6 +887,23 @@ function starHtml(r) {
 
 // 「今日新鲜」库条目的详情补充：AI 评分、怎么用、为什么没进精选库
 function freshDetailHtml(r) {
+  if (state.lib === 'archived') {
+    // 归档条目最重要的是「为什么没达标」，让人能回头判断这个决定对不对
+    const parts = [];
+    if (r.archiveReason) {
+      parts.push(`<div class="d-sec">为什么归档</div>
+      <div class="d-desc">${esc(r.archiveReason)}</div>`);
+    }
+    if (r.archivedAt) {
+      parts.push(`<div class="d-sec">归档时间</div>
+      <div class="d-desc">${esc(r.archivedAt)}</div>`);
+    }
+    if (r.godotUsage) {
+      parts.push(`<div class="d-sec">怎么用</div>
+      <div class="d-desc">${esc(r.godotUsage)}</div>`);
+    }
+    return parts.join('\n');
+  }
   if (state.lib !== 'fresh') return '';
   const parts = [];
   if (r.score) {
@@ -1074,11 +1098,16 @@ function bindFold() {
 function cardHtml(r) {
   // 「今日新鲜」库的条目多两个标记：新建/更新、AI 评分
   const isFreshLib = state.lib === 'fresh';
+  const isArchLib = state.lib === 'archived';
   const freshBadge = isFreshLib && r.freshType
     ? `<span class="fresh-tag ${r.freshType === '今日新建' ? 'new' : ''}">${esc(r.freshType)}</span>`
     : '';
   const scoreBadge = isFreshLib && r.score
-    ? `<span class="score-tag" title="AI 评分（1~5）。这个库收的是当天新建或更新的项目，还没经过时间检验">AI ${esc(r.score)} 分</span>`
+    ? `<span class="score-tag" title="AI 评分（1~5）。这个库收的是新项目，还没经过时间检验">AI ${esc(r.score)} 分</span>`
+    : '';
+  // 归档条目在卡片上直接给出原因，不用点进详情才看得到
+  const archBadge = isArchLib && r.archiveReason
+    ? `<span class="score-tag" title="${esc(r.archiveReason)}">${esc(r.archiveReason)}</span>`
     : '';
   return `
     <div class="card ${r.id === state.selectedId ? 'selected' : ''}" data-id="${esc(r.id)}">
@@ -1086,7 +1115,7 @@ function cardHtml(r) {
         <span class="cat">${esc(r.topic || '')}</span>
         <span class="form-badge">${esc(r.category || '')}</span>
         <span class="src">${esc(r.source || '')}</span>
-        ${freshBadge}${scoreBadge}
+        ${freshBadge}${scoreBadge}${archBadge}
       </div>
       <h3>${esc(r.title)}</h3>
       <div class="desc">${esc(r.description || '')}</div>
@@ -1147,9 +1176,13 @@ function render() {
   if (!total) {
     box.innerHTML = '';
     // 空列表要说清是「筛选没命中」还是「这个库本来就还没内容」，否则会以为站坏了
-    empty.textContent = state.lib === 'fresh' && !state.freshAll.length
-      ? '「今日新鲜」库里还没有内容。收录脚本每天北京时间 10 点跑一次，跑完这里就有当天新建或更新的项目了。'
-      : '没有找到匹配的资源';
+    if (state.lib === 'fresh' && !state.freshAll.length) {
+      empty.textContent = '「今日新鲜」库里还没有内容。收录脚本每天北京时间 10 点跑一次，跑完这里就有新项目了。';
+    } else if (state.lib === 'archived' && !state.archivedAll.length) {
+      empty.textContent = '「已归档」库里还没有内容。新鲜库里的项目观察 7 天后，star 不够或不再更新的会移到这里，并标上原因。';
+    } else {
+      empty.textContent = '没有找到匹配的资源';
+    }
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
@@ -1157,6 +1190,15 @@ function render() {
     if (random) {
       html += `<div class="group-title"><span class="dot-mark"></span>随机推荐<span class="count">（${total} 条 · 再点一次「随机」换一批）</span></div>`;
       html += visible.map(cardHtml).join('');
+    } else if (state.lib === 'archived') {
+      // 「已归档」按归档日期分组，一天一组
+      const dates = [...new Set(visible.map(r => r.archivedAt || ''))].sort().reverse();
+      dates.forEach(d => {
+        const group = visible.filter(r => (r.archivedAt || '') === d);
+        const label = !d ? '归档日期未知' : (d === todayCN() ? '今天归档' : mdLabel(d) + ' 归档');
+        html += `<div class="group-title"><span class="dot-mark"></span>${esc(label)}<span class="count">（${group.length} 条）</span></div>`;
+        html += group.map(cardHtml).join('');
+      });
     } else if (state.lib === 'fresh') {
       // 「今日新鲜」按入库日期分组，一天一组
       const dates = [...new Set(visible.map(r => r.added || ''))].sort().reverse();
@@ -1765,6 +1807,15 @@ async function load() {
         state.freshAll = (fdata.resources || []).filter(r => !r.dead);
       }
     } catch (e) { /* 没有 fresh.json 就当空库 */ }
+
+    // 第三个库「已归档」：同样可能还不存在
+    try {
+      const ares = await fetch('archived.json');
+      if (ares.ok) {
+        const adata = await ares.json();
+        state.archivedAll = (adata.resources || []).filter(r => !r.dead);
+      }
+    } catch (e) { /* 没有 archived.json 就当空库 */ }
 
     loadFav();
 

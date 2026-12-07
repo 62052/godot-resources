@@ -81,7 +81,7 @@ ASSET_LOOKBACK_DAYS = 90
 
 # ---------------- 来源 3：GitHub 检索 ----------------
 GH_API = "https://api.github.com"
-GH_MIN_STARS = 50            # 中等门槛：star 太少的小仓库不进站
+GH_MIN_STARS = 10            # 检索门槛：star 太少的小仓库不进站
 GH_PUSHED_WITHIN_DAYS = 365  # 一年内必须有推送
 GH_NEW_REPO_DAYS = 90        # 「新建仓库」检索窗口
 
@@ -133,18 +133,27 @@ MAX_NEW_PER_RUN = 15   # 一次运行最多新增几条
 MAX_AI_CALLS = 15
 
 # ---------------- 第二个库：「今日新鲜」 ----------------
-# 主库（精选库）只收 AI 判为「精选」的内容；第二个库收「当天新建或更新、且 AI 判为尚可」
-# 的内容——够格但没到精选标准，不占主库名额，也不让它们淹没主库。
-# 另外有条硬规则：今天才新建的项目一律先进第二个库，不看 AI 打分（见 main 里的降档逻辑）。
+# 新鲜库是「新项目的观察期」：存在不到 FRESH_YOUNG_DAYS 天的项目，不管 star 多少都收进来。
+# 理由：新项目 star 天然少，用 star 卡它们是循环论证——没曝光就没 star，没 star 就没曝光。
+# 2026-12-07 实测：检索门槛 50 → 10 能多捞 71 个候选（36 → 107），被挡在门外的里有
+# tweens.gd、TressFX-Godot、pixelfx-godot 这种完全够格进精选库的。
+#
+# 留存 FRESH_KEEP_DAYS 天，到期后分流（见 promote_or_archive）：
+#   star ≥ MAIN_MIN_STARS 且最近 FRESH_ACTIVE_DAYS 天还在更新 → 转精选库
+#   仓库已 404 → 直接删
+#   其余 → 进「已归档」archived.json，标上原因
 FRESH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fresh.json")
-FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」
+ARCHIVED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "archived.json")
+FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」（标题里那句「今日新建/更新」用）
+FRESH_YOUNG_DAYS = 30          # 存在不到这么多天算「新项目」，进新鲜库观察
+FRESH_KEEP_DAYS = 7            # 新鲜库只留这么多天，到期分流
+FRESH_ACTIVE_DAYS = 30         # 到期时「还在更新」的判定窗口
 FRESH_MAX_PER_RUN = 12         # 第二个库每次最多收几条
-FRESH_KEEP_DAYS = 30           # 第二个库只保留最近多少天，旧的自动清掉
+ARCHIVED_KEEP_DAYS = 90        # 归档库只留这么多天，再往后真删掉
 
 # 精选库的硬门槛（不看 AI 怎么判，脚本自己卡）：
 #   star 少于 MAIN_MIN_STARS，或者项目存在还不到 MAIN_MIN_AGE_DAYS 天，一律降为「尚可」。
 # 理由：AI 判档位时偏宽，实测 15 条里 8 条给 5 分、0 条给 3 分，光靠它第二个库永远是空的。
-# star 门槛和「今天才新建」这两条是确定性的，所以第二个库一定收得到东西。
 MAIN_MIN_STARS = 100
 MAIN_MIN_AGE_DAYS = 30
 
@@ -557,6 +566,49 @@ def apply_main_gate(cand, tier, score, stars, stars_real, published):
     return tier, score, fresh, ""
 
 
+def is_young(cand, days=FRESH_YOUNG_DAYS):
+    """是不是「新项目」（存在还不到 days 天）。没有创建时间的（插件库、官方资讯）算不算新？
+
+    插件库和资讯没有 created，但它们本来就不走 star 门槛，所以一律当「不新」处理，
+    免得它们被当成新项目塞进新鲜库。
+    """
+    created = cand.get("created")
+    if not isinstance(created, datetime):
+        return False
+    return created >= datetime.now(timezone.utc) - timedelta(days=days)
+
+
+def promote_or_archive(entry, info, now=None):
+    """新鲜库条目到期了，判断该转精选、该删、还是该归档。
+
+    info 是仓库接口返回的实时数据（star / pushed_at / 是否 404）；None 表示查不到。
+    返回 ("promote" | "archive" | "delete", 原因)。
+
+    规则：
+      - 仓库 404（已删除或改名）→ delete，不留归档垃圾
+      - star ≥ MAIN_MIN_STARS 且最近 FRESH_ACTIVE_DAYS 天还在更新 → promote
+      - 其余 → archive，带上具体原因（star 停在多少 / 多久没更新）
+    """
+    now = now or datetime.now(timezone.utc)
+    if info is None:
+        return "archive", "仓库信息查不到（可能已改名或设为私有）"
+
+    stars = int(info.get("stargazers_count") or 0)
+    pushed = parse_date(info.get("pushed_at", ""))
+    idle_days = (now - pushed).days if pushed else None
+
+    active = pushed is not None and idle_days is not None and idle_days <= FRESH_ACTIVE_DAYS
+    if stars >= MAIN_MIN_STARS and active:
+        return "promote", f"star {stars}，最近 {idle_days} 天还在更新"
+
+    why = []
+    if stars < MAIN_MIN_STARS:
+        why.append(f"star 停在 {stars}（精选库要 {MAIN_MIN_STARS}）")
+    if not active:
+        why.append(f"已 {idle_days} 天没更新" if idle_days is not None else "最后更新时间查不到")
+    return "archive", "、".join(why)
+
+
 def is_godot_project(cand):
     """仓库是不是「真的给 Godot 做过东西」，而不只是支持 Godot 的通用工具。
 
@@ -709,10 +761,10 @@ def ai_curate(cand, topics, categories):
         "tags 给 2~3 个简短中文标签（每个不超过 10 个字）。\n"
         "还要给两个判断：\n"
         "1. tier（档位），只能写「精选」或「尚可」两个字之一：\n"
-        "   精选 = 成熟可用、有真实用户群（GitHub star 150 以上、插件库被广泛使用）、"
+        "   精选 = 成熟可用、有真实用户群（GitHub star 100 以上、插件库被广泛使用）、"
         "说明文档清楚、别人拿到就能上手用，而且已经存在 30 天以上。\n"
         "   尚可 = 看得出来有价值，但规模小 / 刚起步 / 文档少 / 只对特定场景有用 / 还没人验证过。\n"
-        "   硬规则：GitHub star 少于 150、或者项目存在还不到 30 天，一律写「尚可」，不许写精选。\n"
+        "   硬规则：GitHub star 少于 100、或者项目存在还不到 30 天，一律写「尚可」，不许写精选。\n"
         "   判断要严：一天里真正称得上「精选」的只有少数几条。拿不准、证据不足就写「尚可」，"
         "宁可低估不要高估。\n"
         "2. score（1~5 的整数），必须和 tier 对上：精选给 4 或 5，尚可给 3。"
@@ -994,7 +1046,7 @@ def main():
     existing_urls = {r.get("url", "").rstrip("/").lower() for r in resources}
     existing_ids = {r.get("id") for r in resources}
 
-    # 第二个库「今日新鲜」：读进来，顺手清掉超过保留期的旧条目
+    # 第二个库「今日新鲜」：读进来，到期的分流掉（转精选 / 归档 / 删）
     fresh_data = {"resources": [], "lastUpdated": ""}
     if os.path.exists(FRESH_PATH):
         try:
@@ -1003,11 +1055,97 @@ def main():
         except Exception as e:
             print(f"fresh.json 读取失败，按空库处理：{type(e).__name__}: {e}", flush=True)
     fresh_items = fresh_data.get("resources", [])
+
+    # 第三个库「已归档」：到期没达标的条目放这儿，前端能查
+    archived_data = {"resources": [], "lastUpdated": ""}
+    if os.path.exists(ARCHIVED_PATH):
+        try:
+            with open(ARCHIVED_PATH, "r", encoding="utf-8") as f:
+                archived_data = json.load(f)
+        except Exception as e:
+            print(f"archived.json 读取失败，按空库处理：{type(e).__name__}: {e}", flush=True)
+    archived_items = archived_data.get("resources", [])
+
+    # 归档库自己也要清：超过 ARCHIVED_KEEP_DAYS 的真删掉，不然会无限膨胀
+    arch_cutoff = (datetime.now(CN_TZ) - timedelta(days=ARCHIVED_KEEP_DAYS)).strftime("%Y-%m-%d")
+    before_arch_prune = len(archived_items)
+    archived_items = [r for r in archived_items if (r.get("archivedAt") or "") >= arch_cutoff]
+    archived_pruned = before_arch_prune - len(archived_items)
+    if archived_pruned:
+        print(f"「已归档」清理超期条目：{before_arch_prune} → {len(archived_items)}", flush=True)
+
+    # ---- 新鲜库到期分流 ----
+    # 留够 FRESH_KEEP_DAYS 天的在库里观察；到期的查一次仓库实时数据再决定去向。
     keep_cutoff = (datetime.now(CN_TZ) - timedelta(days=FRESH_KEEP_DAYS)).strftime("%Y-%m-%d")
-    before_prune = len(fresh_items)
-    fresh_items = [r for r in fresh_items if (r.get("added") or "") >= keep_cutoff]
-    if len(fresh_items) != before_prune:
-        print(f"「今日新鲜」清理过期条目：{before_prune} → {len(fresh_items)}", flush=True)
+    still_fresh, due = [], []
+    for r in fresh_items:
+        (due if (r.get("added") or "") < keep_cutoff else still_fresh).append(r)
+
+    promoted = archived_new = dropped = 0
+    if due and not dry_run:
+        print(f"== 新鲜库到期分流（{len(due)} 条到期）==", flush=True)
+        for r in due:
+            rr = github_repo_from_url(r.get("url", ""))
+            info = None
+            if rr:
+                try:
+                    info = gh_get_json(f"/repos/{rr[0]}/{rr[1]}")
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:
+                        dropped += 1
+                        print(f"  ✗ 删除(仓库已不存在)：{r.get('title')}", flush=True)
+                        continue
+                    print(f"  ? 查询失败 {rr[0]}/{rr[1]}：HTTP {e.code}，先留着下次再看", flush=True)
+                    still_fresh.append(r)
+                    continue
+                except Exception as e:
+                    print(f"  ? 查询失败 {rr[0]}/{rr[1]}：{type(e).__name__}，先留着下次再看", flush=True)
+                    still_fresh.append(r)
+                    continue
+            else:
+                # 插件库 / 官方资讯条目没有 GitHub 仓库可查，到期直接归档
+                archived_new += 1
+                item = dict(r)
+                item["archivedAt"] = today_cn()
+                item["archiveReason"] = "不是 GitHub 仓库，无从判断是否达标"
+                archived_items.append(item)
+                print(f"  · 归档：{r.get('title')}（不是 GitHub 仓库）", flush=True)
+                continue
+
+            act, why = promote_or_archive(r, info)
+            if act == "promote":
+                key = r.get("url", "").rstrip("/").lower()
+                if key in existing_urls:
+                    dropped += 1
+                    print(f"  ✗ 删除(精选库已有)：{r.get('title')}", flush=True)
+                    continue
+                entry = dict(r)
+                entry.pop("freshType", None)
+                entry.pop("archiveReason", None)
+                entry["id"] = r["id"] if r["id"] not in existing_ids else f"{r['id']}-{len(existing_ids)}"
+                entry["stars"] = int(info.get("stargazers_count") or r.get("stars") or 0)
+                entry["starsReal"] = True
+                entry["promotedFrom"] = "fresh"     # 留个记号：它是从新鲜库升上来的
+                resources.append(entry)
+                existing_urls.add(key)
+                existing_ids.add(entry["id"])
+                promoted += 1
+                print(f"  ↑ 转精选：{r.get('title')}（{why}）", flush=True)
+            else:
+                item = dict(r)
+                item["archivedAt"] = today_cn()
+                item["archiveReason"] = why
+                item["stars"] = int(info.get("stargazers_count") or r.get("stars") or 0)
+                archived_items.append(item)
+                archived_new += 1
+                print(f"  · 归档：{r.get('title')}（{why}）", flush=True)
+        fresh_items = still_fresh
+        if promoted or archived_new or dropped:
+            print(f"分流结果：转精选 {promoted} 条，归档 {archived_new} 条，删除 {dropped} 条，"
+                  f"继续观察 {len(still_fresh)} 条", flush=True)
+    elif due and dry_run:
+        print(f"试跑模式：有 {len(due)} 条新鲜条目到期，跳过分流（不查仓库、不改数据）", flush=True)
+
     fresh_urls = {r.get("url", "").rstrip("/").lower() for r in fresh_items}
     fresh_ids = {r.get("id") for r in fresh_items}
     fresh_added = 0
@@ -1219,10 +1357,12 @@ def main():
             print(f"  · 降档({why})，不够精选库门槛: {cand['title']}", flush=True)
 
         # ---- 分流 ----
-        # 当天新建或更新的：评估通过（AI 说要收、说得出怎么用）就进「今日新鲜」，
-        # 不再要求 AI 判「尚可」——它判档位偏宽，光靠这个第二个库会一直是空的。
-        # 不是当天的：只有「精选」且过了硬门槛才进精选库，其余丢掉。
-        if fresh:
+        # 进「今日新鲜」的条件是「新」：要么 24 小时内新建/更新，要么是存在还不到
+        # FRESH_YOUNG_DAYS 天的新项目（不管 star 多少——新项目 star 天然少，用 star 卡
+        # 是循环论证）。评估通过（AI 说要收、说得出怎么用）就收。
+        # 不是新的：只有「精选」且过了硬门槛才进精选库，其余丢掉。
+        young = is_young(cand)
+        if fresh or young:
             if fresh_added >= FRESH_MAX_PER_RUN:
                 print(f"  - 跳过(「今日新鲜」已达上限 {FRESH_MAX_PER_RUN}): {cand['title']}", flush=True)
                 continue
@@ -1231,7 +1371,9 @@ def main():
             fentry["id"] = fid
             fentry["score"] = score
             fentry["tier"] = tier
-            fentry["freshType"] = fresh_reason(cand)   # 今日新建 / 今日更新
+            # 标题里那句标记：24 小时内新建叫「今日新建」，24 小时内更新叫「今日更新」，
+            # 只是「年轻」但今天没动静的叫「新项目·观察中」
+            fentry["freshType"] = fresh_reason(cand) if fresh else "新项目·观察中"
             fentry["godotUsage"] = result.get("godotUsage", "")
             fentry["aiReason"] = _ai_note or ""
             fresh_items.append(fentry)
@@ -1243,7 +1385,7 @@ def main():
             continue
 
         if tier != "精选":
-            print(f"  - 不收(尚可，且不是当天上传/更新): {cand['title']}", flush=True)
+            print(f"  - 不收(尚可，且不是新项目): {cand['title']}", flush=True)
             continue
 
         if new_id in existing_ids:
@@ -1265,6 +1407,12 @@ def main():
 
     fresh_data["resources"] = fresh_items
     fresh_data["lastUpdated"] = today_cn()
+    archived_data["resources"] = archived_items
+    archived_data["lastUpdated"] = today_cn()
+
+    # 新鲜库到期分流时列表会变（原条目被移走），所以这里用「是否动过」而不是长度比较
+    fresh_changed = bool(fresh_added or fresh_dead_changed or promoted or archived_new or dropped
+                         or len(due) > 0)
 
     if dry_run:
         print("【试跑模式】以下内容本该写进 resources.json，但没有写：", flush=True)
@@ -1276,13 +1424,17 @@ def main():
     else:
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-        # 第二个库只在有变动时才写，避免每天产生无意义的空提交
-        if (fresh_added or fresh_dead_changed or len(fresh_items) != before_prune
-                or not os.path.exists(FRESH_PATH)):
+        # 第二、三个库只在有变动时才写，避免每天产生无意义的空提交
+        if fresh_changed or not os.path.exists(FRESH_PATH):
             with open(FRESH_PATH, "w", encoding="utf-8") as f:
                 json.dump(fresh_data, f, ensure_ascii=False, indent=2)
+        if archived_new or archived_pruned or not os.path.exists(ARCHIVED_PATH):
+            with open(ARCHIVED_PATH, "w", encoding="utf-8") as f:
+                json.dump(archived_data, f, ensure_ascii=False, indent=2)
 
-    print(f"完成：主库新增 {added} 条，「今日新鲜」新增 {fresh_added} 条（库内 {len(fresh_items)} 条），"
+    print(f"完成：主库新增 {added} 条（另有 {promoted} 条从新鲜库升上来），"
+          f"「今日新鲜」新增 {fresh_added} 条（库内 {len(fresh_items)} 条），"
+          f"本次归档 {archived_new} 条（归档库共 {len(archived_items)} 条），"
           f"AI 调用 {ai_calls} 次（其中 {ai_congestion} 次因拥堵/超时没送成），"
           f"主库现有 {len(resources)} 条，lastUpdated={data['lastUpdated']}", flush=True)
 
