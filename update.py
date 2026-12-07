@@ -53,6 +53,26 @@ AI_BASE = os.environ.get("AI_BASE", "https://open.bigmodel.cn/api/paas/v4")
 AI_MODEL = os.environ.get("AI_MODEL", "glm-4.7-flash")
 AI_ENDPOINT = AI_BASE.rstrip("/") + "/chat/completions"
 AI_KEY_ENV = "AI_API_KEY"          # 仓库 Settings → Secrets 里加这个名字
+
+# 备用模型：主模型堵死（1305「该模型当前访问量过大」）时自动换下一个，不用干等。
+#
+# 2026-12-07 实测（同一个 key、同一个接口，只换模型名）：
+#   glm-4.7-flash        ❌ 429/1305 全天堵死，0.3 秒就被拒
+#   glm-4-flash          ✅ 0.8 秒通
+#   glm-4.5-flash        ✅ 3.0 秒通
+#   glm-4.5-air          ✅ 0.5 秒通
+#   glm-4-flashx         ✅ 0.5 秒通
+#   glm-zero-preview     ✅ 0.5 秒通
+#   glm-4.6-flash        ❌ 403 无权访问
+# 也就是说 1305 是「这个模型大家都在用」，不是「我们的额度用完了」——换模型立刻就好。
+#
+# 判断质量对比（同一批条目）：
+#   glm-4-flash   把 61 star 的新项目 maneki-vfx 判成「精选」——太宽
+#   glm-4.5-air   把 maneki-vfx 判成「尚可」——更准，符合它该去新鲜库的定位
+# 所以顺序是：先用判断最准的，堵了再退到次优的。
+# 注意：我们的硬门槛（star ≥ 100、存在 ≥ 30 天、Godot 专有痕迹）都不靠 AI，
+# 所以即使 AI 判宽了，也不会把不合格的东西放进精选库——这是这套设计能容忍 AI 偏宽的原因。
+AI_MODEL_FALLBACKS = ["glm-4.5-air", "glm-4.5-flash", "glm-4-flash"]
 # 智谱免费档并发只有 1，且单次约 15~25 秒，必须串行、不能并发。
 AI_MIN_INTERVAL = 20.0             # 两次调用之间的间隔下限（秒）
 AI_MAX_INTERVAL = 300.0            # 撞限流后间隔上限（秒）
@@ -123,17 +143,17 @@ GAME_RE = re.compile(
 BUCKET_CAPS = {"ai": 2, "game": 2}
 
 # ---------------- 每日限额（防止撞 AI 额度、也防止站里刷屏） ----------------
-MAX_NEW_PER_RUN = 5    # 一次运行最多新增几条
+MAX_NEW_PER_RUN = 10   # 一次运行最多新增几条
 # 一次运行最多送审几条给 AI。
 # 2026-12-06 实测：送审 15 条时全部撞限流，跑了 76 分钟后一条没收到、任务失败。
 # 当时降到 5 条。2026-12-07 查明那次失败的真凶其实不是限流，而是模型把 600 token
-# 全用在思考上、正式回答为空（已修，见 ai_curate 的 thinking 参数）。关掉思考后
-# 单次调用从 15~25 秒降到几秒，#10 送审 5 条 11 分钟跑完并全部正常返回。
+# 全用在思考上、正式回答为空（已修，见 ai_curate 的 thinking 参数）。
 #
-# 2026-12-07 改成一天跑 3 次、每次送审 5 条（合计 15 条/天）：
-# 一次送审太多，中途撞限流或网络抖一下后面全废；拆成 3 次，单次失败只损失一小部分。
-# 被拒过的条目记在 seen.json 里，多次运行之间不重复送审。
-MAX_AI_CALLS = 5
+# 2026-12-07 改成一天 3 次、每次送审 5 条；后来查明 1305 拥堵**换模型就能解决**
+# （glm-4.7-flash 堵死时 glm-4-flash 0.8 秒就答），不用再靠「少送审」来规避，
+# 所以加量到每次 10 条：3 次 × 10 = 30 条/天，比原来 15 条翻倍。
+# 配合 03:23 的凌晨档（AI 最闲）+ 模型轮换，撞限流的概率大幅下降。
+MAX_AI_CALLS = 10
 
 # ---------------- 第二个库：「今日新鲜」 ----------------
 # 新鲜库是「新项目的观察期」：存在不到 FRESH_YOUNG_DAYS 天的项目，不管 star 多少都收进来。
@@ -151,7 +171,7 @@ FRESH_WITHIN_HOURS = 24        # 多久内新建/更新算「今日新鲜」（�
 FRESH_YOUNG_DAYS = 30          # 存在不到这么多天算「新项目」，进新鲜库观察
 FRESH_KEEP_DAYS = 7            # 新鲜库只留这么多天，到期分流
 FRESH_ACTIVE_DAYS = 30         # 到期时「还在更新」的判定窗口
-FRESH_MAX_PER_RUN = 5          # 第二个库每次最多收几条
+FRESH_MAX_PER_RUN = 10         # 第二个库每次最多收几条（3 次 × 10 = 30 条/天）
 ARCHIVED_KEEP_DAYS = 90        # 归档库只留这么多天，再往后真删掉
 
 # ---------------- 一天多次运行 ----------------
@@ -842,8 +862,15 @@ def ai_curate(cand, topics, categories):
 
     last_err = None
     _set_ai_error_kind("")
+    # 模型轮换：主模型堵死时换备用模型。实测 1305 是「这个模型大家都在用」，
+    # 换模型名立刻就通（glm-4.7-flash 堵死时 glm-4-flash 0.8 秒就答），
+    # 比干等 30 秒再重试快得多，所以优先换模型。
+    models = [AI_MODEL] + [m for m in AI_MODEL_FALLBACKS if m != AI_MODEL]
+    model_idx = 0
+    tried_models = set()
     for attempt in range(AI_MAX_RETRY_429 + 1):
         _ai_last_call = time.time()
+        tried_models.add(models[model_idx])
         try:
             resp = http_post_json(AI_ENDPOINT, payload, timeout=AI_TIMEOUT, headers={
                 "Authorization": f"Bearer {key}",
@@ -867,7 +894,8 @@ def ai_curate(cand, topics, categories):
                 detail = e.read().decode("utf-8", "ignore")[:200]
             except Exception:
                 pass
-            if e.code in (429, 503):
+            # 403「无权访问」也是换模型能解决的（glm-4.6-flash 就是这样）
+            if e.code in (429, 503, 403):
                 # 智谱免费档的 429 有两种：1305「该模型当前访问量过大」是共享拥堵，
                 # 等几分钟就好；1302/1303 那种是额度真用完了，等也没用。
                 quota_gone = ("1302" in detail) or ("1303" in detail) or ("额度" in detail)
@@ -876,11 +904,19 @@ def ai_curate(cand, topics, categories):
                     print(f"  AI 额度用尽：HTTP {e.code} {detail}", flush=True)
                     break
                 _set_ai_error_kind("congestion")
+                # 还有没用过的备用模型 → 直接换，不等
+                nxt = next((i for i in range(len(models)) if models[i] not in tried_models), None)
+                if nxt is not None:
+                    print(f"  模型 {models[model_idx]} 拥堵(HTTP {e.code})，换 {models[nxt]}",
+                          flush=True)
+                    model_idx = nxt
+                    payload["model"] = models[model_idx]
+                    continue
                 if attempt < AI_MAX_RETRY_429:
                     wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
                     # 撞限流说明当前间隔太短，直接加倍
                     _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
-                    print(f"  AI 拥堵(HTTP {e.code})，{wait:.0f} 秒后重试"
+                    print(f"  所有模型都拥堵，{wait:.0f} 秒后重试"
                           f"（{attempt + 1}/{AI_MAX_RETRY_429}，下次间隔调为 {_ai_interval:.0f}s）"
                           + (f"：{detail}" if detail else ""), flush=True)
                     time.sleep(wait)
