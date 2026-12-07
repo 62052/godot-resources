@@ -1,0 +1,30 @@
+{
+  "resources": [
+    {
+      "id": "gh-hi-godot-godot-ai",
+      "title": "Godot AI（godot-ai）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "自动化",
+        "插件"
+      ],
+      "url": "https://github.com/hi-godot/godot-ai",
+      "description": "生产级 MCP 服务器，将 Claude、Cursor 等 AI 客户端连接到 Godot 编辑器，提供 46 个工具和 120+ 操作，支持场景构建、节点编辑、信号连线及 UI 配置。",
+      "week": "2026-W50",
+      "added": "2026-12-07",
+      "published": "2026-04-12",
+      "origin": "GitHub检索",
+      "stars": 3959,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 5,
+      "tier": "精选",
+      "freshType": "今日更新",
+      "godotUsage": "在 Godot 4.7+ 项目中，通过 AssetLib 或 GitHub Release 安装插件到 addons/godot_ai/ 目录，在 Project Settings 启用，利用 Godot AI 面板配置 Claude/Cursor 等 MCP 客户端，通过 stdio 或 HTTP 连接实现场景构建、节点编辑、信号连线等自动化操作。",
+      "aiReason": "成熟 MCP 服务器，连接 AI 与 Godot 编辑器，功能丰富。"
+    }
+  ],
+  "lastUpdated": "2026-12-07"
+}
