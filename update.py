@@ -1171,19 +1171,20 @@ def ai_curate(cand, topics, categories):
                 pass
             # 403「无权访问」也是换模型能解决的（glm-4.6-flash 就是这样）
             if e.code in (429, 503, 403):
-                # 智谱免费档的 429 有两种：1305「该模型当前访问量过大」是共享拥堵，
-                # 等几分钟就好；1302/1303 那种是额度真用完了，等也没用。
-                quota_gone = ("1302" in detail) or ("1303" in detail) or ("额度" in detail)
-                if quota_gone:
-                    _set_ai_error_kind("fatal")
-                    print(f"  AI 额度用尽：HTTP {e.code} {detail}", flush=True)
-                    break
+                # 智谱的 429 有两种：1305「该模型当前访问量过大」和
+                # 1302「您的账户已达到速率限制」。两者都是**这一秒不能打**，
+                # 换个模型或等一会儿就好——实测 1302 时 glm-4-flash 0.5 秒就正常回答。
+                #
+                # 这里原来把 1302/1303 当成「额度真用完了，等也没用」直接 fatal 退出，
+                # 是个实测出来的错判：结果是一旦撞上速率限制，那一轮的 AI 精选
+                # 就整个不跑了，白白丢一次更新。现在改成跟 1305 一样换模型 + 拉长间隔，
+                # 只有把所有模型都试过、还等过几轮依然不行，才认定是真没额度。
                 _set_ai_error_kind("congestion")
                 # 还有没用过的备用模型 → 直接换，不等
                 nxt = next((i for i in range(len(models)) if models[i] not in tried_models), None)
                 if nxt is not None:
-                    print(f"  模型 {models[model_idx]} 拥堵(HTTP {e.code})，换 {models[nxt]}",
-                          flush=True)
+                    print(f"  模型 {models[model_idx]} 不可用(HTTP {e.code})，换 {models[nxt]}"
+                          + (f"：{detail[:80]}" if detail else ""), flush=True)
                     model_idx = nxt
                     payload["model"] = models[model_idx]
                     continue
@@ -1191,11 +1192,16 @@ def ai_curate(cand, topics, categories):
                     wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
                     # 撞限流说明当前间隔太短，直接加倍
                     _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
-                    print(f"  所有模型都拥堵，{wait:.0f} 秒后重试"
+                    print(f"  所有模型都不可用，{wait:.0f} 秒后重试"
                           f"（{attempt + 1}/{AI_MAX_RETRY_429}，下次间隔调为 {_ai_interval:.0f}s）"
-                          + (f"：{detail}" if detail else ""), flush=True)
+                          + (f"：{detail[:80]}" if detail else ""), flush=True)
                     time.sleep(wait)
                     continue
+                # 模型全试过、也等过几轮了还是同一个错，才认定额度真没了
+                if ("1302" in detail) or ("1303" in detail) or ("额度" in detail):
+                    _set_ai_error_kind("fatal")
+                    print(f"  AI 额度确实用尽：HTTP {e.code} {detail}", flush=True)
+                    break
                 print(f"  AI 拥堵重试 {AI_MAX_RETRY_429} 次仍失败：HTTP {e.code} {detail}", flush=True)
                 break
             # 400 多半是 thinking 这个参数服务端不认（比如换了别的模型）。

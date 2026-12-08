@@ -75,7 +75,10 @@ def build_material(r):
 def call_ai(material, model_idx=0):
     """调一次 AI。返回 (score, reason) 或 None。
 
-    拥堵（429/503/403）时换备用模型重试，全部堵死就返回 None 交给外层等一会儿。
+    429/503/403 一律当成「这个模型现在忙」，换下一个备用模型。
+    关键点：1302/1303（速率限制）**也要换模型**。第一次实测就是错在这里——
+    智谱的 1302 说的是「您请求太频繁」，不是额度耗尽，换个模型立刻就通；
+    当初把它当成额度用尽直接 return None，结果 214 条一条都评不出来。
     """
     models = [u.AI_MODEL] + [m for m in u.AI_MODEL_FALLBACKS if m != u.AI_MODEL]
     payload = {
@@ -92,7 +95,7 @@ def call_ai(material, model_idx=0):
     }
     tried = set()
     idx = model_idx
-    for _ in range(3):
+    for _ in range(len(models)):
         tried.add(models[idx])
         try:
             resp = u.http_post_json(u.AI_ENDPOINT, payload, timeout=u.AI_TIMEOUT, headers={
@@ -102,10 +105,23 @@ def call_ai(material, model_idx=0):
             content = (msg.get("content") or "").strip() or \
                       (msg.get("reasoning_content") or "").strip()
             if not content:
-                return None
+                # 空回答可能是这个模型的问题，换下一个试试，别直接当失败
+                nxt = next((i for i in range(len(models)) if models[i] not in tried), None)
+                if nxt is None:
+                    return None
+                print(f"    {models[idx]} 回答为空，换 {models[nxt]}", flush=True)
+                idx = nxt
+                payload["model"] = models[idx]
+                continue
             m = re.search(r"\{.*\}", content, re.S)
             if not m:
-                return None
+                nxt = next((i for i in range(len(models)) if models[i] not in tried), None)
+                if nxt is None:
+                    return None
+                print(f"    {models[idx]} 没给 JSON，换 {models[nxt]}", flush=True)
+                idx = nxt
+                payload["model"] = models[idx]
+                continue
             obj = json.loads(m.group(0))
             try:
                 score = int(obj.get("score"))
@@ -113,22 +129,21 @@ def call_ai(material, model_idx=0):
                 return None
             return max(1, min(10, score)), (obj.get("reason") or "").strip()
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503, 403):
-                print(f"    AI 报错 HTTP {e.code}，跳过这条", flush=True)
-                return None
             detail = ""
             try:
-                detail = e.read().decode("utf-8", "ignore")[:120]
+                detail = e.read().decode("utf-8", "ignore")[:160]
             except Exception:
                 pass
-            if ("1302" in detail) or ("1303" in detail) or ("额度" in detail):
-                print(f"    AI 额度用尽：{detail}", flush=True)
+            # 只有 429/503/403 是「换个模型可能就好」；其他状态码（401 密钥错、
+            # 404 端点没了）换模型也白搭，直接放弃这条。
+            if e.code not in (429, 503, 403):
+                print(f"    AI 报错 HTTP {e.code}：{detail}，跳过这条", flush=True)
                 return None
             nxt = next((i for i in range(len(models)) if models[i] not in tried), None)
             if nxt is None:
-                print(f"    所有模型都拥堵（HTTP {e.code}），稍后重试", flush=True)
+                print(f"    所有模型都不可用（HTTP {e.code} {detail}），稍后重试", flush=True)
                 return None
-            print(f"    {models[idx]} 拥堵，换 {models[nxt]}", flush=True)
+            print(f"    {models[idx]} 不可用（{detail[:60]}），换 {models[nxt]}", flush=True)
             idx = nxt
             payload["model"] = models[idx]
         except Exception as e:
@@ -232,9 +247,14 @@ def main():
         print(f"    → {score} 分  {reason}", flush=True)
         save(data)          # 每条都落盘，中断不丢
 
-        gap = interval - (time.time() - t0)
-        if gap > 0:
-            time.sleep(max(0, u.AI_MIN_INTERVAL))
+        # 间隔要跟「上一条什么时候发出去的」比，不是跟整轮开始比。
+        # 原来写的是 interval - (time.time() - t0)，t0 是循环外取的固定值，
+        # 第一条之后这个差值越滚越大、gap 恒为负，于是 sleep 一次都没执行——
+        # 214 条请求背靠背连发，账号直接被打到 1302 限流。实测就是这里把整轮卡死的。
+        elapsed = time.time() - t0
+        if elapsed < interval:
+            time.sleep(interval - elapsed)
+        t0 = time.time()
 
     from collections import Counter
     dist = Counter(r.get("score") for r in resources if r.get("score"))
