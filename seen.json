@@ -55,7 +55,17 @@
     "https://godotshaders.com/shader/crt-screen-scanlines-curvature-rgb-mask-vignette": "2026-12-08",
     "https://github.com/quaadgras/graphics.gd": "2026-12-08",
     "https://godotshaders.com/shader/dinomaly-procedural-wood-texture": "2026-12-08",
-    "https://github.com/anomaleigh/gdnc": "2026-12-08"
+    "https://github.com/anomaleigh/gdnc": "2026-12-08",
+    "https://godotshaders.com/shader/2d-pixel-outline-4-8-way-hit-flash-boss-rage-glow": "2026-12-09",
+    "https://github.com/utopia-rise/godot-jvm": "2026-12-09",
+    "https://github.com/scony/godot-gdscript-toolkit": "2026-12-09",
+    "https://github.com/yurineko73/godot-mcp-native": "2026-12-09",
+    "https://github.com/gdquest-demos/godot-4-3d-characters": "2026-12-09",
+    "https://github.com/huangzhuzhu75-bit/game-release-guard": "2026-12-09",
+    "https://godotshaders.com/shader/2d-palette-swap-8-colours-tolerance-smooth-blend": "2026-12-09",
+    "https://github.com/gameframex/gameframex": "2026-12-09",
+    "https://godotshaders.com/shader/manga-screentone-post-process-dots-lines-crosshatch-ink-outlines": "2026-12-09",
+    "https://godotshaders.com/shader/2d-shockwave-ripple-distortion-screen-space-chromatic-edge": "2026-12-09"
   },
-  "lastStarRefresh": "2026-12-08"
+  "lastStarRefresh": "2026-12-09"
 }
