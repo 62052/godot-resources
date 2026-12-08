@@ -1143,7 +1143,17 @@ def ai_curate(cand, topics, categories):
     models = [AI_MODEL] + [m for m in AI_MODEL_FALLBACKS if m != AI_MODEL]
     model_idx = 0
     tried_models = set()
-    for attempt in range(AI_MAX_RETRY_429 + 1):
+    # 换模型和「等一轮再试」必须分开计数。共用一个 attempt 会互相吃额度：
+    # 4 个模型各试一次就占掉 4 次 attempt，留给「所有模型都不行、等等再试」的
+    # 只剩 1 轮（约 50 秒），等于几乎不等就判额度耗尽、整轮 AI 精选放弃。
+    # 所以这里用总次数兜底，另外单独数等待轮次。
+    waits = 0
+    timeouts = 0
+    # 预算是「每轮把每个模型都试一遍」×（等待轮数 + 超时轮数）。
+    # 之前按 len(models)+重试数 给，4 模型 × 2 轮就把它用完了，
+    # 结果等不满 4 轮就退出，fatal 判断形同虚设。
+    max_attempts = len(models) * (AI_MAX_RETRY_429 + AI_MAX_RETRY + 1)
+    for attempt in range(max_attempts):
         _ai_last_call = time.time()
         tried_models.add(models[model_idx])
         try:
@@ -1188,21 +1198,26 @@ def ai_curate(cand, topics, categories):
                     model_idx = nxt
                     payload["model"] = models[model_idx]
                     continue
-                if attempt < AI_MAX_RETRY_429:
-                    wait = _ai_interval + AI_RETRY_BACKOFF * (attempt + 1)
+                if waits < AI_MAX_RETRY_429:
+                    waits += 1
+                    wait = _ai_interval + AI_RETRY_BACKOFF * waits
                     # 撞限流说明当前间隔太短，直接加倍
                     _ai_interval = min(AI_MAX_INTERVAL, _ai_interval * 2)
                     print(f"  所有模型都不可用，{wait:.0f} 秒后重试"
-                          f"（{attempt + 1}/{AI_MAX_RETRY_429}，下次间隔调为 {_ai_interval:.0f}s）"
+                          f"（{waits}/{AI_MAX_RETRY_429}，下次间隔调为 {_ai_interval:.0f}s）"
                           + (f"：{detail[:80]}" if detail else ""), flush=True)
                     time.sleep(wait)
+                    # 等完一轮，所有模型都可以重新试了
+                    tried_models.clear()
+                    model_idx = 0
+                    payload["model"] = models[0]
                     continue
-                # 模型全试过、也等过几轮了还是同一个错，才认定额度真没了
+                # 模型全试过、也等满几轮了还是同一个错，才认定额度真没了
                 if ("1302" in detail) or ("1303" in detail) or ("额度" in detail):
                     _set_ai_error_kind("fatal")
                     print(f"  AI 额度确实用尽：HTTP {e.code} {detail}", flush=True)
                     break
-                print(f"  AI 拥堵重试 {AI_MAX_RETRY_429} 次仍失败：HTTP {e.code} {detail}", flush=True)
+                print(f"  AI 拥堵重试 {AI_MAX_RETRY_429} 轮仍失败：HTTP {e.code} {detail}", flush=True)
                 break
             # 400 多半是 thinking 这个参数服务端不认（比如换了别的模型）。
             # 去掉它再试一次，而不是整条候选作废。
@@ -1216,10 +1231,15 @@ def ai_curate(cand, topics, categories):
         except Exception as e:
             last_err = e
             _set_ai_error_kind("congestion")   # 超时、连接被掐都属于「等一会儿再试」
-            if attempt < AI_MAX_RETRY and ("timed out" in str(e).lower() or "timeout" in str(e).lower()):
-                wait = AI_RETRY_BACKOFF * (attempt + 1)
-                print(f"  AI 超时，{wait} 秒后重试（{attempt + 1}/{AI_MAX_RETRY}）", flush=True)
+            if timeouts < AI_MAX_RETRY and ("timed out" in str(e).lower() or "timeout" in str(e).lower()):
+                timeouts += 1
+                wait = AI_RETRY_BACKOFF * timeouts
+                print(f"  AI 超时，{wait} 秒后重试（{timeouts}/{AI_MAX_RETRY}）", flush=True)
                 time.sleep(wait)
+                # 超时不代表这个模型不行，下一轮所有模型都可以重新试
+                tried_models.clear()
+                model_idx = 0
+                payload["model"] = models[0]
                 continue
             break
 

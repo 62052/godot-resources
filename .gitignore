@@ -11,3 +11,7 @@ __pycache__/
 # 本地试跑日志
 dryrun*.log
 rescore*.log
+
+# rescore.py 的单实例锁（记录本机 PID，提交上去毫无意义还会误导）
+*.rescore.lock
+resources.json.tmp
