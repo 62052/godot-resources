@@ -655,6 +655,63 @@ def fresh_reason(cand):
     return "今日更新"
 
 
+def score_cap_for(category, url):
+    """按形态给分数封顶。返回 (上限, 原因)；不限时上限为 None。
+
+    为什么要有：光靠提示词压不住。实测在提示词里写了正反例、写了「官方出品不等于
+    开发者离不开」，AI 照样给「官方权威」这类空话理由、照样给高分——它从标题里
+    「官方」二字就能认出来。文字提示有极限，那就用规则兜住。
+
+    两条规则：
+      - 资讯类（category = 资讯与版本动态）封顶 4 分。新闻、公告、赞助商消息、
+        版本发布通知对开发者写代码毫无用处，不该跟 Terrain3D 这种领域标配并列。
+      - 导航/入口页封顶 7 分。它本身不含内容，开发者点进去还得自己找。
+
+    导航页怎么认：不能只看 category。「官方入口与文档」这一类里混着两种东西——
+    GDScript 语言参考、着色器参考手册是**文档正文**，开发者天天查，9~10 分合理；
+    官方资产库首页、论坛版块才是导航页。按 category 一刀切会把正文页误伤到 7 分。
+
+    所以按 URL 判断：docs.godotengine.org 下有具体路径的是正文页，不限；
+    其余（站点首页、列表页、论坛版块）按导航页封顶。
+
+    特意豁免 docs.godotengine.org 根路径：它是文档主站，开发者天天从这进，
+    10 分合理，跟「点进去还得自己找」的导航页不是一回事。
+    """
+    if category == "资讯与版本动态":
+        return 4, "资讯类封顶 4"
+
+    u = (url or "").rstrip("/").lower()
+    if not u:
+        return None, ""
+
+    # 文档正文页：docs 域名下有足够深的路径，且不是语言版本目录本身
+    if "docs.godotengine.org" in u:
+        # 剥掉协议和域名后剩下的路径段数
+        path = u.split("docs.godotengine.org", 1)[-1].strip("/")
+        segs = [s for s in path.split("/") if s]
+        # /en/stable/ 这种只有版本目录的算首页；再多一层就是具体页面
+        if len(segs) >= 3:
+            return None, ""
+        # docs 根路径（文档主站）豁免
+        if len(segs) == 0:
+            return None, ""
+        return 7, "文档目录页封顶 7"
+
+    # 只有「官方入口与文档」这一类才可能是导航页，其他 category 不管
+    if category != "官方入口与文档":
+        return None, ""
+
+    return 7, "入口/导航页封顶 7"
+
+
+def apply_score_cap(score, category, url):
+    """把分数压到形态允许的上限。返回 (新分数, 原因)。"""
+    cap, why = score_cap_for(category, url)
+    if cap is not None and score > cap:
+        return cap, why
+    return score, ""
+
+
 def apply_main_gate(cand, tier, score, stars, stars_real):
     """精选库硬门槛：star 太少、或项目太新，一律降为「尚可」。
 
@@ -1832,6 +1889,12 @@ def main():
         tier, score, fresh, why = apply_main_gate(cand, tier, score, stars, stars_real)
         if why:
             print(f"  · 降档({why})，不够精选库门槛: {cand['title']}", flush=True)
+
+        # ---- 形态限幅：资讯类封顶 4、导航页封顶 7 ----
+        # 放在硬门槛之后：硬门槛管「够不够格进精选库」，限幅管「分数别虚高」。
+        score, cap_why = apply_score_cap(score, entry["category"], entry["url"])
+        if cap_why:
+            print(f"  · 限幅({cap_why})：{cand['title']}", flush=True)
 
         # ---- AI 的评估结果写进条目本身（两个库都写）----
         # 以前只在「今日新鲜」的条目上写 score/tier/godotUsage/aiReason，直接进精选库的条目
