@@ -260,6 +260,10 @@ REFRESH_ONCE_PER_DAY = True    # star 刷新每天只做一次
 # 理由：AI 判档位时偏宽，实测 15 条里 8 条给 5 分、0 条给 3 分，光靠它第二个库永远是空的。
 MAIN_MIN_STARS = 100
 MAIN_MIN_AGE_DAYS = 30
+# 被硬门槛降档（star 不够 / 项目太新）时，分数封顶在这个值。
+# 2026-12-08 之前是硬压到 3（当时 5 分制），现在 10 分制下封顶 7：
+# 挡住「不够格却挂高分」的矛盾，同时保留 AI 判断的相对高低。
+GATE_DOWNGRADE_CAP = 7
 
 README_NAMES = ["README.md", "readme.md", "README.MD", "Readme.md", "README"]
 
@@ -676,7 +680,11 @@ def apply_main_gate(cand, tier, score, stars, stars_real):
             why.append(f"项目才存在 {age_days} 天")
 
     if why:
-        return "尚可", min(score, 3), fresh, "、".join(why)
+        # 降档时把分数封顶在 7，而不是像以前那样硬压到 3。
+        # 脚本不该改 AI 对质量的判断，但也不能出现「被脚本判定不够格、却还挂着 9 分」
+        # 这种自相矛盾。封顶 7 既挡住了矛盾，又保留了 AI 判断的相对高低（7 分和 4 分
+        # 仍然有区别），这正是解绑的目的——分数要有区分度。
+        return "尚可", min(score, GATE_DOWNGRADE_CAP), fresh, "、".join(why)
     return tier, score, fresh, ""
 
 
@@ -1059,7 +1067,17 @@ def ai_curate(cand, topics, categories):
         "   硬规则：GitHub star 少于 100、或者项目存在还不到 30 天，一律写「尚可」，不许写精选。\n"
         "   判断要严：一天里真正称得上「精选」的只有少数几条。拿不准、证据不足就写「尚可」，"
         "宁可低估不要高估。\n"
-        "2. score（1~5 的整数），必须和 tier 对上：精选给 4 或 5，尚可给 3。"
+        "2. score（1~10 的整数），衡量这条资源本身的质量高低。\n"
+        "   注意：score 和 tier 是两件事，不要互相迁就。tier 管「进哪个库」，"
+        "score 管「质量在什么水平」。精选档里也完全应该有 6 分、7 分的东西——"
+        "够格进精选库只说明它过了门槛，不代表它是同类里最好的。\n"
+        "   打分锚点（照着这个给，不要一律给满分）：\n"
+        "   10 = 官方出品或事实上的行业标准，提到这个领域就会想到它\n"
+        "   8~9 = 成熟好用、文档清楚、社区验证过，同类里的首选\n"
+        "   6~7 = 能用、解决问题，但有短板（文档少 / 场景窄 / 维护不勤 / 替代品更好）\n"
+        "   3~5 = 勉强可用，只在很特定的情况下才值得用\n"
+        "   1~2 = 质量差或几乎没法用（正常情况下这种你该 include: false）\n"
+        "   同一个来源里要拉开差距：如果连续几条都差不多，就该有的高有的低。"
     )
 
     material = [f"来源类型：{cand['kind']}", f"原始标题：{cand['title']}", f"链接：{cand['url']}"]
@@ -1090,7 +1108,7 @@ def ai_curate(cand, topics, categories):
     user += f"\n\n可选主题（必须选其一）：{'、'.join(topics)}"
     user += f"\n可选形态（必须选其一）：{'、'.join(categories)}"
     user += "\n\n严格按下面的 JSON 格式返回，不要输出任何别的东西：\n"
-    user += '{"include": true/false, "tier": "精选"或"尚可", "score": 1到5的整数, '
+    user += '{"include": true/false, "tier": "精选"或"尚可", "score": 1到10的整数, '
     user += '"godotUsage": "Godot 开发者具体怎么用它（说不出来就写空字符串）", '
     user += '"reason": "一句话说明为什么收或不收（20 字以内）", '
     user += '"title": "中文名（英文原名）", "description": "中文介绍", '
@@ -1218,21 +1236,26 @@ def ai_curate(cand, topics, categories):
     note = (obj.get("reason") or "").strip()
     _set_ai_note(note)
 
-    # score：AI 给的 1~5 分。缺失或非法时按 3 分（还行）算，避免因格式小错丢条目。
+    # score：AI 给的 1~10 分。缺失或非法时按 6 分算，避免因格式小错丢条目。
     try:
         score = int(obj.get("score"))
     except (TypeError, ValueError):
-        score = 3
-    score = max(1, min(5, score))
+        score = 6
+    score = max(1, min(10, score))
 
     # tier：档位，决定这条进精选库还是进「今日新鲜」。
     # 2026-12-07 实测：只让 AI 打 1~5 分时它几乎全给 5 分，第二个库一条都收不到。
-    # 所以改成让 AI 做「精选 / 尚可」二选一，并给了明确的判定标准；
-    # 分和档对不上时以档为准（档位才是分流的依据，分只是给人看的）。
+    # 所以改成让 AI 做「精选 / 尚可」二选一，并给了明确的判定标准。
+    #
+    # 2026-12-08 解绑：原来还有一行 `score = min(score, 3) if tier == "尚可" else max(score, 4)`，
+    # 把分数按档位夹死——精选档的条目分数被硬抬到至少 4，尚可档被硬压到最多 3。
+    # 进精选库的前提就是档位为「精选」，于是精选库里只可能出现 4 或 5，
+    # 而 AI 习惯性给满分，结果 6 条全是 5 分，一点鉴别意义都没有。
+    # 现在分数只表示质量高低，档位只决定进哪个库，两者互不迁就。
+    # tier 缺失时才用分数兜底推档位（这只是兜底，不是绑定）。
     tier = (obj.get("tier") or "").strip()
     if tier not in ("精选", "尚可"):
-        tier = "精选" if score >= 4 else "尚可"
-    score = min(score, 3) if tier == "尚可" else max(score, 4)
+        tier = "精选" if score >= 7 else "尚可"
 
     # godotUsage：AI 必须说得出「Godot 开发者具体怎么用它」。
     # 说不出来说明它只是个挂了 godot 标签的通用工具（通用后端、通用 AI 编程工具等），不收。
@@ -1687,7 +1710,7 @@ def main():
             print(f"  - 不收(AI判定): {cand['title']}{note}", flush=True)
             continue
 
-        score = result.get("score", 3)
+        score = result.get("score", 6)
         tier = result.get("tier", "尚可")
         fresh = is_fresh(cand)
 

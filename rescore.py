@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""给精选库里没有 AI 评分的老条目补分。
+
+为什么需要它：2026-12-07 之前写入端根本没存 score 字段，所以精选库 216 条老条目
+的 score 全是空的，只有之后新增的条目才有。分数是给人做参考的，一半条目没有就没意义。
+
+用法（在仓库根目录跑）：
+    python rescore.py                 # 评所有没分的条目
+    python rescore.py --limit 20      # 只评 20 条（分批跑，免得一口气撞限流）
+    python rescore.py --dry-run       # 只打印会评哪些，不调 AI、不写盘
+
+特点：
+  - 每评完一条就写盘，中断了也不丢已评的，重跑自动跳过有分的
+  - 只补 score 和 aiReason，不动标题、介绍、档位、归属——重评是为了给人参考，
+    不是借机把条目踢出精选库
+  - 模型拥堵时自动换备用模型（和 update.py 同一套）
+  - star 是重要信号：几千 star 的核心库和 100 star 的小插件不是一个水平，
+    提示词里明确要求 AI 把这个算进去
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+
+import update as u
+
+JSON_PATH = u.JSON_PATH
+
+SYSTEM = (
+    "你是一个 Godot 游戏开发资源库的编辑。给你一条已经收录的资源，"
+    "请给它的质量打分（1~10 的整数）。\n"
+    "打分锚点（照着这个给，不要一律给满分）：\n"
+    "10 = 官方出品或事实上的行业标准，提到这个领域就会想到它\n"
+    "8~9 = 成熟好用、文档清楚、社区验证过，同类里的首选\n"
+    "6~7 = 能用、解决问题，但有短板（文档少 / 场景窄 / 维护不勤 / 有更好的替代品）\n"
+    "3~5 = 勉强可用，只在很特定的情况下才值得用\n"
+    "1~2 = 质量差或几乎没法用\n"
+    "要求：\n"
+    "1. 只根据给的信息判断，不要编造。信息不足就往中间给（6 或 7），别给高分。\n"
+    "2. 要拉开差距。绝大多数资源是「能用」到「成熟好用」之间，也就是 6~9 分；"
+    "10 分只留给官方出品和事实标准，不要轻易给。\n"
+    "3. GitHub star 是重要参考：几千 star 说明社区验证过，100 star 说明只是小众工具。"
+    "但别只看 star——star 少但文档清楚、解决具体问题的也能到 7 分。\n"
+    "4. 介绍里提到的负面信息（alpha / beta / 已停止维护 / 需要自行编译 / 仅限某平台）"
+    "要把分数往下压。\n"
+    "5. 官方出品（godotengine 组织、Godot 官方插件库收录的官方工具）可以从 9 分起评。"
+)
+
+
+def build_material(r):
+    """把条目里已有的信息拼成给 AI 的材料。"""
+    m = [f"标题：{r.get('title', '')}", f"链接：{r.get('url', '')}"]
+    if r.get("description"):
+        m.append(f"介绍：{r['description']}")
+    if r.get("topic"):
+        m.append(f"主题：{r['topic']}")
+    if r.get("category"):
+        m.append(f"形态：{r['category']}")
+    if r.get("tags"):
+        m.append(f"标签：{'、'.join(r['tags'])}")
+    if r.get("starsReal") and r.get("stars"):
+        m.append(f"GitHub star：{r['stars']}（真实值）")
+    elif r.get("stars"):
+        m.append(f"推荐指数：{r['stars']}（非 GitHub star，参考价值有限）")
+    if r.get("source"):
+        m.append(f"来源站点：{r['source']}")
+    if r.get("godotUsage"):
+        m.append(f"在 Godot 里怎么用：{r['godotUsage']}")
+    return "\n".join(m)
+
+
+def call_ai(material, model_idx=0):
+    """调一次 AI。返回 (score, reason) 或 None。
+
+    拥堵（429/503/403）时换备用模型重试，全部堵死就返回 None 交给外层等一会儿。
+    """
+    models = [u.AI_MODEL] + [m for m in u.AI_MODEL_FALLBACKS if m != u.AI_MODEL]
+    payload = {
+        "model": models[model_idx],
+        "messages": [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": material
+             + '\n\n严格按 JSON 返回，不要输出别的东西：'
+             + '{"score": 1到10的整数, "reason": "一句话理由（20字以内）"}'},
+        ],
+        "temperature": 0.3,
+        "max_tokens": 200,          # 只要一个数字加一句话，用不着大配额
+        "thinking": {"type": "disabled"},
+    }
+    tried = set()
+    idx = model_idx
+    for _ in range(3):
+        tried.add(models[idx])
+        try:
+            resp = u.http_post_json(u.AI_ENDPOINT, payload, timeout=u.AI_TIMEOUT, headers={
+                "Authorization": f"Bearer {u.ai_key()}",
+            })
+            msg = resp["choices"][0]["message"]
+            content = (msg.get("content") or "").strip() or \
+                      (msg.get("reasoning_content") or "").strip()
+            if not content:
+                return None
+            m = re.search(r"\{.*\}", content, re.S)
+            if not m:
+                return None
+            obj = json.loads(m.group(0))
+            try:
+                score = int(obj.get("score"))
+            except (TypeError, ValueError):
+                return None
+            return max(1, min(10, score)), (obj.get("reason") or "").strip()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503, 403):
+                print(f"    AI 报错 HTTP {e.code}，跳过这条", flush=True)
+                return None
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8", "ignore")[:120]
+            except Exception:
+                pass
+            if ("1302" in detail) or ("1303" in detail) or ("额度" in detail):
+                print(f"    AI 额度用尽：{detail}", flush=True)
+                return None
+            nxt = next((i for i in range(len(models)) if models[i] not in tried), None)
+            if nxt is None:
+                print(f"    所有模型都拥堵（HTTP {e.code}），稍后重试", flush=True)
+                return None
+            print(f"    {models[idx]} 拥堵，换 {models[nxt]}", flush=True)
+            idx = nxt
+            payload["model"] = models[idx]
+    return None
+
+
+def save(data):
+    """原子写：先写临时文件再替换，中途被 kill 也不会把 resources.json 写坏。"""
+    tmp = JSON_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, JSON_PATH)
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    limit = None
+    for i, a in enumerate(sys.argv):
+        if a == "--limit" and i + 1 < len(sys.argv):
+            try:
+                limit = int(sys.argv[i + 1])
+            except ValueError:
+                print("--limit 后面要跟整数", flush=True)
+                return 1
+
+    if not u.ai_key():
+        print(f"没检测到 {u.AI_KEY_ENV}，无法评分", flush=True)
+        return 1
+
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    resources = data.get("resources", [])
+
+    todo = [r for r in resources if not r.get("score")]
+    have = len(resources) - len(todo)
+    print(f"精选库共 {len(resources)} 条：已有评分 {have} 条，待评 {len(todo)} 条", flush=True)
+
+    if dry:
+        for r in todo[:10]:
+            print("  待评:", r.get("title", "")[:50])
+        if len(todo) > 10:
+            print(f"  …… 还有 {len(todo) - 10} 条")
+        print("（试跑模式：没有调 AI，也没有改文件）", flush=True)
+        return 0
+
+    if not todo:
+        print("没有需要评的条目。", flush=True)
+        return 0
+
+    if limit:
+        todo = todo[:limit]
+        print(f"本次只评 {len(todo)} 条（--limit {limit}）", flush=True)
+
+    done = failed = 0
+    interval = u.AI_MIN_INTERVAL
+    t0 = time.time()
+    for i, r in enumerate(todo, 1):
+        title = r.get("title", "")[:44]
+        print(f"[{i}/{len(todo)}] {title}", flush=True)
+        res = None
+        for attempt in range(3):
+            res = call_ai(build_material(r))
+            if res is not None:
+                break
+            wait = interval + 30 * (attempt + 1)
+            print(f"    {wait:.0f} 秒后重试（{attempt + 1}/3）", flush=True)
+            time.sleep(wait)
+        if res is None:
+            failed += 1
+            print("    放弃这条", flush=True)
+            continue
+
+        score, reason = res
+        r["score"] = score
+        r["tier"] = r.get("tier") or "精选"
+        if reason and not r.get("aiReason"):
+            r["aiReason"] = reason
+        done += 1
+        print(f"    → {score} 分  {reason}", flush=True)
+        save(data)          # 每条都落盘，中断不丢
+
+        gap = interval - (time.time() - t0)
+        if gap > 0:
+            time.sleep(max(0, u.AI_MIN_INTERVAL))
+
+    from collections import Counter
+    dist = Counter(r.get("score") for r in resources if r.get("score"))
+    print(f"\n本次评了 {done} 条，放弃 {failed} 条", flush=True)
+    print("精选库当前分数分布：" + "  ".join(
+        f"{k}分×{v}" for k, v in sorted(dist.items(), key=lambda x: -(x[0] or 0))), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

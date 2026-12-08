@@ -934,6 +934,17 @@ function starHtml(r) {
   return '';
 }
 
+// 10 分制的分数配一句人话注解。分数只表示质量高低，跟「进哪个库」是两件事，
+// 所以精选库里出现 6 分、7 分很正常——够格进精选库只说明它过了门槛。
+function scoreHint(s) {
+  const n = Number(s);
+  if (n >= 10) return '官方出品或事实上的行业标准，提到这个领域就会想到它';
+  if (n >= 8) return '成熟好用、文档清楚、社区验证过，同类里的首选';
+  if (n >= 6) return '能用、解决问题，但有短板（文档少 / 场景窄 / 维护不勤 / 有更好的替代品）';
+  if (n >= 3) return '勉强可用，只在很特定的情况下才值得用';
+  return '质量差或几乎没法用';
+}
+
 // 条目的详情补充：AI 评分、怎么用、AI 的判断。
 // 三个库都要显示——AI 写好的「怎么用」是它判定该收的依据，以前只有「今日新鲜」显示，
 // 精选库条目虽然也有（从新鲜库晋升上来的）却因为 state.lib 判断被整段跳过，白扔了。
@@ -962,8 +973,10 @@ function freshDetailHtml(r) {
     const note = state.lib === 'fresh'
       ? '（新项目，还没经过时间检验）'
       : '';
+    // 10 分制 + 一句人话注解。分数只表示质量高低，跟「进哪个库」是两件事，
+    // 所以精选库里出现 6 分、7 分很正常——够格进精选库只说明过了门槛。
     parts.push(`<div class="d-sec">AI 评估</div>
-    <div class="d-desc">评分 ${esc(r.score)} / 5${r.freshType ? ` · ${esc(r.freshType)}` : ''}${note}</div>`);
+    <div class="d-desc">评分 ${esc(r.score)} / 10${r.freshType ? ` · ${esc(r.freshType)}` : ''}${note}<br>${esc(scoreHint(r.score))}</div>`);
   }
   if (r.godotUsage) {
     parts.push(`<div class="d-sec">怎么用</div>
@@ -1160,8 +1173,13 @@ function cardHtml(r) {
   const freshBadge = isFreshLib && r.freshType
     ? `<span class="fresh-tag ${r.freshType === '今日新建' ? 'new' : ''}">${esc(r.freshType)}</span>`
     : '';
-  const scoreBadge = isFreshLib && r.score
-    ? `<span class="score-tag" title="AI 评分（1~5）。这个库收的是新项目，还没经过时间检验">AI ${esc(r.score)} 分</span>`
+  // AI 评分：精选库和新鲜库都显示。分数是 10 分制、只表示质量高低，
+  // 跟「进哪个库」无关，所以精选库里出现 6 分、7 分很正常——这正是它该有的区分度。
+  // 归档条目不显示评分（那里的重点是「为什么没达标」）。
+  const scoreBadge = !isArchLib && r.score
+    ? `<span class="score-tag" title="AI 评分（1~10），只衡量质量高低。${
+        isFreshLib ? '这个库收的是新项目，还没经过时间检验' : '够格进精选库只说明它过了门槛，不代表是同类里最好的'
+      }">AI ${esc(r.score)} 分</span>`
     : '';
   // 归档条目在卡片上直接给出原因，不用点进详情才看得到
   const archBadge = isArchLib && r.archiveReason
