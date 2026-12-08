@@ -4010,6 +4010,78 @@
       "tier": "精选",
       "godotUsage": "将插件放在res://addons/目录下，在Godot编辑器的插件管理器中启用，然后可以在导入器面板和检查器面板中使用Aseprite相关功能",
       "aiReason": "成熟的动画导入工具"
+    },
+    {
+      "id": "gh-theduckcow-godot-road-generator",
+      "title": "道路生成器（Godot Road Generator）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "道路",
+        "交通",
+        "程序生成"
+      ],
+      "url": "https://github.com/TheDuckCow/godot-road-generator",
+      "description": "一个Godot插件，用于创建3D高速公路/街道和车道跟随交通系统。支持Godot 4，提供道路生成和交通模拟功能，包含详细教程和示例场景。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2022-10-16",
+      "origin": "GitHub检索",
+      "stars": 1299,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 5,
+      "tier": "精选",
+      "godotUsage": "下载最新版本，将addons/road-generator文件夹复制到项目中，通过RoadGenerator节点创建道路和交通系统",
+      "aiReason": "功能完整、文档完善、社区活跃"
+    },
+    {
+      "id": "gh-maran23-script-ide",
+      "title": "脚本IDE（Script IDE）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "脚本",
+        "编辑器",
+        "效率"
+      ],
+      "url": "https://github.com/Maran23/script-ide",
+      "description": "将 Godot 的脚本编辑界面转换为 IDE 风格，支持多行标签、分割视图、脚本大纲和快速搜索功能。可自定义大纲显示顺序，隐藏私有成员，支持快速覆盖父类方法。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2023-10-01",
+      "origin": "GitHub检索",
+      "stars": 1075,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 5,
+      "tier": "精选",
+      "godotUsage": "将插件文件夹复制到 Godot 项目的 addons 目录中，在项目设置中启用插件即可使用",
+      "aiReason": "成熟插件，功能完善"
+    },
+    {
+      "id": "gh-appsinacup-godot-rapier-physics",
+      "title": "Rapier 物理引擎（Godot Rapier Physics）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "物理引擎",
+        "2D/3D",
+        "液体模拟"
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics",
+      "description": "Godot 的 2D/3D 物理引擎替代方案，支持液体模拟、确定性模拟、状态序列化及无幽灵碰撞。",
+      "week": "2026-W47",
+      "added": "2026-12-08",
+      "published": "2023-10-26",
+      "origin": "GitHub检索",
+      "stars": 1067,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "物理",
+      "score": 5,
+      "tier": "精选",
+      "godotUsage": "在 Godot 项目中下载插件或手动将 addons 文件夹放入工程，在项目设置 -> 高级设置 -> 物理 -> 2D 或 3D 中将物理引擎切换为 Rapier2D 或 Rapier3D。",
+      "aiReason": "成熟物理引擎插件，性能与稳定性优于原生。"
     }
   ]
 }

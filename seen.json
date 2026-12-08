@@ -33,7 +33,19 @@
     "https://godotshaders.com/shader/voxel-terrain": "2026-12-08",
     "https://godotshaders.com/shader/squiggle-paper-cut-out-shader": "2026-12-08",
     "https://github.com/viniciusgerevini/godot-aseprite-wizard": "2026-12-08",
-    "https://godotshaders.com/shader/raymarch-terrain": "2026-12-08"
+    "https://godotshaders.com/shader/raymarch-terrain": "2026-12-08",
+    "https://github.com/bingeljell/image-to-3dlab": "2026-12-08",
+    "https://godotshaders.com/shader/ground-fog-shader-drifting-low-mist-no-fog-volumes": "2026-12-08",
+    "https://github.com/theduckcow/godot-road-generator": "2026-12-08",
+    "https://godotshaders.com/shader/alternative-checkboard-pattern-optical-illusion": "2026-12-08",
+    "https://godotshaders.com/shader/frost-and-freeze-for-2d-sprites-smooth-or-pixel-art": "2026-12-08",
+    "https://github.com/maran23/script-ide": "2026-12-08",
+    "https://godotshaders.com/shader/volumetric-light-beam-radiation": "2026-12-08",
+    "https://github.com/rykode/golem": "2026-12-08",
+    "https://godotshaders.com/shader/wet-character-overlay-rain-on-skin-hair-and-cloth": "2026-12-08",
+    "https://godotshaders.com/shader/damage-low-health-vignette-with-heartbeat-pulse": "2026-12-08",
+    "https://github.com/appsinacup/godot-rapier-physics": "2026-12-08",
+    "https://godotshaders.com/shader/sauna-steam-procedural-rising-steam-plume": "2026-12-08"
   },
   "lastStarRefresh": "2026-12-08"
 }
