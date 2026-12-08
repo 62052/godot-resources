@@ -173,6 +173,67 @@ def save(data):
     os.replace(tmp, JSON_PATH)
 
 
+def acquire_lock():
+    """保证同一时间只有一个 rescore 在跑。返回锁文件路径，失败返回 None。
+
+    为什么必须有：每条评完就把整个 resources.json 写一遍，而两个进程各自
+    在内存里持有一份完整数据。先后写盘时，后写的会用自己那份（可能是几十分钟前
+    读进来的）整个盖掉先写的——先写的那几条评分就悄悄丢了，文件还是合法的 JSON，
+    git diff 里也看不出来。实测就撞过一次：重复启动的第二份把进度搅乱后退出了。
+
+    做法是独占创建 .rescore.lock（O_EXCL，已存在就失败），进程结束时不删它——
+    靠文件里的 PID 判断原进程还在不在，死了就允许接管，免得被 kill 后留个死锁。
+    """
+    lock = JSON_PATH + ".rescore.lock"
+    # 先看一眼锁文件里是谁。文件存在但原进程已经死了 → 是残留锁，直接接管。
+    # 这一步必须在 O_EXCL 之前：O_EXCL 只认「文件在不在」，不认「主人还活着吗」，
+    # 只靠它的话，上次被 kill 留下的锁会让脚本永远起不来。
+    if os.path.exists(lock):
+        try:
+            with open(lock, "r", encoding="utf-8") as f:
+                pid = int((f.read() or "0").strip())
+        except (ValueError, OSError):
+            pid = 0
+        if pid and pid != os.getpid() and _pid_alive(pid):
+            print(f"已有一个 rescore 在跑（PID {pid}），本次不启动。", flush=True)
+            print(f"（如果确定那个已经死了，删掉 {lock} 再跑）", flush=True)
+            return None
+        # 读不出 PID / 原进程已退出：残留锁，删掉重建
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        # 极小概率的并发抢锁（两个进程同时通过上面的检查），按「别人在跑」处理
+        print(f"已有一个 rescore 在跑（锁文件 {lock} 刚被别人创建），本次不启动。", flush=True)
+        return None
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(str(os.getpid()))
+    return lock
+
+
+def _pid_alive(pid):
+    """Windows 上没有 os.kill(pid, 0) 的等价物，用 OpenProcess 试一下。"""
+    if os.name == "nt":
+        import ctypes
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        handle = ctypes.windll.kernel32.OpenProcess(
+            PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            return False
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return True
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True     # 进程在，只是没权限问
+
+
 def main():
     dry = "--dry-run" in sys.argv
     limit = None
@@ -187,6 +248,12 @@ def main():
     if not u.ai_key():
         print(f"没检测到 {u.AI_KEY_ENV}，无法评分", flush=True)
         return 1
+
+    lock = None
+    if not dry:
+        lock = acquire_lock()
+        if lock is None:
+            return 1
 
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -206,6 +273,11 @@ def main():
 
     if not todo:
         print("没有需要评的条目。", flush=True)
+        if lock:
+            try:
+                os.remove(lock)
+            except OSError:
+                pass
         return 0
 
     if limit:
@@ -261,6 +333,13 @@ def main():
     print(f"\n本次评了 {done} 条，放弃 {failed} 条", flush=True)
     print("精选库当前分数分布：" + "  ".join(
         f"{k}分×{v}" for k, v in sorted(dist.items(), key=lambda x: -(x[0] or 0))), flush=True)
+
+    # 正常跑完就主动放锁；被 kill 时来不及删，靠 acquire_lock 里的 PID 存活判断兜底
+    if lock:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
     return 0
 
 
