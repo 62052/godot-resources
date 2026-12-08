@@ -32,21 +32,40 @@ JSON_PATH = u.JSON_PATH
 SYSTEM = (
     "你是一个 Godot 游戏开发资源库的编辑。给你一条已经收录的资源，"
     "请给它的质量打分（1~10 的整数）。\n"
+    "\n"
+    "先想清楚：这个分数是给**正在做游戏的开发者**看的，"
+    "他要用它来判断「这东西值不值得我花时间」。"
+    "所以分数衡量的是**对开发者的实用价值**，不是权威性、不是名气、不是新闻价值。\n"
+    "\n"
     "打分锚点（照着这个给，不要一律给满分）：\n"
-    "10 = 官方出品或事实上的行业标准，提到这个领域就会想到它\n"
-    "8~9 = 成熟好用、文档清楚、社区验证过，同类里的首选\n"
+    "10 = 开发者几乎离不开它：同类里没有替代品，或替代品明显更差。"
+    "典型是官方文档主站、事实上的行业标准库。\n"
+    "8~9 = 成熟好用、文档清楚、社区验证过，同类里的首选。遇到具体问题我会先想到它。\n"
     "6~7 = 能用、解决问题，但有短板（文档少 / 场景窄 / 维护不勤 / 有更好的替代品）\n"
     "3~5 = 勉强可用，只在很特定的情况下才值得用\n"
     "1~2 = 质量差或几乎没法用\n"
+    "\n"
     "要求：\n"
     "1. 只根据给的信息判断，不要编造。信息不足就往中间给（6 或 7），别给高分。\n"
     "2. 要拉开差距。绝大多数资源是「能用」到「成熟好用」之间，也就是 6~9 分；"
-    "10 分只留给官方出品和事实标准，不要轻易给。\n"
+    "10 分要极少给，必须是「同类里真的没有替代品」才给。\n"
     "3. GitHub star 是重要参考：几千 star 说明社区验证过，100 star 说明只是小众工具。"
     "但别只看 star——star 少但文档清楚、解决具体问题的也能到 7 分。\n"
     "4. 介绍里提到的负面信息（alpha / beta / 已停止维护 / 需要自行编译 / 仅限某平台）"
     "要把分数往下压。\n"
-    "5. 官方出品（godotengine 组织、Godot 官方插件库收录的官方工具）可以从 9 分起评。"
+    "\n"
+    "5. 【重要】不要因为「官方」就给高分。「官方出品」不等于「开发者离不开」，"
+    "这两件事没有必然关系。官方也可能发布对开发者没用的东西。\n"
+    "   - 官方文档、官方教程、官方示例：开发者真会反复查、照着做 → 可以给 8~10\n"
+    "   - 官方工具、官方插件：能直接装进项目用 → 按好用程度给 7~9\n"
+    "   - 官方新闻、公告、赞助商消息、版本发布通知、捐赠、平台支持声明、"
+    "作品集视频 → 开发者不会拿它写代码，给 2~4 分。理由要写「是资讯不是资源」\n"
+    "   - 拿不准是资源还是资讯时，看它能不能帮开发者**做出一行代码或解决一个具体问题**，"
+    "不能就给低分。\n"
+    "\n"
+    "6. 理由里不要用「官方出品」「权威」这类空话当主要依据，"
+    "要写具体的东西：它解决什么问题、为什么同类里首选、有什么短板。"
+    "比如写「地形生成事实标准，生态成熟」而不是「官方出品」。\n"
 )
 
 
@@ -259,9 +278,24 @@ def main():
         data = json.load(f)
     resources = data.get("resources", [])
 
-    todo = [r for r in resources if not r.get("score")]
-    have = len(resources) - len(todo)
-    print(f"精选库共 {len(resources)} 条：已有评分 {have} 条，待评 {len(todo)} 条", flush=True)
+    # --rescore-official-high：只重评「官方来源且分数 ≥8」的条目。
+    # 为什么需要：这些分是旧提示词给的，那版把「官方出品」当成免检通行证
+    # （锚点写的是「10 = 官方出品或事实上的行业标准」），于是赞助商新闻、
+    # 版本公告都拿了 9~10 分。新提示词改成看实用价值，这批必须重评。
+    # 只挑官方来源，避免把社区里已经评得合理的分数再抖一遍——AI 评分有随机性，
+    # 重复评只会让好分数无故变差。
+    rescore_official = "--rescore-official-high" in sys.argv
+    if rescore_official:
+        todo = [r for r in resources
+                if r.get("source") in ("官方", "官方文档")
+                and (r.get("score") or 0) >= 8]
+        print(f"重评模式：官方来源且 ≥8 分的条目，共 {len(todo)} 条", flush=True)
+        for r in todo:
+            print(f"  · {r.get('score')} 分 | {r.get('title', '')[:44]}", flush=True)
+    else:
+        todo = [r for r in resources if not r.get("score")]
+        have = len(resources) - len(todo)
+        print(f"精选库共 {len(resources)} 条：已有评分 {have} 条，待评 {len(todo)} 条", flush=True)
 
     if dry:
         for r in todo[:10]:
@@ -311,12 +345,18 @@ def main():
             continue
 
         score, reason = res
+        old = r.get("score")
         r["score"] = score
         r["tier"] = r.get("tier") or "精选"
-        if reason and not r.get("aiReason"):
+        # 补分模式下不覆盖已有理由（那是当初送审时写的，可能比一句评分理由更详细）；
+        # 重评模式下必须覆盖，否则分数变了、理由还留着旧提示词那句「官方出品」空话。
+        if reason and (rescore_official or not r.get("aiReason")):
             r["aiReason"] = reason
         done += 1
-        print(f"    → {score} 分  {reason}", flush=True)
+        if rescore_official and old is not None and old != score:
+            print(f"    → {old} → {score} 分  {reason}", flush=True)
+        else:
+            print(f"    → {score} 分  {reason}", flush=True)
         save(data)          # 每条都落盘，中断不丢
 
         # 间隔要跟「上一条什么时候发出去的」比，不是跟整轮开始比。
