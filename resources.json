@@ -4626,6 +4626,102 @@
       "godotUsage": "在 Godot 项目中下载插件或手动将 addons 文件夹放入工程，在项目设置 -> 高级设置 -> 物理 -> 2D 或 3D 中将物理引擎切换为 Rapier2D 或 Rapier3D。",
       "aiReason": "成熟物理引擎插件，性能与稳定性优于原生。",
       "score": 7
+    },
+    {
+      "id": "gh-don-tnowe-godot-resources-as-sheets-plugin",
+      "title": "资源表格编辑器插件",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "批量编辑",
+        "表格",
+        "资源管理"
+      ],
+      "url": "https://github.com/don-tnowe/godot-resources-as-sheets-plugin",
+      "description": "Godot 4 插件，允许将资源文件夹以表格形式编辑，支持批量修改数值、颜色、布尔值，具备 CSV 导入导出、多选编辑、GDScript 过滤与排序功能。",
+      "week": "2026-W48",
+      "added": "2026-12-08",
+      "published": "2022-09-20",
+      "origin": "GitHub检索",
+      "stars": 1039,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4 编辑器中通过菜单栏「项目」->「插件」安装，启用后会在编辑器底部出现新标签页，点击即可将选中的资源文件夹以表格形式查看和编辑，支持多选单元格批量修改、CSV 导入导出及 GDScript 表达式过滤。",
+      "aiReason": "解决批量编辑资源痛点，功能强大且成熟。"
+    },
+    {
+      "id": "gh-jame581-godotprompter",
+      "title": "Godot编程助手（GodotPrompter）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "编程",
+        "效率"
+      ],
+      "url": "https://github.com/jame581/GodotPrompter",
+      "description": "为Godot 4.x游戏开发提供AI编程助手专用技能框架，包含59个专业技能，覆盖项目设置、架构、游戏系统、输入处理、物理、2D/3D系统、动画、着色器、音频、UI、多人游戏、网络服务、本地化、程序化生成、XR/VR、原生扩展、多线程、移动和Web发布、渲染管线、优化、GDScript/C#模式等。支持Godot 4.3+，包含GDScript和C#示例，并已针对Godot 4.8进行更新。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2026-04-04",
+      "origin": "GitHub检索",
+      "stars": 1030,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过Claude Code安装：claude plugins marketplace add jame581/skillsmith，然后claude plugins install godot-prompter@skillsmith",
+      "aiReason": "AI编程助手Godot专用技能库"
+    },
+    {
+      "id": "gh-quaint-studios-reia",
+      "title": "Reia 开源 RPG（Reia）",
+      "category": "项目与作品展示",
+      "tags": [
+        "RPG",
+        "开源",
+        "多人"
+      ],
+      "url": "https://github.com/Quaint-Studios/Reia",
+      "description": "一款使用 Godot 和 Rust 构建的动作冒险 RPG 游戏，支持单人、多人在线和 MMO 模式。玩家可以探索世界、管理经济、参与故事剧情。项目包含专门设计的 Rust 网络代码库 Sustenet。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2019-11-10",
+      "origin": "GitHub检索",
+      "stars": 1020,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "克隆仓库后使用 Godot 4.x 打开项目，按照 Getting Started Guide 设置",
+      "aiReason": "大型开源 RPG 游戏项目，有完整文档"
+    },
+    {
+      "id": "sh-95ffef9456",
+      "title": "复古 CRT 屏幕特效（CRT Screen）",
+      "category": "素材与模板",
+      "tags": [
+        "复古",
+        "后处理",
+        "Shader"
+      ],
+      "url": "https://godotshaders.com/shader/crt-screen-scanlines-curvature-rgb-mask-vignette/",
+      "description": "一款轻量级全屏 CRT 效果 Shader，包含扫描线、屏幕曲率、RGB 色差和暗角效果，专为复古街机和像素艺术风格设计。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2026-11-30",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 ShaderMaterial 的 Shader 文本中粘贴代码，将渲染模式设为 'Unshaded' 并开启 'Transparent'，作为全屏 CanvasItem 节点或 Viewport 的后处理 Shader 使用。",
+      "aiReason": "复古风格必备，效果成熟稳定。"
     }
   ]
 }

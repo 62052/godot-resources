@@ -98,6 +98,30 @@
       "freshType": "今日更新",
       "godotUsage": "将 addons/godot_mcp 文件夹复制到项目 addons 目录，在项目设置中启用插件，然后安装并运行 Node.js 服务器",
       "aiReason": "付费工具，非开源"
+    },
+    {
+      "id": "gh-anomaleigh-gdnc",
+      "title": "GDScript原生编译器（GDNC）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "性能优化",
+        "编译器"
+      ],
+      "url": "https://github.com/anomaleigh/gdnc",
+      "description": "GDNC是一个将GDScript编译为C++的原生编译器，在导出时自动替换脚本文件，可提升高达17倍的性能。支持Godot 4.8 rc2，兼容Windows、Linux、macOS和Android平台，iOS和visionOS需要Mac和Xcode。无需学习新语法，保持原有开发体验。",
+      "week": "2026-W49",
+      "added": "2026-12-08",
+      "published": "2026-12-01",
+      "origin": "GitHub检索",
+      "stars": 61,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "构建/发布",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "作为扩展安装后，在导出项目时自动将GDScript编译为C++，无需修改现有代码，使用Godot标准导出流程即可",
+      "aiReason": "性能提升显著，但项目较新",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-08"
