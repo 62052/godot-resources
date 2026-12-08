@@ -10,3 +10,4 @@ __pycache__/
 
 # 本地试跑日志
 dryrun*.log
+rescore*.log

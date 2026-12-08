@@ -131,14 +131,30 @@ def call_ai(material, model_idx=0):
             print(f"    {models[idx]} 拥堵，换 {models[nxt]}", flush=True)
             idx = nxt
             payload["model"] = models[idx]
+        except Exception as e:
+            # 超时、连接被掐、回答格式怪……全都不该让整轮崩掉。
+            # 第一次实测就是漏了这个：ssl 读超时抛 TimeoutError，而这里只 catch 了
+            # HTTPError，结果 211 条一条都没评完就整个脚本挂了。
+            # 当成拥堵处理：还有没用过的模型就换一个，都试过就返回 None 交给外层等。
+            nxt = next((i for i in range(len(models)) if models[i] not in tried), None)
+            if nxt is None:
+                print(f"    {type(e).__name__}: {str(e)[:80]}，稍后重试", flush=True)
+                return None
+            print(f"    {type(e).__name__}，换 {models[nxt]}", flush=True)
+            idx = nxt
+            payload["model"] = models[idx]
     return None
 
 
 def save(data):
-    """原子写：先写临时文件再替换，中途被 kill 也不会把 resources.json 写坏。"""
+    """原子写：先写临时文件再替换，中途被 kill 也不会把 resources.json 写坏。
+
+    缩进必须跟 update.py 一致（indent=2），否则整个文件会重排，
+    git diff 变成几千行的格式噪音，真正的改动（多了 score）反而被淹没。
+    """
     tmp = JSON_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, JSON_PATH)
 
 
@@ -189,7 +205,14 @@ def main():
         print(f"[{i}/{len(todo)}] {title}", flush=True)
         res = None
         for attempt in range(3):
-            res = call_ai(build_material(r))
+            try:
+                res = call_ai(build_material(r))
+            except Exception as e:
+                # 单条出任何意外都不该让整轮停掉：211 条要跑一个多小时，
+                # 撞一次怪数据就全白跑。记下来跳过，下一条继续。
+                print(f"    意外错误 {type(e).__name__}: {str(e)[:80]}，跳过这条", flush=True)
+                res = None
+                break
             if res is not None:
                 break
             wait = interval + 30 * (attempt + 1)
