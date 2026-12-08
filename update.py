@@ -133,9 +133,16 @@ SHADER_MAX_PER_RUN = 3
 # 落回默认的「插件/工具」——着色器就会被错归成插件。
 # 查了 28 条存量着色器条目：topic 多为「渲染/Shader」「后处理」「水体」等，
 # category 绝大多数是「素材与模板」。所以兜底取这两个。
-KIND_TOPIC = {"news": "版本动态", "asset": "插件/工具", "repo": "插件/工具",
+# 兜底映射的值必须是站内真实存在的 topic/category，否则前端会出现一个
+# 点进去是空的幽灵筛选项（test_sources.py 就在盯这个）。
+#
+# news 原来映射到「版本动态 / 资讯与版本动态」，但官方 RSS 已经关掉，
+# 站内那 5 条新闻也移进归档库了，这两个值现在站内一条都没有。
+# news 的代码路径还完整留着（只是 main() 不再调用 RSS 抓取），
+# 万一以后重开 RSS，落到这里就会造出幽灵分类，所以改指向真实存在的值。
+KIND_TOPIC = {"news": "入门/综合", "asset": "插件/工具", "repo": "插件/工具",
               "shader": "渲染/Shader", "reddit": "入门/综合"}
-KIND_CATEGORY = {"news": "资讯与版本动态", "asset": "插件与编辑器工具",
+KIND_CATEGORY = {"news": "官方入口与文档", "asset": "插件与编辑器工具",
                  "repo": "插件与编辑器工具", "shader": "素材与模板",
                  "reddit": "项目与作品展示"}
 KIND_TAG = {"news": "官方资讯", "asset": "官方插件库", "repo": "开源项目",

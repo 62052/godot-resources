@@ -1,4 +1,124 @@
 {
-  "resources": [],
-  "lastUpdated": "2026-12-07"
+  "resources": [
+    {
+      "id": "news-4.8-rc2",
+      "title": "Godot 4.8 发布候选 RC 2",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "发布候选",
+        "4.8",
+        "临近正式版"
+      ],
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+      "description": "Godot 4.8 第二个发布候选（RC2）上线，说明引擎已基本稳定、临近正式发布。RC 阶段主要修最后一轮 bug，不新增功能，想尝鲜可用，正式项目建议等正式版。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 0,
+      "starsReal": false,
+      "added": "2026-12-06",
+      "score": 10,
+      "tier": "精选",
+      "aiReason": "官方引擎版本，行业标准",
+      "archivedAt": "2026-12-08",
+      "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
+      "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    },
+    {
+      "id": "news-w4-console",
+      "title": "W4 Games 向基金会捐赠主机移植技术",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "主机移植",
+        "W4 Games",
+        "基金会"
+      ],
+      "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+      "description": "W4 Games 把商业主机移植技术捐给了 Godot 基金会，意味着未来开发者上主机（Switch/Xbox/PS）的门槛可能降低。对想做主机发布的人是重要利好。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 0,
+      "starsReal": false,
+      "added": "2026-12-06",
+      "score": 9,
+      "tier": "精选",
+      "aiReason": "官方技术捐赠，降低主机移植门槛",
+      "archivedAt": "2026-12-08",
+      "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
+      "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    },
+    {
+      "id": "news-vision-pro",
+      "title": "Godot 支持 Apple Vision Pro",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "Apple Vision Pro",
+        "XR"
+      ],
+      "url": "https://godotengine.org/article/godot-apple-vision-pro/",
+      "description": "从 Godot 4.8 起，用 Godot XR 平台做的项目可直接原生运行在 Apple Vision Pro（M2 和 M5 芯片）。做 VR/XR 内容的开发者可以关注。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 0,
+      "starsReal": false,
+      "added": "2026-12-06",
+      "score": 9,
+      "tier": "精选",
+      "aiReason": "官方原生支持，行业标准",
+      "archivedAt": "2026-12-08",
+      "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
+      "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    },
+    {
+      "id": "news-showreel-2026",
+      "title": "Godot 2026 年度作品集（Showreel）",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "Showreel",
+        "作品集",
+        "灵感"
+      ],
+      "url": "https://godotengine.org/article/godot-showreel-2026/",
+      "description": "Godot 2026 年度作品集发布，从 422 份投稿里精选出社区最佳作品。适合找灵感、了解引擎能做多好。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 0,
+      "starsReal": false,
+      "added": "2026-12-06",
+      "score": 9,
+      "tier": "精选",
+      "aiReason": "官方出品，社区精选作品集",
+      "archivedAt": "2026-12-08",
+      "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
+      "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    },
+    {
+      "id": "news-manus-sponsor",
+      "title": "Manus 成为 Godot 基金会白金赞助商",
+      "category": "资讯与版本动态",
+      "topic": "版本动态",
+      "tags": [
+        "赞助",
+        "基金会",
+        "生态"
+      ],
+      "url": "https://godotengine.org/article/partners_manus_sponsorship_2026_announcement/",
+      "description": "Manus 成为 Godot 基金会白金赞助商，为引擎的持续免费、开源开发提供资金支持。是生态健康的一个信号。",
+      "week": "2026-W49",
+      "source": "官方",
+      "stars": 0,
+      "starsReal": false,
+      "added": "2026-12-06",
+      "score": 9,
+      "tier": "精选",
+      "aiReason": "官方赞助信息，生态健康指标",
+      "archivedAt": "2026-12-08",
+      "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
+      "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    }
+  ],
+  "lastUpdated": "2026-12-08"
 }
