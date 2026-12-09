@@ -297,6 +297,56 @@
       "godotUsage": "通过GDExtension将Microsoft GDK、XBOX Services、PlayFab和GameInput绑定到Godot 4，放在res://addons目录下，通过Xbox*类在GDScript或C#中调用",
       "aiReason": "官方Xbox开发示例，功能完整",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-fedyfausto-jetstudio",
+      "title": "JetStudio（JetStudio）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "微控制器",
+        "3D渲染",
+        "嵌入式"
+      ],
+      "url": "https://github.com/fedyfausto/JetStudio",
+      "description": "一个基于 Godot 和 Jet 引擎的微控制器游戏引擎，提供类似 Godot 的 3D 桌面编辑器，支持在 Arduino Nano ESP32 上运行。当前版本为 0.8.0 beta，使用 C++17 编写，包含 Jet 渲染器和 JetScript 脚本语言。",
+      "week": "2026-W50",
+      "added": "2026-12-09",
+      "published": "2026-10-26",
+      "origin": "GitHub检索",
+      "stars": 102,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "基于 Godot UI 构建的独立编辑器，但不是 Godot 插件，而是使用 Godot 开发的独立应用",
+      "aiReason": "微控制器游戏引擎，有实用价值但刚起步",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-i-roboticist-godot-coop",
+      "title": "Godot 协作编辑器（godot-coop）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "协作",
+        "编辑器",
+        "实时"
+      ],
+      "url": "https://github.com/i-Roboticist/godot-coop",
+      "description": "实时协作工具，允许多人同时编辑同一个 Godot 项目，场景、脚本、文件和设置实时同步。支持节点操作、脚本共享、跟随视图、游戏测试一起运行等功能。",
+      "week": "2026-W50",
+      "added": "2026-12-09",
+      "published": "2026-10-03",
+      "origin": "GitHub检索",
+      "stars": 99,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "下载独立应用，通过邀请码连接到 Godot 编辑器，在 Co-op dock 中管理协作会话",
+      "aiReason": "实时协作工具，解决多人同时编辑项目需求",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-09"

@@ -77,7 +77,17 @@
     "https://github.com/sparklecatta-lang/xsxb-slash": "2026-12-09",
     "https://github.com/frostysl/deep-sea-runtime": "2026-12-09",
     "https://github.com/elliotfontaine/yard-godot": "2026-12-09",
-    "https://github.com/microsoft/xbox-godot-sample": "2026-12-09"
+    "https://github.com/microsoft/xbox-godot-sample": "2026-12-09",
+    "https://godotshaders.com/shader/pixel-dissolve-2d": "2026-12-09",
+    "https://github.com/tomyud1/godot-mcp": "2026-12-09",
+    "https://github.com/ivanmurzak/godot-mcp": "2026-12-09",
+    "https://github.com/reconworldlab/godot-gaussian-splatting": "2026-12-09",
+    "https://github.com/zengkailin/parametric-topdown-pixel-architecture": "2026-12-09",
+    "https://github.com/fedyfausto/jetstudio": "2026-12-09",
+    "https://github.com/dsh0416/godot-cef": "2026-12-09",
+    "https://github.com/i-roboticist/godot-coop": "2026-12-09",
+    "https://github.com/godothub/godot-minigame": "2026-12-09",
+    "https://github.com/frogcosmonaut/cosmo_tree_gen": "2026-12-09"
   },
   "lastStarRefresh": "2026-12-09"
 }

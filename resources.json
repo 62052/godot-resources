@@ -4935,6 +4935,146 @@
       "tier": "精选",
       "godotUsage": "作为编辑器插件安装，通过编辑器中的表格视图管理资源，可在运行时查询这些资源",
       "aiReason": "成熟插件，文档完善，功能实用"
+    },
+    {
+      "id": "gh-tomyud1-godot-mcp",
+      "title": "Godot MCP（godot-mcp）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "开发工具"
+      ],
+      "url": "https://github.com/tomyud1/godot-mcp",
+      "description": "一个MCP服务器和Godot插件，为AI助手提供完整的Godot编辑器访问权限，支持直接读取、写入和操作场景、脚本、节点和项目设置，无需复制粘贴或上下文切换。适用于Godot 4.4及以上版本，提供69种工具、撤销/重做功能和交互式项目可视化器。",
+      "week": "2026-W42",
+      "added": "2026-12-09",
+      "published": "2026-01-29",
+      "origin": "GitHub检索",
+      "stars": 460,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在Godot中安装插件：Godot 4.7+通过Asset Store搜索'Godlink MCP'安装，4.6及以下版本通过AssetLib搜索'mcp'安装，或手动将addons/godot_mcp/文件夹复制到项目addons/目录。然后在Project Settings中启用Godot MCP插件。配置AI客户端：在Claude Desktop/Cursor等工具中添加MCP服务器配置，命令为'npx -y godot-mcp-server'（Mac/Linux）或'cmd /c npx -y godot-mcp-server'（Windows）。",
+      "aiReason": "成熟的AI辅助开发工具，支持多种AI客户端"
+    },
+    {
+      "id": "gh-ivanmurzak-godot-mcp",
+      "title": "Godot MCP集成（Godot-MCP）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "集成",
+        "C#"
+      ],
+      "url": "https://github.com/IvanMurzak/Godot-MCP",
+      "description": "将AI代理连接到Godot编辑器的插件，支持读取和修改场景、节点、资源和脚本，构建运行C#代码，并查看截图。支持GDScript项目，提供云连接或本地服务器选项。",
+      "week": "2026-W49",
+      "added": "2026-12-09",
+      "published": "2026-06-04",
+      "origin": "GitHub检索",
+      "stars": 410,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "需要安装.NET版本的Godot 4.3+编辑器和.NET 10 SDK，通过命令'godot-cli install-plugin'安装插件，创建C#解决方案，然后启用插件",
+      "aiReason": "成熟的AI集成工具，文档完善"
+    },
+    {
+      "id": "gh-reconworldlab-godot-gaussian-splatting",
+      "title": "3D高斯散射渲染器（gdgs）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "3D渲染",
+        "高斯散射"
+      ],
+      "url": "https://github.com/ReconWorldLab/godot-gaussian-splatting",
+      "description": "Godot引擎的实时3D高斯散射渲染插件，支持Compute和Raster两种渲染后端，提供重新照明功能和碰撞体生成。当前版本3.3.0，支持移动平台和兼容性渲染器。",
+      "week": "2026-W35",
+      "added": "2026-12-09",
+      "published": "2026-03-11",
+      "origin": "GitHub检索",
+      "stars": 318,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将插件下载后放入Godot项目的addons文件夹中，启用插件后可在场景中添加GaussianSplatNode节点来加载和显示3D高斯散射数据",
+      "aiReason": "成熟的实时3D渲染插件"
+    },
+    {
+      "id": "gh-zengkailin-parametric-topdown-pixel-architec",
+      "title": "参数化俯视像素建筑生成器（parametric-topdown-pixel-architecture）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "建筑生成",
+        "像素艺术"
+      ],
+      "url": "https://github.com/Zengkailin/parametric-topdown-pixel-architecture",
+      "description": "本地网页工具，可将参数化3D建筑渲染成2D俯视像素图，支持10种建筑风格和46种建筑类型，导出PNG精灵表或配方文件。配套Godot插件hd2d_scene_tools，可在Godot项目中使用相同参数生成建筑。",
+      "week": "2026-W44",
+      "added": "2026-12-09",
+      "published": "2026-10-26",
+      "origin": "GitHub检索",
+      "stars": 276,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将插件 `addons/hd2d_scene_tools` 放入 Godot 项目的 addons 目录，在 v5/v6 版本中使用相同几何与参数",
+      "aiReason": "成熟工具，文档完善，用户验证"
+    },
+    {
+      "id": "gh-dsh0416-godot-cef",
+      "title": "Godot CEF（godot-cef）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "网页",
+        "渲染"
+      ],
+      "url": "https://github.com/dsh0416/godot-cef",
+      "description": "一个高性能的Chromium嵌入式框架集成，支持在Godot 4.6+中直接渲染网页内容。提供GPU加速渲染、远程调试和JavaScript桥接功能，支持多平台。",
+      "week": "2026-W50",
+      "added": "2026-12-09",
+      "published": "2025-12-31",
+      "origin": "GitHub检索",
+      "stars": 264,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "下载预构建插件到addons文件夹，使用CefTexture节点显示网页内容，通过Project > Tools > Godot CEF Setup进行设置",
+      "aiReason": "成熟稳定的Godot 4网页渲染解决方案"
+    },
+    {
+      "id": "gh-frogcosmonaut-cosmo-tree-gen",
+      "title": "宇宙树木生成器（cosmo_tree_gen）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "程序化生成",
+        "树木",
+        "3D"
+      ],
+      "url": "https://github.com/FrogCosmonaut/cosmo_tree_gen",
+      "description": "Godot 4 的程序化树木生成插件，支持在编辑器中实时创建和调整树木参数，可保存为预设并导出为带 LOD 和碰撞的 glb/glTF 格式。支持树干、分支、叶子的多种配置选项，包括碰撞生成和自动 LOD 系统。",
+      "week": "2026-W47",
+      "added": "2026-12-09",
+      "published": "2026-10-27",
+      "origin": "GitHub检索",
+      "stars": 234,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将 addons/cosmo_tree_gen 文件夹复制到 Godot 项目的 addons 目录，在项目设置中启用插件即可使用",
+      "aiReason": "功能完整、文档齐全的 Godot 4 程序化树木生成工具"
     }
   ]
 }
