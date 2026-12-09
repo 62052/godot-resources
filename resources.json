@@ -4841,6 +4841,100 @@
       "tier": "精选",
       "godotUsage": "在 ShaderMaterial 的 shader file 里粘贴代码，在 Base Color3 或 Emission 通道使用，通过 Uniforms 控制强度、半径和速度。",
       "aiReason": "特效必备，通用性强。"
+    },
+    {
+      "id": "gh-jasonxudeveloper-nino",
+      "title": "Nino（Nino）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "序列化",
+        "C#",
+        "高性能"
+      ],
+      "url": "https://github.com/JasonXuDeveloper/Nino",
+      "description": "专为 C# 设计的高性能二进制序列化库，支持 Godot、Unity、Native AOT 等平台，支持跨语言（Go/Rust/TS）读写相同字节流，具备零分配、线程安全及安全处理不可信输入的特性。",
+      "week": "2026-W49",
+      "added": "2026-12-09",
+      "published": "2022-04-25",
+      "origin": "GitHub检索",
+      "stars": 665,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "存档/数据",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 项目中通过 C# 脚本引用 Nino 库，使用其生成的序列化器对数据进行序列化与反序列化，支持跨语言数据交换。",
+      "aiReason": "高性能跨平台序列化库，Godot C# 开发利器。"
+    },
+    {
+      "id": "gh-tugcantopaloglu-godot-mcp",
+      "title": "Godot MCP服务器（godot-mcp）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "自动化",
+        "工具"
+      ],
+      "url": "https://github.com/tugcantopaloglu/godot-mcp",
+      "description": "一个全面的模型上下文协议(MCP)服务器，让AI助手能够完全控制Godot游戏引擎。提供162种工具，涵盖网络、3D/2D渲染、UI控制、音频效果、动画树、文件I/O、运行时代码执行、属性检查、场景操作、信号管理、物理、项目创建等功能。适用于Godot 4.7版本。",
+      "week": "2026-W49",
+      "added": "2026-12-09",
+      "published": "2026-02-08",
+      "origin": "GitHub检索",
+      "stars": 557,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为MCP服务器安装，通过AI助手控制Godot引擎，支持GDScript和C#/.NET，提供162种工具用于游戏开发",
+      "aiReason": "功能强大且成熟"
+    },
+    {
+      "id": "gh-daxianlee-godot-mcp",
+      "title": "Godot MCP 服务器（godot-mcp）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "开发工具"
+      ],
+      "url": "https://github.com/DaxianLee/godot-mcp",
+      "description": "一款为 Godot 引擎设计的 Model Context Protocol 服务器插件，让 AI 助手能够直接与 Godot 编辑器交互，实现 AI 驱动的游戏开发。支持场景管理、节点操作、脚本编辑、资源管理等核心功能，以及视觉效果、2D开发、游戏玩法等多种工具。支持 Godot 4.x，可在 Windows、macOS、Linux 上运行。",
+      "week": "2026-W03",
+      "added": "2026-12-09",
+      "published": "2026-01-01",
+      "origin": "GitHub检索",
+      "stars": 557,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将 addons/godot_mcp 文件夹复制到 Godot 项目的 addons 目录下，在项目设置中启用 Godot MCP Server 插件，然后在编辑器右侧的 GodotMCP 面板中配置 AI 客户端",
+      "aiReason": "功能全面，文档清晰，支持多种AI客户端"
+    },
+    {
+      "id": "gh-elliotfontaine-yard-godot",
+      "title": "资源管理器（YARD）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "资源管理",
+        "编辑器增强"
+      ],
+      "url": "https://github.com/elliotfontaine/yard-godot",
+      "description": "YARD 是 Godot 编辑器插件，用于管理资源和在运行时查询它们，编辑器中的表格视图是其特色功能。适用于 Godot 4，目前处于活跃开发状态。",
+      "week": "2026-W48",
+      "added": "2026-12-09",
+      "published": "2025-12-16",
+      "origin": "GitHub检索",
+      "stars": 382,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为编辑器插件安装，通过编辑器中的表格视图管理资源，可在运行时查询这些资源",
+      "aiReason": "成熟插件，文档完善，功能实用"
     }
   ]
 }
