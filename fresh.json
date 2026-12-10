@@ -472,6 +472,55 @@
       "godotUsage": "将addons/pixelfx文件夹放入项目res://，通过PixelFX节点调用预设效果或自定义效果",
       "aiReason": "像素特效库实用但接受度低",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-laaielichter-reverseport",
+      "title": "逆向工程工具包（Reverseport）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "逆向",
+        "移植"
+      ],
+      "url": "https://github.com/laaielichter/Reverseport",
+      "description": "一款逆向工程和移植工具包，可读取 Godot .pck 文件并导出为可编辑项目，包括脚本、场景和导入的资源。支持 Godot 3 到 4.7 版本。",
+      "week": "2026-W50",
+      "added": "2026-12-10",
+      "published": "2026-10-12",
+      "origin": "GitHub检索",
+      "stars": 41,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "通过命令行 `npx reverseport setup` 安装，可读取 Godot .pck 文件并导出为可编辑项目",
+      "aiReason": "逆向工程工具，支持 Godot 项目解析",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-bultodepapas-openrcsimulator",
+      "title": "开源RC飞行模拟器（OpenRCsimulator）",
+      "category": "项目与作品展示",
+      "tags": [
+        "飞行",
+        "模拟",
+        "遥控"
+      ],
+      "url": "https://github.com/bultodepapas/OpenRCsimulator",
+      "description": "开源RC飞机模拟器，支持USB遥控器、游戏手柄或键盘控制，240Hz飞行物理引擎，可重现场景。当前为v4.0.2早期版本，飞行模型仍需要RC飞行员独立测量和反馈。",
+      "week": "2026-W50",
+      "added": "2026-12-10",
+      "published": "2026-10-05",
+      "origin": "GitHub检索",
+      "stars": 38,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "物理",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "下载ZIP解压后直接运行，无需安装Godot或编译",
+      "aiReason": "开源RC飞行模拟器，功能完整但处于早期阶段",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-10"

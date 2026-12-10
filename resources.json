@@ -5217,6 +5217,77 @@
       "tier": "精选",
       "godotUsage": "将addons/screenspace_projection/screenspace_projection.tscn添加到场景中，将3D世界作为ProjectionInput的子节点，UI和后处理效果放在ScreenSpaceProjection节点外",
       "aiReason": "解决高FOV渲染问题"
+    },
+    {
+      "id": "gh-npgamedev-godot-mcp-toolkit",
+      "title": "Godot MCP 工具包",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI 辅助",
+        "本地开发",
+        "MCP 协议"
+      ],
+      "url": "https://github.com/NPGameDev/godot-mcp-toolkit",
+      "description": "Godot 4.2+ 编辑器插件，通过 Model Context Protocol 将编辑器转化为 AI 服务器。支持 150+ 种操作，让 AI 助手在本地直接控制场景、脚本和测试，无需云端服务。",
+      "week": "2026-W47",
+      "added": "2026-12-10",
+      "published": "2026-04-14",
+      "origin": "GitHub检索",
+      "stars": 171,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 9,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4.2+ 项目中，将 godot-mcp-toolkit 插件放入 addons 目录，在编辑器扩展菜单中启用。配合 Node.js 22+ 运行 godot-mcp-server，即可让 Claude、Cursor 等 AI 助手通过 MCP 协议直接在编辑器内创建场景、修改脚本、运行测试。",
+      "aiReason": "AI 辅助开发的新标准，本地化且功能强大。"
+    },
+    {
+      "id": "gh-yulrun-godot-gas",
+      "title": "游戏能力系统（GodotGAS）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "能力系统",
+        "游戏框架"
+      ],
+      "url": "https://github.com/yulrun/godot-gas",
+      "description": "一个为Godot 4.6+设计的生产就绪的游戏能力系统框架，完全用GDScript编写，灵感来自虚幻引擎的游戏能力系统。提供能力、属性、标签和状态效果之间复杂交互的可扩展架构，适用于RPG、MOBA和动作游戏。",
+      "week": "2026-W42",
+      "added": "2026-12-10",
+      "published": "2026-06-16",
+      "origin": "GitHub检索",
+      "stars": 123,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将godot-gas插件放入Godot项目的addons文件夹中，在需要使用能力系统的节点上添加AbilitySystemComponent脚本，然后通过GameplayTags类定义标签，使用Ability类创建能力，通过Effect类定义效果，最后在AbilitySystemComponent中注册和管理这些能力与效果。",
+      "aiReason": "成熟的游戏能力系统框架"
+    },
+    {
+      "id": "gh-etodd-godot-scattershot",
+      "title": "散布生成器（godot-scattershot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "实时散布",
+        "植被",
+        "性能优化"
+      ],
+      "url": "https://github.com/etodd/godot-scattershot",
+      "description": "Godot 4 插件，可在场景中实时随机分布网格和贴花，支持按密度调制，通过分块渲染避免卡顿。",
+      "week": "2026-W32",
+      "added": "2026-12-10",
+      "published": "2025-12-12",
+      "origin": "GitHub检索",
+      "stars": 120,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在场景树中添加 ScatterShotZone 节点，配置 ScatterShotPattern 和 ScatterShotLayer，Layer 中选择 MeshLibrary 或贴图列表，开启后实时在区域内随机生成实例。",
+      "aiReason": "解决植被散布性能瓶颈，实时动态调整密度。"
     }
   ]
 }
