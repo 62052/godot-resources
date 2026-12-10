@@ -5099,6 +5099,124 @@
       "tier": "精选",
       "godotUsage": "在 Godot 4.5+ 中将插件放入 res://addons/fennara/，通过内置聊天面板或 MCP 工具（如 Claude、Cursor）连接编辑器，让 AI 直接读取场景树、诊断错误并验证代码。",
       "aiReason": "打通 AI 与编辑器实时交互，解决传统 AI 代码补全盲区。"
+    },
+    {
+      "id": "gh-haxqer-godot-skill",
+      "title": "Godot技能包（godot-skill）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "开发工具"
+      ],
+      "url": "https://github.com/haxqer/godot-skill",
+      "description": "专为Godot 4.x设计的AI技能包，提供项目开发、调试、架构设计和内容集成的工作流程和脚本。支持Codex和ClaudeCode兼容的AI助手，可直接打包为技能使用。",
+      "week": "2026-W39",
+      "added": "2026-12-10",
+      "published": "2026-03-11",
+      "origin": "GitHub检索",
+      "stars": 260,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "将skill/godot/文件夹复制到Codex或ClaudeCode兼容的AI助手的技能目录中，用于Godot项目的开发、调试和架构设计",
+      "aiReason": "成熟AI开发工具，文档完善"
+    },
+    {
+      "id": "gh-satelliteoflove-godot-mcp",
+      "title": "Godot MCP助手（godot-mcp）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI助手",
+        "编辑器扩展"
+      ],
+      "url": "https://github.com/satelliteoflove/godot-mcp",
+      "description": "为AI助手提供在Godot编辑器中的眼睛和双手，支持场景编辑、输入注入、确定性测试和实时游戏状态观察。支持冻结游戏时间、精确时间步进、实时实体状态观察和真实输入模拟。",
+      "week": "2026-W49",
+      "added": "2026-12-10",
+      "published": "2025-12-21",
+      "origin": "GitHub检索",
+      "stars": 198,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为MCP服务器安装，配置到AI助手的MCP客户端中，通过命令如'godot_editor_edit'、'godot_game_time'等与Godot编辑器和运行时交互",
+      "aiReason": "成熟AI工具，解决AI辅助开发痛点"
+    },
+    {
+      "id": "gh-cuberact-godot-cuberact-planet-chunked-lod",
+      "title": "分块LOD星球（godot-cuberact-planet-chunked-lod）",
+      "category": "项目与作品展示",
+      "tags": [
+        "程序化",
+        "星球",
+        "LOD"
+      ],
+      "url": "https://github.com/cuberact/godot-cuberact-planet-chunked-lod",
+      "description": "一个完全用 GDScript 编写的程序化星球渲染系统，支持动态细节层次(LOD)。可在 Godot 4.6+ 中直接运行，无需额外依赖。星球大小可调，地形高度和大气层厚度均可实时修改。",
+      "week": "2026-W48",
+      "added": "2026-12-10",
+      "published": "2026-03-18",
+      "origin": "GitHub检索",
+      "stars": 166,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "克隆仓库，在 Godot 4.6+ 中打开项目，直接按 F5 运行。无需额外安装或配置。",
+      "aiReason": "完整的程序化星球实现，学习资源丰富"
+    },
+    {
+      "id": "gh-cashew-olddew-godot-shader-previewer",
+      "title": "着色器预览器（godot-shader-previewer）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "着色器",
+        "调试",
+        "预览"
+      ],
+      "url": "https://github.com/cashew-olddew/godot-shader-previewer",
+      "description": "一个实时变量检查器和可视化调试工具，可在代码编辑器中添加视觉着色器节点预览功能。支持行内检查、实时同步uniform值、多种数据类型，以及空间着色器预览。",
+      "week": "2026-W41",
+      "added": "2026-12-10",
+      "published": "2026-02-23",
+      "origin": "GitHub检索",
+      "stars": 141,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Project Settings > Plugins 中启用 Shader Previewer 插件，选择使用着色器的节点即可实时预览变量值",
+      "aiReason": "成熟插件，已被官方采纳"
+    },
+    {
+      "id": "gh-mmqd-godot-screenspace-projection",
+      "title": "屏幕空间投影（godot-screenspace-projection）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "FOV",
+        "投影",
+        "后处理"
+      ],
+      "url": "https://github.com/MMqd/godot-screenspace-projection",
+      "description": "一个Godot 4.x的高FOV修正插件，通过Panini投影和其他镜头模型解决广角镜头的边缘拉伸问题。支持120-150度垂直FOV，提供多种投影模式，包括Panini、柱面、球面和鱼眼效果。需要Forward+渲染器以获得最佳性能。",
+      "week": "2026-W08",
+      "added": "2026-12-10",
+      "published": "2026-02-18",
+      "origin": "GitHub检索",
+      "stars": 133,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将addons/screenspace_projection/screenspace_projection.tscn添加到场景中，将3D世界作为ProjectionInput的子节点，UI和后处理效果放在ScreenSpaceProjection节点外",
+      "aiReason": "解决高FOV渲染问题"
     }
   ]
 }

@@ -397,6 +397,81 @@
       "godotUsage": "下载并运行提供的 Alpha 构建文件，无需在 Godot 中手动安装插件或节点，它是一个基于 Godot 4.7 的独立游戏可执行程序。",
       "aiReason": "用 Godot 重现 BFME2，技术上有参考价值但处于早期 Alpha 阶段。",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-hybridindie-godot-mcp",
+      "title": "Godot 编辑器 MCP（godot-mcp）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "开发",
+        "工具"
+      ],
+      "url": "https://github.com/hybridindie/godot-mcp",
+      "description": "一个结合 Godot 插件和 MCP 服务器的工具，让 AI 代理能够直接操作 Godot 编辑器进行开发。支持 Godot 4.4-4.8，提供 208 个工具，涵盖场景操作、资源管理等 AI 开发功能。",
+      "week": "2026-W50",
+      "added": "2026-12-10",
+      "published": "2026-06-01",
+      "origin": "GitHub检索",
+      "stars": 81,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "安装 Godot Editor MCP 插件到 Godot 编辑器，然后通过 Python 包 godot-editor-mcp 连接 MCP 服务器",
+      "aiReason": "AI 驱动 Godot 开发的创新工具",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-cold-atom-orca",
+      "title": "Orca（Godot AI 编程助手）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "代码补全",
+        "开发效率"
+      ],
+      "url": "https://github.com/cold-atom/Orca",
+      "description": "Godot 专用 AI 编程助手，作为 EditorPlugin 运行。它能在编辑器内分析项目、理解上下文，通过 Plan/Work 模式安全地审核并应用对场景、脚本和配置的修改。支持 Orca Cloud、本地模型或 OpenAI 兼容服务器。",
+      "week": "2026-W50",
+      "added": "2026-12-10",
+      "published": "2026-09-28",
+      "origin": "GitHub检索",
+      "stars": 71,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "作为 EditorPlugin 安装，在编辑器右侧 Dock 中连接 API（Orca Cloud、本地模型或 OpenAI 兼容服务器），通过 Plan 模式查看建议，在 Work 模式下审核并应用对场景、脚本和配置的修改。",
+      "aiReason": "Godot 专用 AI 编程助手，安全可控。",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-norvancc-pixelfx-godot",
+      "title": "像素特效库（PixelFX for Godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "像素",
+        "特效",
+        "GDScript"
+      ],
+      "url": "https://github.com/norvancc/pixelfx-godot",
+      "description": "Godot平台的像素特效库，提供244种算法和245种预设效果，支持编辑器预览和重放功能。目前仅52/244种效果完全接受，基于PixelFX 0.3.0端口开发。",
+      "week": "2026-W50",
+      "added": "2026-12-10",
+      "published": "2026-11-05",
+      "origin": "GitHub检索",
+      "stars": 39,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将addons/pixelfx文件夹放入项目res://，通过PixelFX节点调用预设效果或自定义效果",
+      "aiReason": "像素特效库实用但接受度低",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-10"
