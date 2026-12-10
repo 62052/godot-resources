@@ -126,7 +126,18 @@
     "https://github.com/antzgames/openvat-for-godot": "2026-12-10",
     "https://github.com/bultodepapas/openrcsimulator": "2026-12-10",
     "https://github.com/yulrun/godot-gas": "2026-12-10",
-    "https://github.com/etodd/godot-scattershot": "2026-12-10"
+    "https://github.com/etodd/godot-scattershot": "2026-12-10",
+    "https://godotshaders.com/shader/stylized-animated-water-2d-top-down": "2026-12-11",
+    "https://github.com/shiena/godot-neovim": "2026-12-11",
+    "https://github.com/glitchless-gg/glitchless": "2026-12-11",
+    "https://github.com/cc8887/godot-locomotion": "2026-12-11",
+    "https://github.com/apple/plugins-for-godot": "2026-12-11",
+    "https://github.com/anrans/godot_for_minigame": "2026-12-11",
+    "https://github.com/erodenn/godot-mcp-runtime": "2026-12-11",
+    "https://github.com/wgt19861219/godot-mcp-enhanced": "2026-12-11",
+    "https://github.com/foyezes/godot-material-layers-legacy": "2026-12-11",
+    "https://github.com/hmdfrds/godot-vim": "2026-12-11",
+    "https://github.com/newold3/godot-rpg-creator": "2026-12-11"
   },
-  "lastStarRefresh": "2026-12-10"
+  "lastStarRefresh": "2026-12-11"
 }
