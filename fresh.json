@@ -545,6 +545,31 @@
       "godotUsage": "安装插件到项目addons目录，在Project Settings中启用，配置Neovim可执行文件路径，然后在Godot脚本编辑器中使用Vim命令",
       "aiReason": "成熟插件，满足Vim用户需求",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-chickensoft-games-godotenv",
+      "title": "Godot 版本与插件管理工具",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "CLI",
+        "版本管理",
+        "插件管理"
+      ],
+      "url": "https://github.com/chickensoft-games/GodotEnv",
+      "description": "跨平台的命令行工具，可自动下载、切换 Godot 版本，并通过 `addons.json` 批量管理插件依赖，替代繁琐的 Git 子模块操作。",
+      "week": "2026-W50",
+      "added": "2026-12-11",
+      "published": "2022-05-16",
+      "origin": "GitHub检索",
+      "stars": 590,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "全局安装 .NET 工具后，在终端运行 `dotnet tool install --global Chickensoft.GodotEnv`。通过 `godotenv install` 下载 Godot 版本，用 `godotenv addons install` 根据 `addons.json` 自动安装插件，它会自动创建配置文件并管理环境变量。",
+      "aiReason": "解决版本切换与插件管理的痛点，CLI 工具效率极高。",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-11"
