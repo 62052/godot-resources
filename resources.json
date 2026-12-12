@@ -5312,6 +5312,29 @@
       "tier": "精选",
       "godotUsage": "在 Godot Asset Store 安装插件，在 Inspector 中创建 LayerStack 资源，添加 MaterialLayer 并配置 SurfaceMaterial 和遮罩纹理，最后将 LayerStack 赋给 MeshInstance3D 的 Surface Material Override 属性。",
       "aiReason": "成熟插件，解决材质叠加痛点，Godot 官方推荐。"
+    },
+    {
+      "id": "gh-godot-languages-support-godot-lang-support",
+      "title": "Godot语言支持列表（godot-lang-support）",
+      "category": "官方入口与文档",
+      "tags": [
+        "语言支持",
+        "开发工具"
+      ],
+      "url": "https://github.com/Godot-Languages-Support/godot-lang-support",
+      "description": "社区维护的Godot引擎语言支持项目总览，包含官方和社区维护的各种语言绑定、模块和GDExtension实现。按维护者、实现方式、编辑器支持和目标平台分类，标注了生产就绪状态。",
+      "week": "2026-W48",
+      "added": "2026-12-12",
+      "published": "2020-08-25",
+      "origin": "GitHub检索",
+      "stars": 574,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "这是一个资源列表，不是插件本身，开发者可在此查找各种语言支持的安装和使用方法",
+      "aiReason": "全面收录Godot语言支持项目"
     }
   ]
 }
