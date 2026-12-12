@@ -164,7 +164,9 @@
     "https://github.com/makkax2/droneflames-pc-port": "2026-12-12",
     "https://github.com/outfox/tweens.gd": "2026-12-12",
     "https://github.com/godot-languages-support/godot-lang-support": "2026-12-12",
-    "https://github.com/nitwel/immersive-home": "2026-12-12"
+    "https://github.com/nitwel/immersive-home": "2026-12-12",
+    "https://godotshaders.com/shader/voxel-could-2d-grid-3d-detail": "2026-12-12",
+    "https://godotshaders.com/shader/voxel-cloud-2d-grid": "2026-12-12"
   },
   "lastStarRefresh": "2026-12-12"
 }
