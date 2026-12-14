@@ -118,7 +118,34 @@
       "archivedAt": "2026-12-08",
       "archiveReason": "官方新闻，不是开发资源（官方 RSS 已关闭，不会再新增）",
       "scoreNote": "按官方权威性打分，非资源实用价值，仅供参考"
+    },
+    {
+      "id": "gh-el4cteo-godot-skills",
+      "title": "Godot AI编程助手技能库（godot-skills）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "编程",
+        "助手"
+      ],
+      "url": "https://github.com/EL4CTEO/godot-skills",
+      "description": "为AI编程助手提供的27个Godot 4.7技能，支持GDScript和C#/.NET，可精确查找API，安全编辑场景，并进行编译检查。适用于Claude Code、Codex、OpenCode、Gemini CLI、Copilot、Cursor等AI助手。",
+      "week": "2026-W49",
+      "added": "2026-12-07",
+      "published": "2026-11-19",
+      "origin": "GitHub检索",
+      "stars": 90,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 3,
+      "tier": "尚可",
+      "freshType": "新项目·观察中",
+      "godotUsage": "通过插件市场安装：/plugin marketplace add EL4CTEO/godot-skills，或通过npm安装：npx @el4cteo/godot-skills",
+      "aiReason": "AI编程助手技能库",
+      "archivedAt": "2026-12-15",
+      "archiveReason": "star 停在 90（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-08"
+  "lastUpdated": "2026-12-15"
 }
