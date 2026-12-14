@@ -620,6 +620,30 @@
       "godotUsage": "在 Godot 4 中导入导出 SpriteFrames 资源，或作为独立桌面应用生成像素画素材",
       "aiReason": "AI 辅助像素画生成，支持 Godot 4 导出",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-crystal-bit-godot-game-template",
+      "title": "Godot游戏模板（Godot Game Template）",
+      "category": "素材与模板",
+      "tags": [
+        "游戏模板",
+        "项目结构"
+      ],
+      "url": "https://github.com/crystal-bit/godot-game-template",
+      "description": "一个通用的Godot游戏启动模板，提供场景管理、多线程加载、设置系统和本地化功能。包含调试快捷键和自动构建流程，适合小型和中型团队使用。",
+      "week": "2026-W50",
+      "added": "2026-12-14",
+      "published": "2020-09-06",
+      "origin": "GitHub检索",
+      "stars": 1000,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过GitHub模板创建新项目，或直接克隆仓库。包含ggt-core和ggt-shortcuts两个插件，需将addons文件夹内容复制到项目addons目录中。",
+      "aiReason": "成熟游戏模板，功能全面",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-14"
