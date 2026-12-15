@@ -5409,6 +5409,102 @@
       "godotUsage": "将 addons/godot_mcp 文件夹复制到项目 addons 目录，在项目设置中启用插件，然后安装并运行 Node.js 服务器",
       "aiReason": "付费工具，非开源",
       "promotedFrom": "fresh"
+    },
+    {
+      "id": "gh-jetbrains-godot-support",
+      "title": "JetBrains Godot 开发工具（godot-support）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "IDE",
+        "插件",
+        "开发工具"
+      ],
+      "url": "https://github.com/JetBrains/godot-support",
+      "description": "为 JetBrains IDE 提供的官方插件，包含 GDScript 和 Godot.NET 支持，提供代码补全、导航和重构功能。",
+      "week": "2026-W50",
+      "added": "2026-12-15",
+      "published": "2020-02-25",
+      "origin": "GitHub检索",
+      "stars": 509,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 9,
+      "tier": "精选",
+      "godotUsage": "在 JetBrains IDE（如 Rider）中安装插件，在 Rider 中打开 Godot 项目即可获得 GDScript 代码补全、导航和重构支持。",
+      "aiReason": "官方出品，JetBrains IDE 必备插件。"
+    },
+    {
+      "id": "gh-godotengine-godot-cpp-template",
+      "title": "GDExtension 快速启动模板",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "GDExtension",
+        "C++",
+        "模板"
+      ],
+      "url": "https://github.com/godotengine/godot-cpp-template",
+      "description": "Godot 4.0+ GDExtension 开发的快速启动模板，包含预配置源码、空项目测试、godot-cpp 子模块、CI/CD 工作流及文档生成脚本。",
+      "week": "2026-W47",
+      "added": "2026-12-15",
+      "published": "2023-08-06",
+      "origin": "GitHub检索",
+      "stars": 508,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 GitHub 点击「Use this template」创建新仓库，本地 git submodule init godot-cpp，修改 SConstruct 中的 libname 和 example.gdextension 里的路径，运行 scons 编译，将生成的库放入 project/bin 目录即可在 Godot 4.0+ 中加载使用。",
+      "aiReason": "GDExtension 开发必备模板，配置完善。"
+    },
+    {
+      "id": "gh-gdquest-gdscript-formatter",
+      "title": "GDScript 代码格式化器（GDScript-formatter）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "格式化",
+        "代码风格",
+        "工具"
+      ],
+      "url": "https://github.com/GDQuest/GDScript-formatter",
+      "description": "一款快速的 GDScript 代码格式化工具，基于 Tree Sitter 解析器构建，支持自动换行、代码风格检查和排序，遵循官方 GDScript 风格指南。",
+      "week": "2026-W48",
+      "added": "2026-12-15",
+      "published": "2025-07-08",
+      "origin": "GitHub检索",
+      "stars": 508,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "可作为 Godot 4 插件安装到项目中，也可通过命令行工具使用",
+      "aiReason": "成熟工具，文档完善，社区验证"
+    },
+    {
+      "id": "gh-maaack-godot-menus-template",
+      "title": "游戏菜单模板（Godot-Menus-Template）",
+      "category": "素材与模板",
+      "tags": [
+        "菜单",
+        "模板",
+        "UI"
+      ],
+      "url": "https://github.com/Maaack/Godot-Menus-Template",
+      "description": "Godot 4 菜单系统模板，包含主菜单、选项菜单、暂停菜单和 credits 菜单。支持 2D/3D 游戏，适配多种分辨率（640x360 至 4K），可作为新项目起点或插件集成到现有项目中。",
+      "week": "2026-W50",
+      "added": "2026-12-15",
+      "published": "2024-04-25",
+      "origin": "GitHub检索",
+      "stars": 496,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过 Godot Asset Store 安装为模板或插件，新建项目或添加到现有项目中的 addons/ 目录",
+      "aiReason": "成熟菜单系统，文档完善"
     }
   ]
 }

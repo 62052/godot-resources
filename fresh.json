@@ -545,6 +545,103 @@
       "godotUsage": "通过GitHub模板创建新项目，或直接克隆仓库。包含ggt-core和ggt-shortcuts两个插件，需将addons文件夹内容复制到项目addons目录中。",
       "aiReason": "成熟游戏模板，功能全面",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-openvicproject-openvic",
+      "title": "OpenVic（OpenVic）",
+      "category": "项目与作品展示",
+      "tags": [
+        "策略游戏",
+        "开源项目"
+      ],
+      "url": "https://github.com/OpenVicProject/OpenVic",
+      "description": "基于Godot 4.8开发的开源策略游戏项目，重现Victoria 2游戏体验。需要CMake 3.28+、Ninja和Python 3环境支持。项目采用模块化设计，包含完整的构建系统和导入流程。",
+      "week": "2026-W51",
+      "added": "2026-12-15",
+      "published": "2023-01-20",
+      "origin": "GitHub检索",
+      "stars": 492,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "克隆仓库后使用CMake构建，将生成的扩展库放入game/bin/openvic目录，然后在Godot 4中导入game目录",
+      "aiReason": "大型开源策略游戏项目，Godot 4.8实现",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-niklas2902-py4godot",
+      "title": "Python脚本扩展（py4godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Python",
+        "脚本",
+        "扩展"
+      ],
+      "url": "https://github.com/niklas2902/py4godot",
+      "description": "这是一个GDExtension插件，允许在Godot中使用Python脚本，类似于GDScript，可以访问Godot引擎功能并利用Python的丰富生态系统。目前仅支持Windows 64位、Linux 64位和macOS，仍处于早期开发阶段。",
+      "week": "2026-W51",
+      "added": "2026-12-15",
+      "published": "2021-05-13",
+      "origin": "GitHub检索",
+      "stars": 336,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "下载.zip文件并解压到项目根目录的addons文件夹中，需要Python 3.11+和pip",
+      "aiReason": "Python脚本插件，支持Godot引擎功能",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-getsentry-sentry-godot",
+      "title": "Sentry错误监控（sentry-godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "错误监控",
+        "性能分析"
+      ],
+      "url": "https://github.com/getsentry/sentry-godot",
+      "description": "Sentry为Godot引擎提供的错误监控SDK，可捕获游戏崩溃、脚本错误和硬件信息，通过实时警报和直观仪表板帮助开发者快速定位和解决问题。支持Windows、Linux、macOS、Android、iOS、Web等多种平台，并提供C#/.NET支持。",
+      "week": "2026-W51",
+      "added": "2026-12-15",
+      "published": "2024-09-13",
+      "origin": "GitHub检索",
+      "stars": 263,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "调试/性能",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "下载预构建扩展库或从源码构建，将GDExtension库添加到Godot项目的res://目录，在Project Settings -> Sentry -> Options中配置选项",
+      "aiReason": "成熟稳定的错误监控SDK",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-chickensoft-games-autoinject",
+      "title": "自动注入依赖（AutoInject）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "依赖注入",
+        "C#"
+      ],
+      "url": "https://github.com/chickensoft-games/AutoInject",
+      "description": "一个无反射的基于节点的依赖注入库，专为Godot C#脚本设计。它允许场景树中的上级节点为下级节点提供依赖，解决节点初始化顺序问题，支持自动节点绑定和生命周期钩子。",
+      "week": "2026-W51",
+      "added": "2026-12-15",
+      "published": "2023-04-10",
+      "origin": "GitHub检索",
+      "stars": 247,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在Godot C#项目中，将AutoInject添加到项目引用中，使用[Inject]特性标记需要依赖的字段，在Provider节点上使用[Provide]特性标记提供依赖的字段",
+      "aiReason": "成熟的依赖注入解决方案",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-15"
