@@ -111,6 +111,10 @@ GH_API = "https://api.github.com"
 GH_MIN_STARS = 10            # 检索门槛：star 太少的小仓库不进站
 GH_PUSHED_WITHIN_DAYS = 365  # 一年内必须有推送
 GH_NEW_REPO_DAYS = 90        # 「新建仓库」检索窗口
+# 每条检索翻几页。1 页 = 50 条，三条检索共 150 条；实测几天内就被 seen.json 吃光，
+# 候选池归零、精选库断更（2026-12-15 查出）。翻 3 页能多捞 229 条没见过的。
+# 代价：每次运行多 6 次搜索请求（搜索接口限流 30 次/分，带 token），完全吃得下。
+GH_SEARCH_PAGES = 3
 
 # ---------------- 来源 4：GodotShaders（着色器站）----------------
 # 2026-12-07 实测接入。注意 URL 必须是 `?post_type=shader`：
@@ -876,58 +880,68 @@ def fetch_github_candidates(existing_urls):
     out = []
     seen = set()
     for q in queries:
-        params = urllib.parse.urlencode({"q": q, "sort": "stars", "order": "desc", "per_page": 50})
-        try:
-            data = gh_get_json(f"/search/repositories?{params}")
-        except Exception as e:
-            print(f"  GitHub 检索失败({q})：{type(e).__name__}: {e}", flush=True)
-            continue
+        # 每条检索翻 GH_SEARCH_PAGES 页。只取第一页是 2026-12-15 查出「精选库断更两天」的根因：
+        # 第一页永远按 star 从高到低排，前 50 名几天内就全被 seen.json 记住了，
+        # 于是候选池归零、每次跑都「一条都没得送审」，而后面几百条从没被看过。
+        # 实测三条检索总命中 111 / 347 / 429 条，第一页全是见过的；翻 3 页能捞出 229 条新的。
+        for page in range(1, GH_SEARCH_PAGES + 1):
+            params = urllib.parse.urlencode({"q": q, "sort": "stars", "order": "desc",
+                                             "per_page": 50, "page": page})
+            try:
+                data = gh_get_json(f"/search/repositories?{params}")
+            except Exception as e:
+                print(f"  GitHub 检索失败({q} 第{page}页)：{type(e).__name__}: {e}", flush=True)
+                break
 
-        for it in data.get("items", []):
-            url = (it.get("html_url") or "").strip()
-            key = url.rstrip("/").lower()
-            if not url or key in seen or key in existing_urls:
-                continue
-            if it.get("archived") or it.get("fork"):
-                continue
-            stars = int(it.get("stargazers_count") or 0)
-            if stars < GH_MIN_STARS:
-                continue
-            full_name = it["full_name"]
-            if full_name.lower() in EXCLUDE_REPOS:
-                continue
-            if EXCLUDE_NAME_RE.match(it.get("name") or ""):
-                continue
-            if not is_godot_related(it):
-                continue
-            # 通用后端本体不收：自称是游戏服务器/后端，主要语言又不是 GDScript / C#，
-            # 说明它是给所有引擎用的通用服务，Godot 只是它支持的一环。
-            lang = (it.get("language") or "").strip().lower()
-            if GENERIC_BACKEND_RE.search(f"{it.get('name', '')} {it.get('description') or ''}") \
-                    and lang not in GODOT_LANGS:
-                continue
-            pushed = parse_date(it.get("pushed_at", ""))
-            if pushed is None or pushed < now - timedelta(days=GH_PUSHED_WITHIN_DAYS):
-                continue
-            seen.add(key)
+            items = data.get("items", [])
+            if not items:      # 翻到头了，别再空转
+                break
 
-            cand = {
-                "kind": "repo",
-                "origin": "GitHub检索",
-                "full_name": full_name,
-                "title": it["name"],
-                "url": url,
-                "date": pushed,
-                "created": parse_date(it.get("created_at", "")),
-                "stars": stars,
-                "language": it.get("language") or "",
-                "topics": it.get("topics") or [],
-                "desc": (it.get("description") or "")[:600],
-                "readme": "",   # 留到真要送审时再抓，省时间
-            }
-            cand["bucket"] = bucket_of(cand)
-            out.append(cand)
-        time.sleep(2)
+            for it in items:
+                url = (it.get("html_url") or "").strip()
+                key = url.rstrip("/").lower()
+                if not url or key in seen or key in existing_urls:
+                    continue
+                if it.get("archived") or it.get("fork"):
+                    continue
+                stars = int(it.get("stargazers_count") or 0)
+                if stars < GH_MIN_STARS:
+                    continue
+                full_name = it["full_name"]
+                if full_name.lower() in EXCLUDE_REPOS:
+                    continue
+                if EXCLUDE_NAME_RE.match(it.get("name") or ""):
+                    continue
+                if not is_godot_related(it):
+                    continue
+                # 通用后端本体不收：自称是游戏服务器/后端，主要语言又不是 GDScript / C#，
+                # 说明它是给所有引擎用的通用服务，Godot 只是它支持的一环。
+                lang = (it.get("language") or "").strip().lower()
+                if GENERIC_BACKEND_RE.search(f"{it.get('name', '')} {it.get('description') or ''}") \
+                        and lang not in GODOT_LANGS:
+                    continue
+                pushed = parse_date(it.get("pushed_at", ""))
+                if pushed is None or pushed < now - timedelta(days=GH_PUSHED_WITHIN_DAYS):
+                    continue
+                seen.add(key)
+
+                cand = {
+                    "kind": "repo",
+                    "origin": "GitHub检索",
+                    "full_name": full_name,
+                    "title": it["name"],
+                    "url": url,
+                    "date": pushed,
+                    "created": parse_date(it.get("created_at", "")),
+                    "stars": stars,
+                    "language": it.get("language") or "",
+                    "topics": it.get("topics") or [],
+                    "desc": (it.get("description") or "")[:600],
+                    "readme": "",   # 留到真要送审时再抓，省时间
+                }
+                cand["bucket"] = bucket_of(cand)
+                out.append(cand)
+            time.sleep(2)
 
     out.sort(key=lambda x: x["stars"], reverse=True)
     return out
