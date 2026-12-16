@@ -5577,6 +5577,101 @@
       "tier": "精选",
       "godotUsage": "下载后复制 addons 文件夹到项目目录，通过单例模式调用 QuestSystem API 创建和管理任务",
       "aiReason": "成熟任务系统插件，文档完善，社区验证"
+    },
+    {
+      "id": "gh-rsubtil-controller-icons",
+      "title": "控制器图标（controller_icons）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "图标",
+        "控制器",
+        "输入映射"
+      ],
+      "url": "https://github.com/rsubtil/controller_icons",
+      "description": "自动检测键盘/鼠标/控制器输入并显示相应图标的Godot插件。支持主流游戏手柄和键鼠图标，可自动切换图标类型。适用于Godot 4.1.2及以上版本。",
+      "week": "2026-W47",
+      "added": "2026-12-16",
+      "published": "2022-08-14",
+      "origin": "GitHub检索",
+      "stars": 456,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "输入",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将addons文件夹复制到项目根目录，在项目插件中激活Controller Icons，然后在场景中使用ControllerIcon节点并关联到输入动作",
+      "aiReason": "成熟插件，支持多种控制器图标自动映射"
+    },
+    {
+      "id": "gh-chickensoft-games-godotgame",
+      "title": "Godot游戏模板（Chickensoft.GodotGame）",
+      "category": "素材与模板",
+      "tags": [
+        "C#",
+        "模板",
+        "工具"
+      ],
+      "url": "https://github.com/chickensoft-games/GodotGame",
+      "description": "Godot 4的C#游戏模板，内置调试配置、本地和CI/CD测试、代码覆盖率、依赖更新检查和拼写检查功能。",
+      "week": "2026-W50",
+      "added": "2026-12-16",
+      "published": "2023-04-09",
+      "origin": "GitHub检索",
+      "stars": 435,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过 dotnet new install 安装模板，使用 dotnet new chickengame 创建新项目",
+      "aiReason": "成熟的C#游戏模板，提供完整的开发工具链"
+    },
+    {
+      "id": "gh-mudkipworld-pngtuber-remix",
+      "title": "PNG虚拟主播工具（PNGTuber-Remix）",
+      "category": "项目与作品展示",
+      "tags": [
+        "虚拟主播",
+        "动画"
+      ],
+      "url": "https://github.com/MudkipWorld/PNGTuber-Remix",
+      "description": "一个开源的PNG虚拟主播应用，支持制作 rigged 模型、多种UI主题、PSD导入和WebSocket功能。",
+      "week": "2026-W50",
+      "added": "2026-12-16",
+      "published": "2024-02-15",
+      "origin": "GitHub检索",
+      "stars": 429,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "直接运行 Godot 项目，无需额外安装。在 Godot 4 中打开项目文件夹即可使用。",
+      "aiReason": "成熟的PNG虚拟主播工具，功能完整"
+    },
+    {
+      "id": "gh-samsface-godot-steam-api",
+      "title": "Steam API 集成（godot-steam-api）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Steam",
+        "集成",
+        "API"
+      ],
+      "url": "https://github.com/samsface/godot-steam-api",
+      "description": "Godot 的 Steam API 集成插件，使用 GDNative 实现。支持 Steamworks 的核心功能，包括成就、云存档、多人游戏等。适用于 Godot 3.x 版本，需要 Steamworks SDK 支持。",
+      "week": "2026-W49",
+      "added": "2026-12-16",
+      "published": "2021-06-28",
+      "origin": "GitHub检索",
+      "stars": 396,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将插件放入 Godot 项目的 res://addons 目录，启用插件后在编辑器中配置 Steam API 密钥，通过 SteamAPI 单例调用 Steam 功能",
+      "aiReason": "成熟的 Steam 集成插件"
     }
   ]
 }

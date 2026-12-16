@@ -741,6 +741,56 @@
       "godotUsage": "在项目目录下创建 addons 文件夹，将 GodotTogether.zip 解压至 addons/GodotTogether，在 Project Settings > Plugins 中启用插件，通过顶部工具栏启动协作会话。",
       "aiReason": "解决多人协作痛点，成熟插件",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-sunwards-art-godot-xegtao",
+      "title": "XeGTAO环境光遮蔽（XeGTAO for Godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "光照",
+        "渲染",
+        "优化"
+      ],
+      "url": "https://github.com/sunwards-art/godot-xegtao",
+      "description": "Intel XeGTAO环境光遮蔽的Godot 4.7移植版，作为可即插即用的CompositorEffect使用。提供四种质量级别、边缘感知降噪器和半分辨率模式，性能与Godot内置SSAO相当但效果更精确。",
+      "week": "2026-W49",
+      "added": "2026-12-16",
+      "published": "2026-12-01",
+      "origin": "GitHub检索",
+      "stars": 17,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将 addons/xegtao/ 文件夹复制到项目中，无需启用插件。通过 XeGTAOCompositorEffect.new() 创建效果，添加到 Compositor，再赋值给 WorldEnvironment.compositor。",
+      "aiReason": "高质量环境光遮蔽插件",
+      "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-wangshucheng-godot-engine-book",
+      "title": "深入理解 Godot 引擎（godot-engine-book）",
+      "category": "教程与深度文章",
+      "tags": [
+        "教程",
+        "文档",
+        "Godot 4"
+      ],
+      "url": "https://github.com/wangshucheng/godot-engine-book",
+      "description": "Godot 4.x 最全面的中文技术教程，包含 76 篇系统文章，覆盖引擎核心架构、渲染、物理、动画、音频、网络、脚本与编辑器扩展。基线版本为 Godot 4.7.2，内容已逐条标注版本差异。",
+      "week": "2026-W51",
+      "added": "2026-12-16",
+      "published": "2026-03-20",
+      "origin": "GitHub检索",
+      "stars": 31,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "尚可",
+      "godotUsage": "作为技术文档阅读，无需安装，直接访问 GitHub 仓库",
+      "aiReason": "高质量中文技术教程",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-16"
