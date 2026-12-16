@@ -5672,6 +5672,78 @@
       "tier": "精选",
       "godotUsage": "将插件放入 Godot 项目的 res://addons 目录，启用插件后在编辑器中配置 Steam API 密钥，通过 SteamAPI 单例调用 Steam 功能",
       "aiReason": "成熟的 Steam 集成插件"
+    },
+    {
+      "id": "gh-libre-trainsim-libre-trainsim",
+      "title": "自由火车模拟器（Libre-TrainSim）",
+      "category": "项目与作品展示",
+      "tags": [
+        "模拟",
+        "游戏",
+        "开源"
+      ],
+      "url": "https://github.com/Libre-TrainSim/Libre-TrainSim",
+      "description": "一款使用Godot引擎开发的开源火车驾驶模拟器，支持Linux、Mac、Windows和Android平台，采用GPL v3许可证。",
+      "week": "2026-W49",
+      "added": "2026-12-16",
+      "published": "2020-03-31",
+      "origin": "GitHub检索",
+      "stars": 375,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "克隆仓库后，在Godot中导入整个文件夹即可开始开发或运行",
+      "aiReason": "成熟开源火车模拟游戏，Godot引擎实现"
+    },
+    {
+      "id": "gh-cat-lips-godotsharp-sourcegenerators",
+      "title": "Godot C# 源生成器（GodotSharp.SourceGenerators）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "C#",
+        "源生成",
+        "类型安全"
+      ],
+      "url": "https://github.com/Cat-Lips/GodotSharp.SourceGenerators",
+      "description": "为 Godot 引擎提供 C# 源代码生成功能，支持场景节点、自动加载、输入映射等类型的强类型访问，适用于 Godot 4.0 及以上版本。",
+      "week": "2026-W51",
+      "added": "2026-12-16",
+      "published": "2021-01-13",
+      "origin": "GitHub检索",
+      "stars": 322,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为 Godot C# 项目添加 NuGet 包引用，在代码中使用 [SceneTree]、[Autoload] 等特性标记类，自动生成类型安全的节点访问代码",
+      "aiReason": "成熟的 C# 源生成器，提供类型安全的 Godot API 访问"
+    },
+    {
+      "id": "gh-eirteam-eirteam-ffmpeg",
+      "title": "FFmpeg视频解码器（EIRTeam.FFmpeg）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "视频",
+        "解码",
+        "FFmpeg"
+      ],
+      "url": "https://github.com/EIRTeam/EIRTeam.FFmpeg",
+      "description": "为Godot 4.1及以上版本提供的FFmpeg视频解码插件，支持h264等专利编解码格式，可在Linux、macOS和Android平台构建使用。",
+      "week": "2026-W47",
+      "added": "2026-12-16",
+      "published": "2023-07-23",
+      "origin": "GitHub检索",
+      "stars": 321,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为GDExtension插件安装，通过VideoDecoder节点使用FFmpeg解码视频",
+      "aiReason": "成熟插件，支持多平台，文档完善"
     }
   ]
 }

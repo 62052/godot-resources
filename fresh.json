@@ -791,6 +791,55 @@
       "godotUsage": "作为技术文档阅读，无需安装，直接访问 GitHub 仓库",
       "aiReason": "高质量中文技术教程",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-anomalystation-anomalystation",
+      "title": "异常空间站（AnomalyStation）",
+      "category": "项目与作品展示",
+      "tags": [
+        "多人游戏",
+        "太空站"
+      ],
+      "url": "https://github.com/AnomalyStation/AnomalyStation",
+      "description": "基于 Godot 和 .NET 的太空站13 3D重制版项目，目前处于预-alpha阶段。支持多人联机，已实现部分游戏机制和3D地图，但仍有许多功能正在开发中。需要克隆 tgstation 仓库作为依赖，并使用 .NET 10 SDK 构建。",
+      "week": "2026-W51",
+      "added": "2026-12-16",
+      "published": "2026-11-23",
+      "origin": "GitHub检索",
+      "stars": 15,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "需要 Godot 4.7.2 .NET 版本，将项目克隆到本地后使用 dotnet build 命令构建，客户端通过 godot/Anomaly.Client.csproj 编译",
+      "aiReason": "3D太空站13重制版，有明确开发路线图",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-mrqasuka-godot-motion-matching",
+      "title": "Godot动作匹配（godot-motion-matching）",
+      "category": "项目与作品展示",
+      "tags": [
+        "动画",
+        "布娃娃",
+        "动作匹配"
+      ],
+      "url": "https://github.com/mrqasuka/godot-motion-matching",
+      "description": "Godot 4.8版本的Unreal Engine 5.8游戏动画示例移植，包含动作匹配、攀爬、主动布娃娃等系统。需要Unreal Engine 5.8和Game Animation Sample资源，通过脚本提取并导入Godot。",
+      "week": "2026-W51",
+      "added": "2026-12-16",
+      "published": "2026-11-25",
+      "origin": "GitHub检索",
+      "stars": 14,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将项目克隆到本地，运行setup脚本提取Unreal资源，然后在Godot中打开项目运行",
+      "aiReason": "高质量动画系统移植但依赖外部资源",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-16"
