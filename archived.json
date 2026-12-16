@@ -145,7 +145,61 @@
       "aiReason": "AI编程助手技能库",
       "archivedAt": "2026-12-15",
       "archiveReason": "star 停在 90（精选库要 100）"
+    },
+    {
+      "id": "gh-madmanbros-godot-pixel-beach-water",
+      "title": "像素海滩水模拟（godot-pixel-beach-water）",
+      "category": "项目与作品展示",
+      "tags": [
+        "像素",
+        "水物理",
+        "沙子"
+      ],
+      "url": "https://github.com/madmanbros/godot-pixel-beach-water",
+      "description": "专为Godot 4设计的3D像素水物理模拟，包含波浪、泡沫、河流、反射和可倾倒的水效果。水会侵蚀并沉积沙子，每次重置都会生成不同的海滩形态。",
+      "week": "2026-W48",
+      "added": "2026-12-09",
+      "published": "2026-11-28",
+      "origin": "GitHub检索",
+      "stars": 59,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "下载源码后导入Godot项目，将场景添加到你的Godot 4项目中，调整参数以适应你的像素艺术世界",
+      "aiReason": "像素水物理模拟效果独特",
+      "freshType": "新项目·观察中",
+      "archivedAt": "2026-12-17",
+      "archiveReason": "star 停在 59（精选库要 100）"
+    },
+    {
+      "id": "gh-frostysl-deep-sea-runtime",
+      "title": "Deep Sea Runtime（deep-sea-runtime）",
+      "category": "项目与作品展示",
+      "tags": [
+        "引擎重写",
+        "关卡复刻",
+        "PBR渲染"
+      ],
+      "url": "https://github.com/FrostySL/deep-sea-runtime",
+      "description": "基于 Godot 4.7.2 的 C# 引擎重写项目，使用 Forward+ 渲染器复刻《生化奇兵》原版关卡，支持读取原版资源并应用 PBR 材质与体积雾。",
+      "week": "2026-W50",
+      "added": "2026-12-09",
+      "published": "2026-11-29",
+      "origin": "GitHub检索",
+      "stars": 40,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "作为 Godot 4.7.2 项目运行，需自行安装 BioShock (2007) 原版游戏文件，通过引擎读取并渲染地图、材质与光照，无需包含游戏资产。",
+      "aiReason": "复刻引擎，技术参考价值高",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-17",
+      "archiveReason": "star 停在 40（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-15"
+  "lastUpdated": "2026-12-17"
 }
