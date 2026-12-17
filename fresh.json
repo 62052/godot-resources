@@ -740,6 +740,80 @@
       "godotUsage": "在 Godot 4.x 项目中，通过 `Project > Project Settings > Plugins` 启用该插件，或直接在脚本中调用 `GameCueAI` 类来处理端侧 AI 推理、有限感知和模型复核。",
       "aiReason": "端侧 AI 推理工具，解决游戏内智能决策问题。",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-azpepoze-godot-vrm",
+      "title": "Godot VRM（godot-vrm）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "VRM",
+        "导入导出",
+        "骨骼物理"
+      ],
+      "url": "https://github.com/AzPepoze/godot-vrm",
+      "description": "V-Sekai 项目的活跃分支，提供 Godot 4.3+ 的 VRM 导入导出及骨骼物理功能，包含 MToon 着色器。",
+      "week": "2026-W51",
+      "added": "2026-12-17",
+      "published": "2026-05-29",
+      "origin": "GitHub检索",
+      "stars": 31,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 4.3+ 项目中通过 Asset Library 或 Git Submodules 安装 addons/vrm 和 addons/mtoon，启用插件后可直接导入 VRM 模型，并在场景中通过 VRMSpringBone3D 节点实现骨骼物理效果。",
+      "aiReason": "V-Sekai 优秀项目的活跃分支，补全了 Godot 对 VRM 的支持。",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-shamumumu-thermalvortex-mod",
+      "title": "武藤游戏模组（ThermalVortex-Mod）",
+      "category": "项目与作品展示",
+      "tags": [
+        "游戏模组",
+        "卡牌游戏"
+      ],
+      "url": "https://github.com/shamumumu/ThermalVortex-Mod",
+      "description": "《杀戮尖塔 2》非官方角色模组，提供 126 张卡牌，支持自定义开局奖励池和多人协作模式。v0.1.3 版本新增战斗教程和 7 张多人限定牌，最低游戏版本要求 0.114.0。",
+      "week": "2026-W51",
+      "added": "2026-12-17",
+      "published": "2026-09-29",
+      "origin": "GitHub检索",
+      "stars": 14,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "使用 Godot 4.5.1 开发，但作为模组安装包提供，Godot 开发者无法直接调用",
+      "aiReason": "高质量游戏模组，但非 Godot 直接资源",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-nerolithos-disinfest-inc",
+      "title": "Disinfest Inc.（Disinfest_Inc.）",
+      "category": "项目与作品展示",
+      "tags": [
+        "3D游戏",
+        "恐怖",
+        "程序化生成"
+      ],
+      "url": "https://github.com/Nerolithos/Disinfest_Inc.",
+      "description": "一款基于 Godot 4.7.2 的 3D 生存恐怖游戏原型，展示程序化生成的办公室环境与 Cel-Shading 渲染风格。游戏内置 GPT-6.3-Astra 叙事逻辑，目前处于开发阶段，仅供本地运行体验。",
+      "week": "2026-W51",
+      "added": "2026-12-17",
+      "published": "2026-12-12",
+      "origin": "GitHub检索",
+      "stars": 11,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "导入 project.godot，等待资源导入后按 F5 运行。需使用 Godot 4.7.2 编辑器。",
+      "aiReason": "展示 Cel-Shading 与 AI 叙事结合的实验性原型。",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-17"

@@ -5991,6 +5991,30 @@
       "tier": "精选",
       "godotUsage": "在 Godot .NET 项目根目录运行 install-godot.cmd 脚本，在弹出的 Installer 中选择 Godot local 并应用，安装完成后在 C# 脚本中 using YokiFrame 即可调用 LogKit.Info、EventKit.Type.Send 等接口。",
       "aiReason": "跨引擎成熟框架，Godot 支持完善。"
+    },
+    {
+      "id": "gh-ligameacademy-godot-core-system",
+      "title": "Godot 核心系统框架（godot_core_system）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "框架",
+        "模块化",
+        "存档"
+      ],
+      "url": "https://github.com/LiGameAcademy/godot_core_system",
+      "description": "专为 Godot 4.4+ 设计的轻量级核心系统框架，提供音频、配置、资源管理、存档、输入和线程等模块化服务，旨在减少重复工程，帮助独立开发者快速构建可维护的小游戏。",
+      "week": "2026-W47",
+      "added": "2026-12-17",
+      "published": "2025-02-02",
+      "origin": "GitHub检索",
+      "stars": 289,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "作为 AutoLoad 节点引入，通过独立模块（如 CoreScenes, CoreInputs, CoreSaveStore）按需加载，通过信号和 API 调用实现音频、配置、存档等功能。",
+      "aiReason": "模块化架构成熟，解决重复造轮子问题。"
     }
   ]
 }
