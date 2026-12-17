@@ -6015,6 +6015,101 @@
       "tier": "精选",
       "godotUsage": "作为 AutoLoad 节点引入，通过独立模块（如 CoreScenes, CoreInputs, CoreSaveStore）按需加载，通过信号和 API 调用实现音频、配置、存档等功能。",
       "aiReason": "模块化架构成熟，解决重复造轮子问题。"
+    },
+    {
+      "id": "gh-yarnspinnertool-yarnspinner-godot",
+      "title": "Yarn Spinner Godot 集成（YarnSpinner-Godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "叙事工具",
+        "对话系统",
+        "C#插件"
+      ],
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner-Godot",
+      "description": "Yarn Spinner 的官方 Godot 4.x C# 集成插件，提供对话编辑器、本地化 CSV 导出和运行时节点，适合制作结构化叙事。",
+      "week": "2026-W50",
+      "added": "2026-12-17",
+      "published": "2022-11-25",
+      "origin": "GitHub检索",
+      "stars": 219,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4.x 项目中通过菜单 Project > Tools > YarnSpinner > Create Yarn Project 创建对话工程，使用自定义 Inspector 管理脚本，通过 Dialogue Runner 节点运行对话，支持 CSV 本地化导出。",
+      "aiReason": "官方 C# 集成，成熟对话工具，解决叙事脚本痛点。"
+    },
+    {
+      "id": "gh-addmix-godot-aerodynamic-physics",
+      "title": "空气动力学物理（godot_aerodynamic_physics）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "物理",
+        "模拟",
+        "插件"
+      ],
+      "url": "https://github.com/addmix/godot_aerodynamic_physics",
+      "description": "一个主要为 Godot 引擎开发的空气动力学物理插件，使用 C++ 编写，具有高度可定制性和高性能。支持 Windows、Linux、macOS 和 Android 平台，提供单精度和双精度二进制文件。",
+      "week": "2026-W50",
+      "added": "2026-12-17",
+      "published": "2022-04-21",
+      "origin": "GitHub检索",
+      "stars": 206,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "物理",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "从 Godot Asset Library 安装插件，在项目设置中启用，添加 AeroBody3D 节点到场景，并添加 AeroInfluencer3D 子节点调整特性",
+      "aiReason": "成熟的空气动力学物理插件"
+    },
+    {
+      "id": "gh-genaray-arch-zeroallocjobscheduler",
+      "title": "零分配任务调度器（Arch.ZeroAllocJobScheduler）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "性能",
+        "ECS",
+        "任务调度"
+      ],
+      "url": "https://github.com/genaray/Arch.ZeroAllocJobScheduler",
+      "description": "一个高性能、零内存分配的C#任务调度器，专为游戏开发和面向数据编程设计。支持工作窃取、无锁队列和缓存友好数据，可在Godot中使用。",
+      "week": "2026-W48",
+      "added": "2026-12-17",
+      "published": "2022-11-12",
+      "origin": "GitHub检索",
+      "stars": 206,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过NuGet安装ZeroAllocJobScheduler包，在Godot C#项目中使用JobScheduler类创建调度器，通过Schedule、Flush和Wait方法管理任务",
+      "aiReason": "高性能零分配任务调度器，适合Godot ECS开发"
+    },
+    {
+      "id": "gh-godotvr-godot-openxr-vendors",
+      "title": "OpenXR 厂商扩展插件（godot_openxr_vendors）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "XR",
+        "扩展"
+      ],
+      "url": "https://github.com/GodotVR/godot_openxr_vendors",
+      "description": "Godot 4 的 GDExtension 插件，为 OpenXR 提供厂商特定扩展支持，适用于 Android XR、Meta、Pico 等设备。",
+      "week": "2026-W50",
+      "added": "2026-12-17",
+      "published": "2022-09-19",
+      "origin": "GitHub检索",
+      "stars": 205,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "从 Godot Asset Store 或 Asset Library 下载插件，添加到项目插件目录，启用后通过 OpenXR API 访问厂商特定扩展",
+      "aiReason": "成熟XR插件，支持多平台"
     }
   ]
 }
