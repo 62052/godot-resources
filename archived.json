@@ -360,7 +360,34 @@
       "freshType": "今日更新",
       "archivedAt": "2026-12-18",
       "archiveReason": "star 停在 41（精选库要 100）"
+    },
+    {
+      "id": "gh-godot-pty-gpty",
+      "title": "gPTY（gPTY）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "终端",
+        "自动化"
+      ],
+      "url": "https://github.com/godot-pty/gpty",
+      "description": "基于 Rust 和 Godot 的桌面工作区，提供终端、文件树等分屏网格。内置 JSON-RPC/MCP 控制接口，允许 AI 代理自动化操作终端。目前处于活跃开发阶段，内存占用较高。",
+      "week": "2026-W50",
+      "added": "2026-12-11",
+      "published": "2026-07-16",
+      "origin": "GitHub检索",
+      "stars": 80,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "作为 Rust 应用调用，通过 JSON-RPC/MCP API 控制 Godot 窗口内的终端、代码查看器等分屏，实现 AI 代理注入文本和观察输出",
+      "aiReason": "AI 代理专用终端，但资源占用较高",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-19",
+      "archiveReason": "star 停在 80（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-18"
+  "lastUpdated": "2026-12-19"
 }
