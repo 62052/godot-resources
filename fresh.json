@@ -863,6 +863,31 @@
       "godotUsage": "将插件复制到项目addons目录，启用插件，配置FMOD SDK，通过节点和资源管理音频",
       "aiReason": "专业音频解决方案但星数少",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-danielwh2-ply2d",
+      "title": "像素2D渲染引擎（ply2d）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "像素",
+        "渲染",
+        "2D"
+      ],
+      "url": "https://github.com/danielwh2/ply2d",
+      "description": "一个零WebGL依赖的2.5D像素艺术渲染引擎，支持导入.glb、.obj、.vox、.aseprite等格式，可在2D画布上渲染带阴影和轮廓的伪3D精灵。提供Godot 4适配器，无需WebGL上下文或着色器。",
+      "week": "2026-W51",
+      "added": "2026-12-18",
+      "published": "2026-11-20",
+      "origin": "GitHub检索",
+      "stars": 2626,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将 ply2d 作为 Godot 4 的适配器使用，通过 Godot 4 的插件系统集成，实现无WebGL的2.5D像素艺术渲染",
+      "aiReason": "成熟项目，支持多种游戏引擎",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-18"

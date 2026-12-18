@@ -6135,6 +6135,29 @@
       "godotUsage": "在 Godot 项目中直接运行该工程，通过内置的聊天界面与 AI 交互，利用 Alt+Z 语音输入，使用 MCP 协议连接本地服务器，在 Godot 自带的编辑器中直接修改代码、查看 Git Diff 并回滚。",
       "aiReason": "用 Godot 做了个 AI 编码 Agent，集成度极高。",
       "promotedFrom": "fresh"
+    },
+    {
+      "id": "gh-sproutylabs-sproutydialogs",
+      "title": "可视化对话系统（SproutyDialogs）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "对话系统",
+        "可视化编辑"
+      ],
+      "url": "https://github.com/SproutyLabs/SproutyDialogs",
+      "description": "一个基于图形界面的可视化对话系统插件，让游戏开发者能够轻松创建和管理游戏对话。支持角色编辑、变量条件分支、自定义事件节点和多语言翻译功能。需要Godot 4.5或更高版本。",
+      "week": "2026-W51",
+      "added": "2026-12-18",
+      "published": "2024-07-13",
+      "origin": "GitHub检索",
+      "stars": 191,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "对话/叙事",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为Godot插件安装，通过插件管理器启用后可在编辑器中创建和管理对话系统",
+      "aiReason": "成熟的可视化对话系统插件"
     }
   ]
 }
