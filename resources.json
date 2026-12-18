@@ -6158,6 +6158,78 @@
       "tier": "精选",
       "godotUsage": "作为Godot插件安装，通过插件管理器启用后可在编辑器中创建和管理对话系统",
       "aiReason": "成熟的可视化对话系统插件"
+    },
+    {
+      "id": "gh-nikoladevelops-godot-blast-bullets-2d",
+      "title": "弹幕大师（BlastBullets2D）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "弹幕",
+        "射击",
+        "性能"
+      ],
+      "url": "https://github.com/nikoladevelops/godot-blast-bullets-2d",
+      "description": "Godot 4的C++ GDExtension弹幕插件，可在编辑器中实时预览33种弹幕模式，支持追踪、分裂、擦边等功能，性能比传统节点方式高17倍。",
+      "week": "2026-W50",
+      "added": "2026-12-18",
+      "published": "2024-01-20",
+      "origin": "GitHub检索",
+      "stars": 171,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "粒子/特效",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "安装GDExtension插件，添加BulletSpawner2D节点，在检查器中配置弹幕模式和参数，通过GDScript连接信号处理碰撞事件",
+      "aiReason": "高性能弹幕系统，支持数万子弹"
+    },
+    {
+      "id": "gh-peterprickarz-hego",
+      "title": "Houdini引擎集成（HEGo）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "程序化",
+        "地形",
+        "Houdini"
+      ],
+      "url": "https://github.com/peterprickarz/hego",
+      "description": "一个C++ GDExtension插件，将Houdini引擎集成到Godot 4中，支持使用Houdini数字资产(HDAs)进行程序化内容生成。支持多种节点类型和会话管理，可在Godot与Houdini之间双向转换几何数据。需要Houdini 22.0.429和Godot 4.4+。",
+      "week": "2026-W50",
+      "added": "2026-12-18",
+      "published": "2025-02-17",
+      "origin": "GitHub检索",
+      "stars": 170,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将插件放入addons文件夹，在项目设置中启用，支持通过GDScript调用Houdini Engine API",
+      "aiReason": "成熟的Godot-Houdini集成工具"
+    },
+    {
+      "id": "gh-ivoyager-planetarium",
+      "title": "天文馆模拟器（Planetarium）",
+      "category": "项目与作品展示",
+      "tags": [
+        "天文",
+        "教育",
+        "模拟"
+      ],
+      "url": "https://github.com/ivoyager/planetarium",
+      "description": "基于Godot引擎开发的开源天文模拟软件，可模拟太阳系天体运行和天文现象。支持Windows和Web平台，提供丰富的天文数据和交互界面。",
+      "week": "2026-W50",
+      "added": "2026-12-18",
+      "published": "2019-11-09",
+      "origin": "GitHub检索",
+      "stars": 163,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "克隆仓库后，将addons目录中的ivoyager_assets、ivoyager_core、ivoyager_tables和ivoyager_units文件夹放入Godot项目的addons目录，启用插件即可使用",
+      "aiReason": "成熟的天文模拟项目，文档完善"
     }
   ]
 }
