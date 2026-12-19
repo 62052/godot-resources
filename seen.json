@@ -332,7 +332,17 @@
     "https://github.com/alexmeckes/godot-mcp": "2026-12-19",
     "https://github.com/mrwen33/gasp-godot": "2026-12-19",
     "https://github.com/trythesauceboss/pokewilds-godot": "2026-12-19",
-    "https://github.com/masurii/opencode-godot-lsp": "2026-12-19"
+    "https://github.com/masurii/opencode-godot-lsp": "2026-12-19",
+    "https://github.com/haker2377/hewn": "2026-12-20",
+    "https://github.com/dodoveloper/godot-reusable-ui-components": "2026-12-20",
+    "https://github.com/shatadev/dear-imgui-godot": "2026-12-20",
+    "https://github.com/goosegarden/godot-base-datamosh-compositor-effect": "2026-12-20",
+    "https://github.com/maaack/godot-minimal-game-template": "2026-12-20",
+    "https://github.com/asallay/godot-llm": "2026-12-20",
+    "https://github.com/yulrun/godot-data-tables-addon": "2026-12-20",
+    "https://github.com/ziv/godotiles": "2026-12-20",
+    "https://github.com/brackeys/vfx-in-godot": "2026-12-20",
+    "https://github.com/yang301/witch-weapon-godot-": "2026-12-20"
   },
-  "lastStarRefresh": "2026-12-19"
+  "lastStarRefresh": "2026-12-20"
 }

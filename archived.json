@@ -387,7 +387,34 @@
       "freshType": "今日更新",
       "archivedAt": "2026-12-19",
       "archiveReason": "star 停在 80（精选库要 100）"
+    },
+    {
+      "id": "gh-suturobery-pixelforge-ai",
+      "title": "PixelForge AI（pixelforge-ai）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "像素画",
+        "动画"
+      ],
+      "url": "https://github.com/Suturobery/pixelforge-ai",
+      "description": "本地优先的像素画与动画工作室，内置 244 种像素特效，支持通过 Cursor/Claude 等本地 MCP 连接进行 AI 绘画，可导出 Godot 4 SpriteFrames 资源。",
+      "week": "2026-W50",
+      "added": "2026-12-12",
+      "published": "2026-11-25",
+      "origin": "GitHub检索",
+      "stars": 49,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 4 中导入导出 SpriteFrames 资源，或作为独立桌面应用生成像素画素材",
+      "aiReason": "AI 辅助像素画生成，支持 Godot 4 导出",
+      "freshType": "新项目·观察中",
+      "archivedAt": "2026-12-20",
+      "archiveReason": "star 停在 49（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-19"
+  "lastUpdated": "2026-12-20"
 }
