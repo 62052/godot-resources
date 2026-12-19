@@ -864,6 +864,30 @@
       "godotUsage": "通过 Godot Asset Library 安装或在项目中添加 addons/godot_dotnet_mcp 文件夹，然后在 Project Settings > Plugins 中启用，最后在 MCPDock 中启动服务",
       "aiReason": "AI辅助开发工具，实用但新",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-xiaoqige7-godot-lowpoly-terrain",
+      "title": "低多边形地形生成器（Terrace Lab）",
+      "category": "项目与作品展示",
+      "tags": [
+        "地形",
+        "生成器"
+      ],
+      "url": "https://github.com/XiaoQiGe7/godot-lowpoly-terrain",
+      "description": "一个用于 Godot 4 的程序化低多边形地形和生态系统生成器，完全用 GDScript 构建，无需外部资源或插件。支持12种地形类型、32种布局和12种生物群落选项，可生成混合地貌并保持地形不变的情况下更换森林。",
+      "week": "2026-W51",
+      "added": "2026-12-19",
+      "published": "2026-12-17",
+      "origin": "GitHub检索",
+      "stars": 31,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "地形/散布",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 4.7.1 中打开项目.godot 文件，运行 RandomLandscape.tscn 场景，通过 UI 控制面板调整地形参数生成低多边形地形",
+      "aiReason": "实用地形生成工具",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-19"
