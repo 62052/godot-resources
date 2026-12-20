@@ -888,6 +888,31 @@
       "godotUsage": "作为插件安装到 Godot 4.7 编辑器中，使用 HewnMesh3D 节点进行建模和关卡设计",
       "aiReason": "功能丰富但早期版本",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-5khw5dbt79-glitch-defilade-spectator-mod",
+      "title": "Defilade观战指挥Mod（defilade-spectator-mod）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "游戏Mod",
+        "RTS",
+        "观战"
+      ],
+      "url": "https://github.com/5khw5dbt79-glitch/defilade-spectator-mod",
+      "description": "为Defilade游戏添加观战全视角HUD、AI三级指挥链、老兵档案、地区王牌称号、赛后战报等功能，支持Steam一键安装与热更新。",
+      "week": "2026-W51",
+      "added": "2026-12-20",
+      "published": "2026-12-06",
+      "origin": "GitHub检索",
+      "stars": 14,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "将下载的压缩包解压到任意文件夹，运行一键安装mod.cmd，Steam启动游戏即可生效",
+      "aiReason": "特定游戏Mod，实用性强但适用范围窄",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-20"
