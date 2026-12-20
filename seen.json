@@ -365,7 +365,17 @@
     "https://github.com/boscocp/game-ai-kit": "2026-12-20",
     "https://github.com/vercidium-patreon/godot_raytraced_audio": "2026-12-20",
     "https://github.com/godot2amiga/godot2amiga": "2026-12-20",
-    "https://github.com/sehf-dev/godot-method-binding-state-machine": "2026-12-20"
+    "https://github.com/sehf-dev/godot-method-binding-state-machine": "2026-12-20",
+    "https://godotshaders.com/shader/pixel-freeze-2d": "2026-12-21",
+    "https://godotshaders.com/shader/ice-spike-shader-crystals-that-grow-out-of-the-mesh-and-retract": "2026-12-21",
+    "https://github.com/lecrapouille/gdcef": "2026-12-21",
+    "https://github.com/erodozer/open-vt": "2026-12-21",
+    "https://github.com/bavvtm/godot-platform-switch": "2026-12-21",
+    "https://github.com/bgrenat/godot-game-dev-studio": "2026-12-21",
+    "https://github.com/luoyily/trifle": "2026-12-21",
+    "https://github.com/wolffsroom/godot4-psvita": "2026-12-21",
+    "https://github.com/gwtt/open-code-godot-studio": "2026-12-21",
+    "https://github.com/aladarknis/godot-picocad2-importer": "2026-12-21"
   },
-  "lastStarRefresh": "2026-12-20"
+  "lastStarRefresh": "2026-12-21"
 }
