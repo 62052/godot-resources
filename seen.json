@@ -375,7 +375,17 @@
     "https://github.com/luoyily/trifle": "2026-12-21",
     "https://github.com/wolffsroom/godot4-psvita": "2026-12-21",
     "https://github.com/gwtt/open-code-godot-studio": "2026-12-21",
-    "https://github.com/aladarknis/godot-picocad2-importer": "2026-12-21"
+    "https://github.com/aladarknis/godot-picocad2-importer": "2026-12-21",
+    "https://github.com/vimayer/godot-steam-local-multiplayer-lobby-template": "2026-12-21",
+    "https://github.com/cahydra/godot-material-mapper": "2026-12-21",
+    "https://github.com/ahmedgd1/godotutilities": "2026-12-21",
+    "https://github.com/bebabinlarsson-blip/godot-mcp": "2026-12-21",
+    "https://github.com/jameszhao2026/dsh-godot": "2026-12-21",
+    "https://github.com/fragule-hub/godot-card-draw": "2026-12-21",
+    "https://github.com/voidchecksam/buckshotrouletteportable-bsht": "2026-12-21",
+    "https://github.com/rushdown-studios/godottaskrunner": "2026-12-21",
+    "https://github.com/ligameacademy/godot_ability_system": "2026-12-21",
+    "https://github.com/godot-mobile-plugins/godot-native-camera": "2026-12-21"
   },
   "lastStarRefresh": "2026-12-21"
 }
