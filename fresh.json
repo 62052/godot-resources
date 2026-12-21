@@ -988,6 +988,31 @@
       "godotUsage": "需要自行编译，使用 devkitPro 和 mesa-switch 构建，将生成的二进制文件部署到 Nintendo Switch",
       "aiReason": "实验性但功能完整的 Godot Switch 平台",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-ling-kong-ran-assetstudio",
+      "title": "AssetStudio（本地 AI 资产生成工作台）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI 辅助",
+        "本地化",
+        "资源生成"
+      ],
+      "url": "https://github.com/ling-kong-ran/AssetStudio",
+      "description": "基于 Python 的本地 AI 工作台，利用 MCP 协议连接 Claude 等本地 Agent，将自然语言转化为 Godot 4.3+、Unity 6 等引擎的原生 3D 模型、动画和 UI 资源。",
+      "week": "2026-W52",
+      "added": "2026-12-21",
+      "published": "2026-12-21",
+      "origin": "GitHub检索",
+      "stars": 15,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "通过 MCP 协议连接 Claude Code 或其他本地 AI Agent，在 Godot 4.3+ 环境下生成 3D 模型、骨骼动画、VFX 和 UI，支持直接导出 Godot 原生资源包。",
+      "aiReason": "AI 辅助生成管线，本地化程度高。",
+      "freshType": "今日新建"
     }
   ],
   "lastUpdated": "2026-12-21"
