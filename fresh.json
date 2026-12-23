@@ -1042,6 +1042,30 @@
       "godotUsage": "需下载预编译版或自行编译 C++ GDExtension，将 addons/geodot 目录复制到工程，通过 Geodot.get_raster_layer() 或 get_dataset() 加载 GeoTIFF、Shapefile 等地理数据。",
       "aiReason": "解决地理数据加载痛点，GDExtension 性能优于 GDNative。",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-hbread00-godot-os-theme",
+      "title": "操作系统主题集合（godot-os-theme）",
+      "category": "素材与模板",
+      "tags": [
+        "主题",
+        "界面"
+      ],
+      "url": "https://github.com/hbread00/godot-os-theme",
+      "description": "一组受 Windows、macOS、Linux 和 Android 启发的 Godot UI 主题，包含浅色和深色变体，与 Godot 原生 UI 布局兼容。",
+      "week": "2026-W52",
+      "added": "2026-12-23",
+      "published": "2026-12-18",
+      "origin": "GitHub检索",
+      "stars": 10,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将主题文件导入 Godot 项目，在 Control 节点的 Theme 属性中选择应用",
+      "aiReason": "实用的多平台UI主题集合",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-23"
