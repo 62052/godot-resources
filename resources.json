@@ -6424,6 +6424,30 @@
       "tier": "精选",
       "godotUsage": "将插件添加到 Godot 项目的 addons 文件夹中，启用插件后通过 GGS 单例访问游戏设置功能",
       "aiReason": "成熟插件，文档完善，社区活跃"
+    },
+    {
+      "id": "sh-ad7b9a3d1d",
+      "title": "像素描边与受击闪烁（1px/2px Pixel-Art Outline + Damage Hit-Flash）",
+      "category": "素材与模板",
+      "tags": [
+        "像素风",
+        "描边",
+        "特效"
+      ],
+      "url": "https://godotshaders.com/shader/1px-2px-pixel-art-outline-damage-hit-flash/",
+      "description": "单通道实现的像素风描边方案，支持 4 邻或 8 邻锐利描边，并附带伤害受击时的屏幕闪烁反馈。",
+      "week": "2026-W52",
+      "added": "2026-12-23",
+      "published": "2026-12-23",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 ShaderMaterial 的顶点着色器或片元着色器中编写此代码，或作为自定义 Shader 资源导入，通过 Uniforms 控制描边粗细、颜色和受击闪烁效果。",
+      "aiReason": "像素风必备，解决描边痛点"
     }
   ]
 }

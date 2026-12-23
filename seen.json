@@ -403,7 +403,13 @@
     "https://github.com/tetherwalk/tetherwalk": "2026-12-23",
     "https://github.com/hbread00/godot-os-theme": "2026-12-23",
     "https://github.com/merovinggen/godot-spider-procedural-animation": "2026-12-23",
-    "https://github.com/sachinthankachan/msdf-atlas-studio": "2026-12-23"
+    "https://github.com/sachinthankachan/msdf-atlas-studio": "2026-12-23",
+    "https://godotshaders.com/shader/4x4-bayer-ordered-dither-dissolve-2d-pixel": "2026-12-23",
+    "https://godotshaders.com/shader/1px-2px-pixel-art-outline-damage-hit-flash": "2026-12-23",
+    "https://godotshaders.com/shader/crisp-2d-pixel-normal-map-cel-rim-light": "2026-12-23",
+    "https://github.com/yuankui/wordrush": "2026-12-23",
+    "https://github.com/mindsmaster/spine-converter": "2026-12-23",
+    "https://github.com/kayquer/kit-cidade-lowpoly": "2026-12-23"
   },
   "lastStarRefresh": "2026-12-23"
 }
