@@ -386,7 +386,10 @@
     "https://github.com/sparklecatta-lang/xsxb-slash": "2026-12-24",
     "https://github.com/gamedev-superpowers/gamedev-superpowers": "2026-12-24",
     "https://github.com/embernoglow/godot-scenebuilder": "2026-12-24",
-    "https://github.com/mayakhalil-cmd/inoscula": "2026-12-24"
+    "https://github.com/mayakhalil-cmd/inoscula": "2026-12-24",
+    "https://godotshaders.com/shader/pixel-drifting-fog-2d": "2026-12-24",
+    "https://godotshaders.com/shader/2d-side-view-water-with-foam-and-caustics": "2026-12-24",
+    "https://github.com/dlate-1201/free-pixel-ui-godot-rpgmaker": "2026-12-24"
   },
   "lastStarRefresh": "2026-12-24"
 }

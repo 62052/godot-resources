@@ -893,6 +893,31 @@
       "godotUsage": "需要将Godot 4.7.2与.NET 10结合使用，使用Godot的Forward+渲染器渲染场景，需要将BioShock游戏文件放在指定位置",
       "aiReason": "技术实现有参考价值",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-dlate-1201-free-pixel-ui-godot-rpgmaker",
+      "title": "免费像素 UI 套件（World Pixel UI）",
+      "category": "素材与模板",
+      "tags": [
+        "UI",
+        "像素",
+        "主题"
+      ],
+      "url": "https://github.com/DLAte-1201/free-pixel-ui-godot-rpgmaker",
+      "description": "提供 100 个图标、7 个 RPG Maker 风格窗口皮肤以及 Godot 4.3+ 主题，支持免费商用。包含四个库存热栏和窗口适配功能，适合复古风格游戏开发。",
+      "week": "2026-W52",
+      "added": "2026-12-24",
+      "published": "2026-12-13",
+      "origin": "GitHub检索",
+      "stars": 10,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "下载 Godot 4.3+ 主题 ZIP 包，解压后放入项目 `res://addons/` 目录，在项目设置中启用该主题。使用内置的 100 个图标资源替换现有 UI 图片，或参考提供的 Godot 示例项目搭建菜单。",
+      "aiReason": "免费商用像素 UI，但需手动集成主题。",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-24"
