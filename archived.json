@@ -736,7 +736,60 @@
       "freshType": "新项目·观察中",
       "archivedAt": "2026-12-25",
       "archiveReason": "star 停在 19（精选库要 100）"
+    },
+    {
+      "id": "gh-sphynx-owner-godot-motion-blur-addon",
+      "title": "Godot 运动模糊插件（Godot-Motion-Blur-Addon）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "模糊",
+        "特效"
+      ],
+      "url": "https://github.com/sphynx-owner/Godot-Motion-Blur-Addon",
+      "description": "一个为 Godot 引擎实现的运动模糊效果插件，包含技术指南。需要先安装 Easy Compositor Addon 依赖。支持调试视图，可分别控制相机旋转、移动和物体运动产生的模糊效果。",
+      "week": "2026-W51",
+      "added": "2026-12-18",
+      "published": "2026-08-14",
+      "origin": "GitHub检索",
+      "stars": 43,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "后处理",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "1. 安装依赖 Easy Compositor Addon\n2. 将插件文件夹复制到项目 res://addons/ 目录\n3. 在 Project Settings 中启用 Godot Motion Blur 插件\n4. 在 WorldEnvironment 或 Camera3D 的 Compositor 中添加 GuertinSphynxMotionBlur 效果",
+      "aiReason": "实用的运动模糊插件，但文档不够完整",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-26",
+      "archiveReason": "star 停在 43（精选库要 100）"
+    },
+    {
+      "id": "gh-luyingyilong-godot-fmodplayer",
+      "title": "FMOD音频播放器（godot-fmodplayer）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "音频",
+        "插件",
+        "中间件"
+      ],
+      "url": "https://github.com/LuYingYiLong/godot-fmodplayer",
+      "description": "为Godot 4提供专业FMOD音频中间件支持，包含混音、DSP、3D音频功能，支持空间音频和音效遮蔽。",
+      "week": "2026-W51",
+      "added": "2026-12-18",
+      "published": "2026-02-10",
+      "origin": "GitHub检索",
+      "stars": 28,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "音频",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将插件复制到项目addons目录，启用插件，配置FMOD SDK，通过节点和资源管理音频",
+      "aiReason": "专业音频解决方案但星数少",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-26",
+      "archiveReason": "star 停在 28（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-25"
+  "lastUpdated": "2026-12-26"
 }
