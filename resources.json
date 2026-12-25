@@ -6695,6 +6695,54 @@
       "godotUsage": "将插件添加到 Godot 项目中，添加 PathMesh3D 节点到场景，设置 path_3d 属性为 Path3D 节点，设置 mesh 属性为任意网格资源",
       "aiReason": "功能实用，文档清晰，社区验证",
       "promotedFrom": "fresh"
+    },
+    {
+      "id": "sh-568352975a",
+      "title": "程序化风草（Vertex Sway & Gust Waves）",
+      "category": "素材与模板",
+      "tags": [
+        "Shader",
+        "植被",
+        "风动"
+      ],
+      "url": "https://godotshaders.com/shader/procedural-wind-grass-vertex-sway-gust-waves/",
+      "description": "Godot 4 专用的零依赖程序化 3D 风草着色器，包含顶点摆动与阵风波浪效果，无需外部纹理。",
+      "week": "2026-W52",
+      "added": "2026-12-25",
+      "published": "2026-12-25",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "草地/植被",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4 的 ShaderGraph 中新建 Shader，将代码复制到顶点着色器节点中，或作为自定义着色器材质应用到草地模型上。",
+      "aiReason": "零依赖且效果成熟，解决植被风动痛点。"
+    },
+    {
+      "id": "gh-antzgames-openvat-for-godot",
+      "title": "顶点动画纹理支持（OpenVAT-for-Godot）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "顶点动画",
+        "GPU动画",
+        "Blender集成"
+      ],
+      "url": "https://github.com/antzGames/OpenVAT-for-Godot",
+      "description": "为 Godot 提供 OpenVAT 工具链支持，自动导入 Blender 导出的顶点动画配置，新增 OpenVATMultiMeshInstance3D 节点支持大量实例化动画，支持 4096 帧组合、循环/非循环轨道及独立帧率。",
+      "week": "2026-W50",
+      "added": "2026-12-25",
+      "published": "2026-03-31",
+      "origin": "GitHub检索",
+      "stars": 126,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4 项目中导入插件，使用 OpenVATMultiMeshInstance3D 节点替代 MultiMeshInstance3D，自动导入 Blender 导出的 OpenVAT JSON 配置文件，通过脚本控制实例的动画轨道和透明度",
+      "aiReason": "填补 Godot 在 Blender 原生顶点动画工具链上的空白，解决复杂形变性能问题"
     }
   ]
 }
