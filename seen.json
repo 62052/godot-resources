@@ -378,7 +378,10 @@
     "https://github.com/antzgames/openvat-for-godot": "2026-12-25",
     "https://github.com/cold-atom/orca": "2026-12-25",
     "https://github.com/snodrod/astraforge": "2026-12-25",
-    "https://github.com/hyhy111/gam-skills": "2026-12-25"
+    "https://github.com/hyhy111/gam-skills": "2026-12-25",
+    "https://godotshaders.com/shader/2d-dissolve-with-a-two-color-burning-edge": "2026-12-25",
+    "https://godotshaders.com/shader/stylized-procedural-water-zero-textures-waves-foam": "2026-12-25",
+    "https://github.com/norvancc/pixelfx-godot": "2026-12-25"
   },
   "lastStarRefresh": "2026-12-25"
 }
