@@ -1,12 +1,5 @@
 {
   "urls": {
-    "https://github.com/suturobery/pixelforge-ai": "2026-12-12",
-    "https://github.com/makkax2/droneflames-pc-port": "2026-12-12",
-    "https://github.com/outfox/tweens.gd": "2026-12-12",
-    "https://github.com/godot-languages-support/godot-lang-support": "2026-12-12",
-    "https://github.com/nitwel/immersive-home": "2026-12-12",
-    "https://godotshaders.com/shader/voxel-could-2d-grid-3d-detail": "2026-12-12",
-    "https://godotshaders.com/shader/voxel-cloud-2d-grid": "2026-12-12",
     "https://godotshaders.com/shader/heat-distortion-shader-hot-air-shimmer-above-fire": "2026-12-13",
     "https://github.com/iohao/iogame": "2026-12-13",
     "https://github.com/non-npc/diablo-survivors": "2026-12-13",
@@ -382,7 +375,16 @@
     "https://github.com/decrux9812/hermes-plugin-gameforge": "2026-12-26",
     "https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx": "2026-12-26",
     "https://github.com/xjoje6/pokebrawl": "2026-12-26",
-    "https://github.com/ismailivanov/tressfx-godot": "2026-12-26"
+    "https://github.com/ismailivanov/tressfx-godot": "2026-12-26",
+    "https://godotshaders.com/shader/pixel-outline-2d-8-way-pixel-outline-smooth-outline-outline-only": "2026-12-27",
+    "https://godotshaders.com/shader/toon-cel-lit-3d-stepped-shading-bands-shadow-tint-specular-band-rim-light": "2026-12-27",
+    "https://godotshaders.com/shader/gradual-sprite-fill": "2026-12-27",
+    "https://godotshaders.com/shader/magic-bolt-shader-glowing-head-with-a-turbulent-trail": "2026-12-27",
+    "https://godotshaders.com/shader/shine-sweep-for-cards-icons-and-buttons": "2026-12-27",
+    "https://github.com/nitwel/immersive-home": "2026-12-27",
+    "https://github.com/pandhuwibowo/asia-3d-assets": "2026-12-27",
+    "https://github.com/suturobery/pixelforge-ai": "2026-12-27",
+    "https://github.com/makkax2/droneflames-pc-port": "2026-12-27"
   },
-  "lastStarRefresh": "2026-12-26"
+  "lastStarRefresh": "2026-12-27"
 }
