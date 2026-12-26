@@ -6866,6 +6866,29 @@
       "tier": "精选",
       "godotUsage": "在 Godot 4.6.1/4.6.3/4.7.2 编辑器中安装插件，在 Mini Game Export 面板选择平台并输入 App ID 即可一键导出微信/抖音/抖音小游戏包，无需 Node.js 或额外工具。",
       "aiReason": "解决小游戏跨平台导出痛点，成熟稳定。"
+    },
+    {
+      "id": "gh-wgt19861219-godot-mcp-enhanced",
+      "title": "Godot MCP 增强版（godot-mcp-enhanced）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI工具",
+        "开发辅助"
+      ],
+      "url": "https://github.com/wgt19861219/godot-mcp-enhanced",
+      "description": "为 Godot 4.5-4.8 提供的增强型 MCP 服务器，包含 46 个工具和 279 个操作，支持三层架构和沙盒安全防护。允许通过 AI 客户端直接创建、编辑、运行和验证 Godot 项目，无需打开编辑器。",
+      "week": "2026-W51",
+      "added": "2026-12-26",
+      "published": "2026-03-21",
+      "origin": "GitHub检索",
+      "stars": 108,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过 npx godot-mcp-enhanced install 安装，作为 MCP 服务器集成到 Claude Code、Cursor 等 AI 客户端中，提供 46 个工具覆盖 Godot 项目开发全流程",
+      "aiReason": "成熟开源方案，功能全面，文档完善"
     }
   ]
 }

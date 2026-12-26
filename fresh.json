@@ -694,6 +694,31 @@
       "godotUsage": "通过 Claude Code 插件或 Skill 安装，在聊天中描述需求，让 AI 生成并导出 Godot .tres 资源文件。",
       "aiReason": "AI 辅助像素画生成，解决美术外包痛点。",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-tezla55-galactic-conquest",
+      "title": "星际大战战役（galactic-conquest）",
+      "category": "项目与作品展示",
+      "tags": [
+        "联机",
+        "战役",
+        "模组"
+      ],
+      "url": "https://github.com/tezla55/galactic-conquest",
+      "description": "基于 Godot 开发的《星球大战：前线 II》战役模组，实现跨时代战役、舰队指挥与在线联机功能。",
+      "week": "2026-W52",
+      "added": "2026-12-26",
+      "published": "2026-10-30",
+      "origin": "GitHub检索",
+      "stars": 65,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 中打开项目，通过 KYber.gg 或 Instant Action 模组进行联机或离线战役，利用内置服务器功能托管游戏。",
+      "aiReason": "Star Wars 战役模组，联机功能完善。",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-26"
