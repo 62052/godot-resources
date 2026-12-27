@@ -720,6 +720,30 @@
       "godotUsage": "将addons/snow_mud_ground/复制到项目addons文件夹，添加snow_mud_ground.tscn场景，设置Focus和Sun参数，角色添加FootprintEmitter节点",
       "aiReason": "实用的雪地泥地足迹效果",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-maku85-packsmith",
+      "title": "资产包生成器（packsmith）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "资产生成",
+        "AI工具"
+      ],
+      "url": "https://github.com/maku85/packsmith",
+      "description": "通过描述主题或上传图片，让AI代理生成连贯的低多边形3D资产包，导出为.glb格式可直接用于Godot等游戏引擎。",
+      "week": "2026-W52",
+      "added": "2026-12-27",
+      "published": "2026-12-21",
+      "origin": "GitHub检索",
+      "stars": 15,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "将生成的.glb文件直接导入Godot的3D场景中使用",
+      "aiReason": "AI生成3D资产工具实用但新",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-27"
