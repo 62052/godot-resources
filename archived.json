@@ -842,7 +842,61 @@
       "freshType": "新项目·观察中",
       "archivedAt": "2026-12-27",
       "archiveReason": "star 停在 53（精选库要 100）"
+    },
+    {
+      "id": "gh-haker2377-hewn",
+      "title": "关卡与网格编辑器（Hewn）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "建模",
+        "关卡",
+        "编辑器"
+      ],
+      "url": "https://github.com/haker2377/hewn",
+      "description": "Hewn 是一个 Godot 4.7 的编辑器插件，可在引擎内直接创建关卡和编辑网格模型。支持多边形建模、关卡工具、纹理与UV编辑、顶点绘画、骨骼绑定和姿势调整等功能。目前处于早期发布阶段，建议保存场景并使用版本控制。",
+      "week": "2026-W51",
+      "added": "2026-12-20",
+      "published": "2026-11-06",
+      "origin": "GitHub检索",
+      "stars": 16,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "作为插件安装到 Godot 4.7 编辑器中，使用 HewnMesh3D 节点进行建模和关卡设计",
+      "aiReason": "功能丰富但早期版本",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-28",
+      "archiveReason": "star 停在 16（精选库要 100）"
+    },
+    {
+      "id": "gh-5khw5dbt79-glitch-defilade-spectator-mod",
+      "title": "Defilade观战指挥Mod（defilade-spectator-mod）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "游戏Mod",
+        "RTS",
+        "观战"
+      ],
+      "url": "https://github.com/5khw5dbt79-glitch/defilade-spectator-mod",
+      "description": "为Defilade游戏添加观战全视角HUD、AI三级指挥链、老兵档案、地区王牌称号、赛后战报等功能，支持Steam一键安装与热更新。",
+      "week": "2026-W51",
+      "added": "2026-12-20",
+      "published": "2026-12-06",
+      "origin": "GitHub检索",
+      "stars": 18,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "UI",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "将下载的压缩包解压到任意文件夹，运行一键安装mod.cmd，Steam启动游戏即可生效",
+      "aiReason": "特定游戏Mod，实用性强但适用范围窄",
+      "freshType": "今日更新",
+      "archivedAt": "2026-12-28",
+      "archiveReason": "star 停在 18（精选库要 100）"
     }
   ],
-  "lastUpdated": "2026-12-27"
+  "lastUpdated": "2026-12-28"
 }

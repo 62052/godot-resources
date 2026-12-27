@@ -1,10 +1,5 @@
 {
   "urls": {
-    "https://godotshaders.com/shader/heat-distortion-shader-hot-air-shimmer-above-fire": "2026-12-13",
-    "https://github.com/iohao/iogame": "2026-12-13",
-    "https://github.com/non-npc/diablo-survivors": "2026-12-13",
-    "https://godotshaders.com/shader/pixel-crt-screen-2d": "2026-12-13",
-    "https://github.com/cayden970207/nb3-pixel-character-craft": "2026-12-13",
     "https://godotshaders.com/shader/spatial-panoramic-skybox-shader": "2026-12-14",
     "https://godotshaders.com/shader/soft-spotlights-lamp-and-torches-in-the-dark": "2026-12-14",
     "https://godotshaders.com/shader/lightning-arc-shader-electric-arc-between-two-points": "2026-12-14",
@@ -390,7 +385,15 @@
     "https://github.com/cayden970207/nb3-pixel-craft": "2026-12-27",
     "https://godotshaders.com/shader/2d-hit-flash-with-three-blend-modes": "2026-12-27",
     "https://github.com/shintokosei/macos-cross-action": "2026-12-27",
-    "https://github.com/maku85/packsmith": "2026-12-27"
+    "https://github.com/maku85/packsmith": "2026-12-27",
+    "https://godotshaders.com/shader/hologram-scanline-3d-fresnel-edge-glow-scanlines-sweep-band-and-glitch-jitter": "2026-12-28",
+    "https://godotshaders.com/shader/energy-shield-3d-hex-grid-forcefield-fresnel-rim-pulse-and-impact-ripple": "2026-12-28",
+    "https://godotshaders.com/shader/pixel-burn-2d": "2026-12-28",
+    "https://godotshaders.com/shader/3d-lightning-bolt-one-quad-strikes-by-itself-or-from-code": "2026-12-28",
+    "https://godotshaders.com/shader/magic-circle-that-draws-itself-and-opens-into-the-ground": "2026-12-28",
+    "https://github.com/iohao/iogame": "2026-12-28",
+    "https://github.com/thirteenthseat/terrainy": "2026-12-28",
+    "https://github.com/non-npc/diablo-survivors": "2026-12-28"
   },
-  "lastStarRefresh": "2026-12-27"
+  "lastStarRefresh": "2026-12-28"
 }
