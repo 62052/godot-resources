@@ -670,6 +670,56 @@
       "godotUsage": "下载 GLB/GLTF 模型文件，拖入 Godot 场景的 Import 选项卡导入，或直接拖入场景树使用。",
       "aiReason": "印尼题材模型，适合特定场景，但规模小。",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-reunmedia-godot-levelblock",
+      "title": "关卡方块生成器（LevelBlock）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "关卡",
+        "地牢",
+        "纹理"
+      ],
+      "url": "https://github.com/ReunMedia/godot-levelblock",
+      "description": "一个专为Godot 4设计的插件节点，用于创建地牢探索类游戏的关卡。使用纹理图集为每个面显示不同部分，支持自动碰撞生成和遮挡剔除。仅支持方形纹理，所有纹理必须大小相同。",
+      "week": "2026-W52",
+      "added": "2026-12-27",
+      "published": "2022-11-03",
+      "origin": "GitHub检索",
+      "stars": 151,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "下载插件并安装，添加LevelBlock节点到场景，配置纹理材质和大小，设置每个面的纹理索引，启用碰撞和遮挡剔除选项",
+      "aiReason": "成熟插件，功能明确",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-mrqasuka-godot-snow-mud-ground",
+      "title": "雪地泥地效果（godot-snow-mud-ground）",
+      "category": "素材与模板",
+      "tags": [
+        "足迹",
+        "特效",
+        "地形"
+      ],
+      "url": "https://github.com/mrqasuka/godot-snow-mud-ground",
+      "description": "适用于Godot 4.8的雪地和泥地地面系统，可留下角色足迹。包含第三方演示，有水洼、飞溅、飘雪效果，以及附着在角色身上的雪泥效果。",
+      "week": "2026-W52",
+      "added": "2026-12-27",
+      "published": "2026-12-25",
+      "origin": "GitHub检索",
+      "stars": 10,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将addons/snow_mud_ground/复制到项目addons文件夹，添加snow_mud_ground.tscn场景，设置Focus和Sun参数，角色添加FootprintEmitter节点",
+      "aiReason": "实用的雪地泥地足迹效果",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-27"
