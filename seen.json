@@ -1,10 +1,5 @@
 {
   "urls": {
-    "https://godotshaders.com/shader/spatial-panoramic-skybox-shader": "2026-12-14",
-    "https://godotshaders.com/shader/soft-spotlights-lamp-and-torches-in-the-dark": "2026-12-14",
-    "https://godotshaders.com/shader/lightning-arc-shader-electric-arc-between-two-points": "2026-12-14",
-    "https://github.com/crystal-bit/godot-game-template": "2026-12-14",
-    "https://github.com/ad-si/coding-flashcards": "2026-12-14",
     "https://github.com/yskim3271/hybrid-voxel-sprite": "2026-12-15",
     "https://github.com/openvicproject/openvic": "2026-12-15",
     "https://github.com/niklas2902/py4godot": "2026-12-15",
@@ -401,7 +396,16 @@
     "https://github.com/ampstaffbarrow83/panda3d-game-engine": "2026-12-28",
     "https://github.com/quantum-links/tunshitiandi2.godot": "2026-12-28",
     "https://github.com/nerou2/mahou-shoujo-escape-godot": "2026-12-28",
-    "https://github.com/retrortsgaming/open-populous-3d": "2026-12-28"
+    "https://github.com/retrortsgaming/open-populous-3d": "2026-12-28",
+    "https://godotshaders.com/shader/lava-magma-3d-procedural-flowing-molten-cracks-cooled-crust-emissive-glow": "2026-12-29",
+    "https://godotshaders.com/shader/psx-retro-3d-vertex-snapping-affine-texture-warping-bayer-dithering-posterization": "2026-12-29",
+    "https://godotshaders.com/shader/rain-on-glass-shader-drops-sliding-down-a-window": "2026-12-29",
+    "https://godotshaders.com/shader/burn-and-dissolve-a-3d-mesh-char-embers-and-red-hot-holes": "2026-12-29",
+    "https://github.com/ad-si/coding-flashcards": "2026-12-29",
+    "https://github.com/opengamehq/game-character-database": "2026-12-29",
+    "https://github.com/shortserver1985/godot-engine-mono-3-5": "2026-12-29",
+    "https://github.com/wrongfloor-dev/babble-engine": "2026-12-29",
+    "https://github.com/jeffstudio-dev/jeff-map-studio": "2026-12-29"
   },
-  "lastStarRefresh": "2026-12-28"
+  "lastStarRefresh": "2026-12-29"
 }
