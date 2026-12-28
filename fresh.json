@@ -744,6 +744,30 @@
       "godotUsage": "将项目中的 shaders 文件夹复制到 Godot 工程中，直接使用或参考其中的着色器代码",
       "aiReason": "实用着色器示例合集",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-nerou2-mahou-shoujo-escape-godot",
+      "title": "魔法少女逃出地下工厂（Mahou Shoujo Escape Godot）",
+      "category": "项目与作品展示",
+      "tags": [
+        "游戏",
+        "平台冒险"
+      ],
+      "url": "https://github.com/Nerou2/mahou-shoujo-escape-godot",
+      "description": "一款使用 Godot 4.7.2 开发的 2D 游戏，玩家扮演魔法少女逃离地下工厂。游戏包含天赋系统、地图标记、存档功能，支持 Windows 和 Android 平台。",
+      "week": "2026-W52",
+      "added": "2026-12-28",
+      "published": "2026-12-14",
+      "origin": "GitHub检索",
+      "stars": 27,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "使用 Godot 4.7.2 打开 project.godot 文件，按 F5 运行游戏。",
+      "aiReason": "完整游戏项目有参考价值",
+      "freshType": "新项目·观察中"
     }
   ],
   "lastUpdated": "2026-12-28"
