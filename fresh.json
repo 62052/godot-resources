@@ -719,6 +719,31 @@
       "godotUsage": "在编辑器插件菜单安装，在场景中添加 Terrainy 节点，通过 Inspector 面板调整噪声参数、高度曲线和材质生成地形。",
       "aiReason": "参数化生成地形，免手绘。",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-danilw-godot-utils-and-other",
+      "title": "Godot 着色器工具集（godot-utils-and-other）",
+      "category": "项目与作品展示",
+      "tags": [
+        "着色器",
+        "边缘检测",
+        "腔体效果"
+      ],
+      "url": "https://github.com/danilw/godot-utils-and-other",
+      "description": "作者在 Godot 3.5.2 上测试的着色器实验项目，包含边缘检测和腔体效果等着色器代码。代码采用 MIT 许可，但项目中使用的资源需单独检查许可证。",
+      "week": "2026-W52",
+      "added": "2026-12-28",
+      "published": "2019-05-31",
+      "origin": "GitHub检索",
+      "stars": 349,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "渲染/Shader",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "将项目中的 shaders 文件夹复制到 Godot 工程中，直接使用或参考其中的着色器代码",
+      "aiReason": "实用着色器示例合集",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-28"

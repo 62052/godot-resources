@@ -6962,6 +6962,54 @@
       "tier": "精选",
       "godotUsage": "在 Godot 4 的 ShaderGraph 中新建 ShaderMaterial，将此 Shader 贴在 3D 模型上，通过 Uniform 变量控制颜色、脉冲速度和网格大小。",
       "aiReason": "成品 Shader，视觉效果好且功能完整。"
+    },
+    {
+      "id": "sh-c6d51abd0e",
+      "title": "锐利 2D 像素描边（Crisp 2D Pixel Outline）",
+      "category": "素材与模板",
+      "tags": [
+        "像素风",
+        "描边",
+        "Shader"
+      ],
+      "url": "https://godotshaders.com/shader/crisp-2d-pixel-outline-4-way-8-way-canvasitem-godot-4/",
+      "description": "为 Sprite2D 或 AnimatedSprite2D 提供锐利、像素完美的描边效果，支持 4-Way 和 8-Way 两种模式，专为 Godot 4 设计。",
+      "week": "2026-W53",
+      "added": "2026-12-28",
+      "published": "2026-12-28",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将 ShaderMaterial 赋给 Sprite2D 或 AnimatedSprite2D 节点，在 Shader 代码中设置 OutlineColor 和 OutlineWidth，利用 4-Way 或 8-Way 模式实现像素级描边。",
+      "aiReason": "解决像素风描边痛点，效果锐利且性能好。"
+    },
+    {
+      "id": "sh-006fd32242",
+      "title": "2D 受击闪烁 Shader（Pixel Combat Hit Flash）",
+      "category": "素材与模板",
+      "tags": [
+        "2D",
+        "特效",
+        "Shader"
+      ],
+      "url": "https://godotshaders.com/shader/pixel-combat-hit-flash-2d-canvasitem-godot-4/",
+      "description": "专为 Godot 4 设计的 2D CanvasItem 闪烁 Shader，提供完全可定制的伤害反馈效果，支持调整颜色、持续时间和衰减速度，能快速为游戏角色添加精致的打击感。",
+      "week": "2026-W52",
+      "added": "2026-12-28",
+      "published": "2026-12-28",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 2D 场景中创建一个 CanvasItem 节点，将 ShaderMaterial 赋给它，把 Shader 代码粘贴到 Shader 编辑器中，通过 Uniforms 调整颜色、持续时间和衰减速度，即可让 Sprite 节点在受到伤害时闪烁。",
+      "aiReason": "解决 2D 受击反馈痛点，成熟可复用。"
     }
   ]
 }
