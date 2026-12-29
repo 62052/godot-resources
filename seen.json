@@ -1,19 +1,5 @@
 {
   "urls": {
-    "https://github.com/yskim3271/hybrid-voxel-sprite": "2026-12-15",
-    "https://github.com/openvicproject/openvic": "2026-12-15",
-    "https://github.com/niklas2902/py4godot": "2026-12-15",
-    "https://github.com/jetbrains/godot-support": "2026-12-15",
-    "https://github.com/inkandswitch/backstitch": "2026-12-15",
-    "https://github.com/thmsglchr/godot-2-5d-environments": "2026-12-15",
-    "https://github.com/godotengine/godot-cpp-template": "2026-12-15",
-    "https://github.com/getsentry/sentry-godot": "2026-12-15",
-    "https://github.com/gdquest/gdscript-formatter": "2026-12-15",
-    "https://github.com/chickensoft-games/autoinject": "2026-12-15",
-    "https://github.com/flowith-ai/openshanshui": "2026-12-15",
-    "https://github.com/libriscv/godot-sandbox": "2026-12-15",
-    "https://github.com/wverit/mmod": "2026-12-15",
-    "https://github.com/maaack/godot-menus-template": "2026-12-15",
     "https://github.com/h2xdev/godotvmf": "2026-12-16",
     "https://github.com/outfox/2dog": "2026-12-16",
     "https://github.com/voylinsgamedevjourney/gozen": "2026-12-16",
@@ -415,7 +401,16 @@
     "https://github.com/mangerik/bonekit": "2026-12-29",
     "https://github.com/peperotnik/microlab-3d": "2026-12-29",
     "https://github.com/arkaein/godotite": "2026-12-29",
-    "https://godotshaders.com/shader/pixel-palette-swap-2d-canvasitem-godot-4": "2026-12-29"
+    "https://godotshaders.com/shader/pixel-palette-swap-2d-canvasitem-godot-4": "2026-12-29",
+    "https://godotshaders.com/shader/atlas-uv-safe-4-8-way-pixel-outline-hit-flash-no-sprite-sheet-bleed": "2026-12-30",
+    "https://godotshaders.com/shader/thick-3d-laser-beam-and-energy-ball-with-coiling-filaments": "2026-12-30",
+    "https://github.com/scenario-labs/skills": "2026-12-30",
+    "https://github.com/libriscv/godot-sandbox": "2026-12-30",
+    "https://github.com/flowith-ai/openshanshui": "2026-12-30",
+    "https://github.com/inkandswitch/backstitch": "2026-12-30",
+    "https://github.com/thmsglchr/godot-2-5d-environments": "2026-12-30",
+    "https://github.com/yskim3271/hybrid-voxel-sprite": "2026-12-30",
+    "https://github.com/wverit/mmod": "2026-12-30"
   },
-  "lastStarRefresh": "2026-12-29"
+  "lastStarRefresh": "2026-12-30"
 }
