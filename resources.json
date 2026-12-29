@@ -7108,6 +7108,54 @@
       "tier": "精选",
       "godotUsage": "在 Godot 中创建 ShaderMaterial，将 Shader 代码粘贴到顶点着色器或片元着色器中，通过 Uniforms 控制燃烧进度、火焰颜色和热力图强度。",
       "aiReason": "功能完整且视觉效果好，解决复杂材质破坏需求。"
+    },
+    {
+      "id": "sh-b6c51ace88",
+      "title": "像素能量护盾（Pixel Energy Shield）",
+      "category": "素材与模板",
+      "tags": [
+        "Shader",
+        "像素风",
+        "特效"
+      ],
+      "url": "https://godotshaders.com/shader/pixel-energy-shield-2d-canvasitem-godot-4/",
+      "description": "一款为 Godot 4 设计的 2D CanvasItem 程序化像素风能量护盾 Shader，无需贴图即可生成动态气泡效果，适合角色或飞船防御。",
+      "week": "2026-W53",
+      "added": "2026-12-29",
+      "published": "2026-12-29",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4 的 ShaderGraph 中新建 Shader，选择 CanvasItem，将此 Shader 赋予角色或飞船的 CanvasItem 节点，调整 Uniforms 控制颜色和强度。",
+      "aiReason": "像素风护盾 Shader，成熟可用。"
+    },
+    {
+      "id": "sh-d8b9db1db8",
+      "title": "程序化冰玻璃 3D（Frosted Ice / Glass 3D）",
+      "category": "素材与模板",
+      "tags": [
+        "材质",
+        "渲染",
+        "冰晶"
+      ],
+      "url": "https://godotshaders.com/shader/frosted-ice-glass-3d-procedural-frost-crystals-fresnel-rim-and-animated-sheen/",
+      "description": "提供程序化生成的冰晶纹理、菲涅尔边缘光和动态光泽效果，适用于制作透明冰块、磨砂玻璃或寒冷环境中的物体材质。",
+      "week": "2026-W53",
+      "added": "2026-12-29",
+      "published": "2026-12-29",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 中新建 SpatialMaterial，将 Albedo、Metallic、Roughness、NormalMap、Emission 等属性分别贴上对应纹理，Shader 参数默认即可；若需调整晶体密度、光泽度或边缘光强度，可在 Inspector 中修改 Shader 的 Uniforms 变量。",
+      "aiReason": "高质量程序化冰玻璃效果，通用性强。"
     }
   ]
 }

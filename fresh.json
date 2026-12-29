@@ -693,6 +693,56 @@
       "godotUsage": "在 Godot 中通过 CLI 或 API 下载 GLB/FBX 模型，导入到场景中即可使用，需遵守其非再分发许可。",
       "aiReason": "海量 3D 角色资源，支持 CLI/API 调用，但需遵守特定许可条款。",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-mangerik-bonekit",
+      "title": "骨骼角色工具（Bonekit）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "角色",
+        "动画",
+        "SVG"
+      ],
+      "url": "https://github.com/mangerik/bonekit",
+      "description": "Bonekit 是一个用于 Godot 4 的开源工具，可将 SVG 图像转换为可动画的骨骼角色。它包含编辑器、Godot 插件和网页播放器，支持创建角色、动画和攻击效果。目前处于 alpha 阶段，适用于 Web 和 Godot 4.7 及以上版本。",
+      "week": "2026-W53",
+      "added": "2026-12-29",
+      "published": "2026-12-25",
+      "origin": "GitHub检索",
+      "stars": 21,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "动画/IK",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "下载 bonekit-godot-addon.zip 并导入 Godot 项目，将生成的角色场景文件添加到场景中使用",
+      "aiReason": "实用的2D角色动画工具",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-peperotnik-microlab-3d",
+      "title": "MicroLab-3D电子工作台（MicroLab-3D）",
+      "category": "项目与作品展示",
+      "tags": [
+        "电子",
+        "模拟",
+        "教育"
+      ],
+      "url": "https://github.com/peperotnik/MicroLab-3D",
+      "description": "一个使用Godot 4.8构建的3D电子工作台和微控制器模拟器，可在工作台上放置电路板和元件，进行布线或焊接，编写C/C++微控制器代码，并观察电路运行。目前版本0.8.5，支持英语和乌克兰语界面。",
+      "week": "2026-W53",
+      "added": "2026-12-29",
+      "published": "2026-12-23",
+      "origin": "GitHub检索",
+      "stars": 10,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将项目克隆到本地，使用 Godot 4.8 打开即可使用，无需额外安装插件",
+      "aiReason": "3D电子工作台模拟器，实用但刚起步",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-29"
