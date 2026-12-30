@@ -668,6 +668,31 @@
       "godotUsage": "将项目克隆到本地，使用 Godot 4.8 打开即可使用，无需额外安装插件",
       "aiReason": "3D电子工作台模拟器，实用但刚起步",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-bytehaven-dev-pixelpen",
+      "title": "PixelPen（PixelPen）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "像素画",
+        "动画",
+        "工作流"
+      ],
+      "url": "https://github.com/Bytehaven-dev/PixelPen",
+      "description": "基于 Tauri 2 的离线像素画与 2D 动画工作台，支持多引擎一键导出。内置 Godot 4 & Unity 2D 插件，可同步更新资源。",
+      "week": "2026-W53",
+      "added": "2026-12-30",
+      "published": "2026-12-08",
+      "origin": "GitHub检索",
+      "stars": 10,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "复古/像素",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 4 中安装 PixelPen 插件，将项目资源导出为 Godot 支持的格式（如 PNG 或 SpriteFrames），或使用导出预设一键同步更新工程资源。",
+      "aiReason": "功能强大但起步较晚，适合特定工作流。",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2026-12-30"
