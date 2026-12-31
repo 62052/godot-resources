@@ -7354,6 +7354,78 @@
       "tier": "精选",
       "godotUsage": "在 2D 场景中创建一个 CanvasItem 节点，将此 Shader 赋给该节点，并设置其纹理为需要产生拖影的 Sprite 节点。Shader 会自动在 Sprite 后方绘制淡出、变色的残影。",
       "aiReason": "常用视觉特效，代码简洁易用。"
+    },
+    {
+      "id": "gh-endlessm-godot-block-coding",
+      "title": "可视化编程插件（godot-block-coding）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "可视化",
+        "教育",
+        "编程"
+      ],
+      "url": "https://github.com/endlessm/godot-block-coding",
+      "description": "Godot的基于块的可视化编程插件，支持Godot 4版本，适合教育场景和初学者学习编程概念。",
+      "week": "2026-W50",
+      "added": "2026-12-31",
+      "published": "2024-05-25",
+      "origin": "GitHub检索",
+      "stars": 478,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "入门/综合",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "作为插件安装到Godot编辑器中，通过节点面板添加Block Coding节点，在编辑器中可视化编程",
+      "aiReason": "成熟可视化编程工具，适合教育场景"
+    },
+    {
+      "id": "gh-nodotproject-nodot",
+      "title": "Nodot（Godot 4 节点库）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "节点库",
+        "游戏开发",
+        "Godot 4"
+      ],
+      "url": "https://github.com/NodotProject/nodot",
+      "description": "专为 Godot 4 设计的节点组合库，提供视频游戏开发所需的 Autoload 脚本和场景，支持快速创建 FPS、RTS 等多种游戏类型。",
+      "week": "2026-W52",
+      "added": "2026-12-31",
+      "published": "2023-03-10",
+      "origin": "GitHub检索",
+      "stars": 412,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "在 Godot 编辑器中通过 Project Settings > Plugins 启用插件，或在项目根目录创建 addons 文件夹并复制仓库内容，之后在 Add Child Node 界面即可使用 Nodot 节点。",
+      "aiReason": "成熟节点库，提供多种游戏类型模板。"
+    },
+    {
+      "id": "gh-spicylobstergames-shotcaller-godot",
+      "title": "2D MOBA游戏原型（Shotcaller）",
+      "category": "项目与作品展示",
+      "tags": [
+        "MOBA",
+        "像素",
+        "RTS"
+      ],
+      "url": "https://github.com/spicylobstergames/shotcaller-godot",
+      "description": "一个基于Godot开发的2D俯视角MOBA游戏原型，包含自主单位控制功能。项目采用像素艺术风格，可作为RTS/Moba类型游戏开发的参考实现。",
+      "week": "2026-W50",
+      "added": "2026-12-31",
+      "published": "2022-01-19",
+      "origin": "GitHub检索",
+      "stars": 306,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "AI/行为树",
+      "score": 7,
+      "tier": "精选",
+      "godotUsage": "作为开源项目直接下载使用，Godot 3.x/4.x 均可运行",
+      "aiReason": "高质量MOBA游戏原型，有完整开发文档"
     }
   ]
 }
