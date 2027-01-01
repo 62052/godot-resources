@@ -7450,6 +7450,53 @@
       "tier": "精选",
       "godotUsage": "在 AssetLib 搜索 Console 安装，在 Project Settings 启用插件，运行时按 Ctrl+` 打开，用 add_command 注册自定义命令，支持 TAB 自动补全和 BBCode 输出。",
       "aiReason": "成熟且功能完善的调试工具，解决开发者必备需求。"
+    },
+    {
+      "id": "gh-goutte-godot-addon-animated-shape-2d",
+      "title": "动画形状2D（Animated Shape 2D）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "碰撞",
+        "动画"
+      ],
+      "url": "https://github.com/Goutte/godot-addon-animated-shape-2d",
+      "description": "Godot 4.x 插件，可为 AnimatedSprite2D 的每一帧动画自定义碰撞形状，实现动态变化的 hitbox、hurtbox 和 hardbox。带有实时预览和编辑的编辑器界面，支持撤销重做操作。",
+      "week": "2026-W50",
+      "added": "2027-01-01",
+      "published": "2023-12-28",
+      "origin": "GitHub检索",
+      "stars": 237,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "通过 Godot 的 Assets Library 安装 AnimatedShape2D 插件，或在项目中复制插件文件，然后在 Scene > Project Settings > Plugins 中启用插件。",
+      "aiReason": "实用插件解决碰撞体动画问题"
+    },
+    {
+      "id": "gh-noidexe-godot-version-manager",
+      "title": "Godot 版本管理器（godot-version-manager）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "版本管理",
+        "多版本",
+        "桌面工具"
+      ],
+      "url": "https://github.com/noidexe/godot-version-manager",
+      "description": "一款跨平台桌面应用，用于下载、安装和管理 Godot 引擎的任意版本。支持 Alpha/Beta/RC 等开发版，提供可视化界面和项目快速启动功能，解决多版本共存问题。",
+      "week": "2026-W53",
+      "added": "2027-01-01",
+      "published": "2021-10-23",
+      "origin": "GitHub检索",
+      "stars": 230,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "解压运行 exe 或 app，通过下拉菜单下载并安装任意 Godot 版本，支持添加自定义二进制文件，可直接拖入项目文件或文件夹启动对应版本。",
+      "aiReason": "解决多版本切换痛点，成熟工具。"
     }
   ]
 }
