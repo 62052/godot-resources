@@ -1056,7 +1056,87 @@
       "freshType": "今日更新",
       "archivedAt": "2027-01-01",
       "archiveReason": "star 停在 11（精选库要 100）"
+    },
+    {
+      "id": "gh-waitingfy-godot-creeklight-2d",
+      "title": "Creeklight 2D（godot-creeklight-2d）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "水面",
+        "交互",
+        "2D"
+      ],
+      "url": "https://github.com/waitingfy/godot-creeklight-2d",
+      "description": "Godot 4.6 专用插件，利用 Path2D 绘制可变宽度的河流，支持点击产生涟漪和计算流速。",
+      "week": "2026-W51",
+      "added": "2026-12-25",
+      "published": "2026-12-14",
+      "origin": "GitHub检索",
+      "stars": 28,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "水体",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将 addons/river_2d 复制到项目，在 Project Settings 启用插件，添加 River2D 节点，用 Path2D 编辑曲线，或在 GDScript 中实例化 River 类并调用 set_points/splash",
+      "aiReason": "水面交互与视觉效果好，但功能单一",
+      "freshType": "新项目·观察中",
+      "archivedAt": "2027-01-02",
+      "archiveReason": "star 停在 28（精选库要 100）"
+    },
+    {
+      "id": "gh-laaielichter-reverseport",
+      "title": "逆向移植工具（Reverseport）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "逆向工程",
+        "游戏移植"
+      ],
+      "url": "https://github.com/laaielichter/Reverseport",
+      "description": "一款逆向工程和移植工具包，专为AI编程代理设计。支持读取Godot .pck文件，提取脚本、场景和资源，并可在Godot、Unity等引擎间移植游戏。MIT许可证，本地运行。",
+      "week": "2026-W52",
+      "added": "2026-12-25",
+      "published": "2026-10-12",
+      "origin": "GitHub检索",
+      "stars": 56,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "通过命令行 `npx reverseport setup` 安装，可用于读取 Godot .pck 文件并提取脚本、场景和资源",
+      "aiReason": "逆向工程工具，支持多种游戏引擎",
+      "freshType": "今日更新",
+      "archivedAt": "2027-01-02",
+      "archiveReason": "star 停在 56（精选库要 100）"
+    },
+    {
+      "id": "gh-bultodepapas-openrcsimulator",
+      "title": "OpenRC 模拟器（OpenRCsimulator）",
+      "category": "项目与作品展示",
+      "tags": [
+        "模拟器",
+        "物理",
+        "开源"
+      ],
+      "url": "https://github.com/bultodepapas/OpenRCsimulator",
+      "description": "基于 Godot 开发的开源遥控飞机模拟器，支持 Windows/Linux/macOS。提供多种载具（特技机、喷气机、直升机等）和 240Hz 物理模拟，目前处于早期 Alpha 阶段。",
+      "week": "2026-W52",
+      "added": "2026-12-25",
+      "published": "2026-10-05",
+      "origin": "GitHub检索",
+      "stars": 43,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "物理",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "直接下载 v0.6.15 的可执行文件运行，无需安装 Godot；源码基于 GDScript，可导入 Godot 3.x 项目作为飞行物理与场景参考。",
+      "aiReason": "成熟 RC 模拟器，物理与场景参考价值高。",
+      "freshType": "今日更新",
+      "archivedAt": "2027-01-02",
+      "archiveReason": "star 停在 43（精选库要 100）"
     }
   ],
-  "lastUpdated": "2027-01-01"
+  "lastUpdated": "2027-01-02"
 }
