@@ -890,6 +890,56 @@
       "godotUsage": "使用 Godot 4.7 编辑器导入 project.godot 文件，等待资源导入后按 F5 运行游戏。可通过命令行运行测试脚本：godot --headless --path . --script res://tests/night_shift_logic_test.gd",
       "aiReason": "有完整游戏原型展示",
       "freshType": "新项目·观察中"
+    },
+    {
+      "id": "gh-sunwards-art-godot-xegtao",
+      "title": "XeGTAO 后处理效果（godot-xegtao）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "后处理",
+        "光照",
+        "渲染"
+      ],
+      "url": "https://github.com/sunwards-art/godot-xegtao",
+      "description": "Godot 4.7 专用后处理效果，提供 Intel XeGTAO 环境光遮蔽，支持 Forward+ 和 Mobile 渲染器，包含四种质量等级、半分辨率模式和运动矢量去噪。",
+      "week": "2026-W53",
+      "added": "2027-01-01",
+      "published": "2026-12-01",
+      "origin": "GitHub检索",
+      "stars": 17,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "光照",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "将仓库文件放入项目 `addons` 目录，在渲染器设置中启用 Forward+ 或 Mobile，在渲染器设置里添加 XeGTAO CompositorEffect，调整质量等级与分辨率。",
+      "aiReason": "Intel XeGTAO 替代品，接触阴影效果好。",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-hyp3rclaw-crayon-humans",
+      "title": "Crayon Humans（浏览器角色编辑器）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "角色编辑",
+        "动画",
+        "导出工具"
+      ],
+      "url": "https://github.com/hyp3rclaw/crayon-humans",
+      "description": "基于浏览器的开源 3D 角色编辑器，支持捏脸、布料模拟和 2000+ 动画，支持 GLB/FBX/VRM 等格式导出至 Godot。",
+      "week": "2026-W53",
+      "added": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "GitHub检索",
+      "stars": 13,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "在 Crayon Humans 网页端编辑角色后，点击顶部 Export 按钮，选择 Godot 格式（GLB/FBX）导出角色文件，再将导出的文件拖入 Godot 3D 节点使用。",
+      "aiReason": "浏览器端角色编辑器，支持 Godot 导出，但需本地运行且体积大。",
+      "freshType": "今日新建"
     }
   ],
   "lastUpdated": "2027-01-01"
