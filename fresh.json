@@ -866,6 +866,56 @@
       "godotUsage": "1. 安装依赖 Easy Compositor Addon\n2. 将插件文件夹复制到项目 res://addons/ 目录\n3. 在 Project Settings 中启用 Godot Motion Blur 插件\n4. 在 WorldEnvironment 或 Camera3D 的 Compositor 中添加 GuertinSphynxMotionBlur 效果",
       "aiReason": "实用的运动模糊插件，但文档和功能有限",
       "freshType": "今日更新"
+    },
+    {
+      "id": "gh-truesro-truesro",
+      "title": "丝路在线重制版（TrueSRO）",
+      "category": "项目与作品展示",
+      "tags": [
+        "MMORPG",
+        "重制",
+        "开源"
+      ],
+      "url": "https://github.com/TrueSRO/TrueSRO",
+      "description": "从零开始重制的丝路在线客户端和服务器实现，使用 Godot 客户端和 Go 服务器。需要自有游戏文件，支持本地服务器和多人游戏。",
+      "week": "2026-W53",
+      "added": "2027-01-02",
+      "published": "2026-10-13",
+      "origin": "GitHub检索",
+      "stars": 11,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "score": 6,
+      "tier": "尚可",
+      "godotUsage": "将游戏文件放入 pk2 文件夹，运行 TrueSRO 客户端连接服务器",
+      "aiReason": "Godot 实现的 MMORPG 客户端",
+      "freshType": "今日更新"
+    },
+    {
+      "id": "gh-eliasdevai-bloodrig",
+      "title": "BloodRig（BloodRig）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "AI",
+        "角色生成",
+        "模型导出"
+      ],
+      "url": "https://github.com/Eliasdevai/bloodrig",
+      "description": "基于 Blood 语言和 JSON 配置的 AI 角色生成器，能快速输出带骨骼动画和材质的 .glb 模型，支持文本描述或代码控制。",
+      "week": "2026-W53",
+      "added": "2027-01-02",
+      "published": "2026-12-30",
+      "origin": "GitHub检索",
+      "stars": 13,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "插件/工具",
+      "score": 7,
+      "tier": "尚可",
+      "godotUsage": "在 Godot 中通过 AssetLib 安装 BloodRig 插件，在编辑器中通过右键菜单选择 'Generate Character'，输入自然语言描述或 JSON 配置，生成 .glb 文件后导入场景使用。",
+      "aiReason": "AI 生成角色模型，解决美术资产问题。",
+      "freshType": "今日更新"
     }
   ],
   "lastUpdated": "2027-01-02"

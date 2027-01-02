@@ -7570,6 +7570,54 @@
       "tier": "精选",
       "godotUsage": "下载 com.gladekit.mcp-bridge.zip 并解压到 Godot 项目的 addons/com.gladekit.mcp-bridge/ 目录，然后在 Godot 编辑器的项目设置中启用该插件",
       "aiReason": "成熟的AI辅助开发工具"
+    },
+    {
+      "id": "sh-6f798cdaf7",
+      "title": "风格化草地与泥土地面 3D（Stylized Grass and Dirt Ground 3D）",
+      "category": "素材与模板",
+      "tags": [
+        "地形",
+        "植被",
+        "Shader"
+      ],
+      "url": "https://godotshaders.com/shader/stylized-grass-and-dirt-ground-3d-procedural-slope-and-height-blending-pebbles-and-flowers/",
+      "description": "Godot 4 专用程序化风格化地面着色器，支持坡度混合、高度混合、石子和花朵细节，适合制作手绘风格游戏场景。",
+      "week": "2026-W53",
+      "added": "2027-01-02",
+      "published": "2027-01-02",
+      "origin": "GodotShaders",
+      "stars": 0,
+      "starsReal": false,
+      "source": "GodotShaders",
+      "topic": "渲染/Shader",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "在 Godot 4 的 ShaderGraph 中新建 ShaderMaterial，将节点连接至 MeshInstance3D 的 Material 属性，调整参数控制草地密度、坡度混合及花朵分布。",
+      "aiReason": "风格化地形渲染的成熟方案，解决植被随地形起伏的视觉问题。"
+    },
+    {
+      "id": "gh-kanimaru-twitcher",
+      "title": "Twitch集成工具（Twitcher）",
+      "category": "插件与编辑器工具",
+      "tags": [
+        "Twitch",
+        "聊天",
+        "API"
+      ],
+      "url": "https://github.com/kanimaru/twitcher",
+      "description": "为Godot 4.4+提供完整的Twitch平台集成方案，支持实时聊天、事件处理、API调用和聊天命令框架。包含编辑器工具和OAuth认证助手。",
+      "week": "2026-W53",
+      "added": "2027-01-02",
+      "published": "2024-02-06",
+      "origin": "GitHub检索",
+      "stars": 196,
+      "starsReal": true,
+      "source": "GitHub",
+      "topic": "网络/联机",
+      "score": 8,
+      "tier": "精选",
+      "godotUsage": "将插件放在res://addons/twitcher目录，在项目设置中启用插件，然后使用TwitchEventListener节点和TwitchCommand节点处理Twitch事件和命令",
+      "aiReason": "成熟的Twitch集成工具，功能全面"
     }
   ]
 }
